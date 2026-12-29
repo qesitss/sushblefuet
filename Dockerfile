@@ -1,13 +1,8 @@
 FROM node:20-alpine
-
-# зависимости ставим ВНЕ /app — этот каталог Bothost перекрывает mount'ом из Git
 WORKDIR /deps
-COPY package*.json ./
-RUN npm install --omit=dev
+RUN npm init -y && npm install --omit=dev express@4.19.2 socket.io@4.7.5 telegraf@4.16.3
 ENV NODE_PATH=/deps/node_modules
-
 WORKDIR /app
 COPY . .
-
 EXPOSE 3000
 CMD ["node", "server.js"]
