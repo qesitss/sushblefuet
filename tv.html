@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F0F11">
+<title>СУШЬ БЛЕФУЕТ · ТВ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared.css">
+<style>
+  body{font-size:clamp(14px,1.3vw,22px)}
+  .tvwrap{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:2.2vw 3vw}
+  .tvtop{display:flex;align-items:center;gap:1.2vw;margin-bottom:1.4vw}
+  .tvlogo{font-size:clamp(18px,1.8vw,34px)}
+  .score{display:flex;align-items:center;gap:1vw;font-size:clamp(18px,2vw,38px);font-weight:900}
+  .score .s{padding:.4vw 1.4vw;border-radius:1.2vw;background:var(--card);border:2px solid var(--line)}
+  .score .sab{color:var(--red2);border-color:#EF444455}
+  .tvtimer{font-size:clamp(26px,3vw,58px);font-weight:900;font-variant-numeric:tabular-nums;color:var(--amber)}
+  .tvbody{flex:1;min-height:0;display:flex;flex-direction:column}
+  .lobby-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3vw;flex:1;min-height:0;align-items:center}
+  .joinlink{background:var(--card);border:2px solid var(--line);border-radius:1.4vw;padding:1vw 1.4vw;font-size:clamp(13px,1.2vw,22px);word-break:break-all}
+  .pchip{display:flex;align-items:center;gap:.8vw;background:var(--card);border:2px solid var(--line);border-radius:1.4vw;padding:1vw 1.4vw;font-weight:800;font-size:clamp(15px,1.5vw,28px)}
+  .pchip .avatar{width:2.6vw;height:2.6vw;min-width:34px;min-height:34px;border-radius:.9vw;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900}
+  .dutyplate{display:inline-flex;align-items:center;gap:1vw;background:#0F0F11cc;border:2px solid #F59E0B88;border-radius:1.6vw;padding:1.2vw 2.4vw;font-size:clamp(22px,2.6vw,52px);font-weight:900;box-shadow:0 10px 60px #F59E0B22;backdrop-filter:blur(6px)}
+  .tvslots{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;width:min(56vw,900px);margin:0 auto}
+  .tvslots .slot,.tvslots .flip3d{aspect-ratio:.8}
+  .evname{font-size:clamp(38px,5.4vw,110px);line-height:1.02;text-shadow:0 6px 40px #000}
+  .evdesc{font-size:clamp(16px,1.7vw,34px);color:var(--muted);max-width:60vw}
+  .revealgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;width:min(64vw,1050px);margin:0 auto}
+  .revealgrid .flip3d{aspect-ratio:.78}
+  .revealgrid .face.front img{width:100%;flex:1;object-fit:cover}
+  .revealgrid .nm{padding:.8vw;font-size:clamp(14px,1.4vw,26px);font-weight:800;text-align:center;background:#00000088}
+  .tvbanner{font-size:clamp(26px,3.4vw,68px);padding:1.6vw 3vw;border-radius:2vw}
+  .votegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16vw,1fr));gap:1.2vw;width:min(80vw,1300px);margin:0 auto}
+  .votename{font-size:clamp(44px,7vw,150px);line-height:1.05}
+  .logtable{width:100%;border-collapse:collapse;font-size:clamp(12px,1.1vw,20px)}
+  .logtable td,.logtable th{padding:.6vw .9vw;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .logtable th{color:var(--muted);font-size:.85em;text-transform:uppercase;letter-spacing:.08em}
+  .go-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:2.4vw;flex:1;min-height:0}
+</style>
+</head>
+<body>
+
+<section class="screen on" id="tv-lobby">
+  <div class="aurora" style="width:44vw;height:44vw;background:#EF4444;top:-16vw;left:-12vw"></div>
+  <div class="aurora" style="width:36vw;height:36vw;background:#2DD4BF;bottom:-14vw;right:-10vw;animation-delay:-7s"></div>
+  <div class="tvwrap">
+    <div class="tvtop">
+      <div class="tvlogo display">🍣 СУШЬ <b style="color:var(--red)">БЛЕФУЕТ</b></div>
+      <div style="flex:1"></div>
+      <button class="iconbtn" id="tsnd">🔊</button>
+    </div>
+    <div class="tvbody" id="lobby-body"></div>
+  </div>
+</section>
+
+<section class="screen" id="tv-game">
+  <div class="bgphoto" id="tv-bg"></div>
+  <div class="bgscrim" style="background:linear-gradient(180deg,#0F0F11d9 0%,#0F0F1199 45%,#0F0F11e6 100%)"></div>
+  <div class="tvwrap">
+    <div class="tvtop">
+      <span class="pill" id="tv-round" style="font-size:clamp(14px,1.3vw,26px)"></span>
+      <div class="score"><span class="s">🛠 Мирные <b id="sc-civ">0</b></span><span style="color:var(--dim)">:</span><span class="s sab"><b id="sc-sab">0</b> Предатели 🔪</span></div>
+      <div style="flex:1"></div>
+      <div class="tvtimer" id="tv-timer">—</div>
+      <button class="iconbtn" id="tsnd2">🔊</button>
+    </div>
+    <div class="timerbar" style="margin-bottom:1.2vw"><i id="tv-timerbar" style="width:100%"></i></div>
+    <div class="tvbody" id="tv-body"></div>
+  </div>
+</section>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/shared.js"></script>
+<script>
+'use strict';
+const socket = io();
+let ST = null, phaseKey = '', rouletteCancel = null, revealTimers = [], lastCount = 0;
+const savedCode = sessionStorage.getItem('sush_tv');
+bindSoundBtn($('#tsnd')); bindSoundBtn($('#tsnd2'));
+const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); };
+
+function lobbyHome() {
+  show('#tv-lobby');
+  $('#lobby-body').innerHTML =
+    '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vw;text-align:center">' +
+    '<div class="display" style="font-size:clamp(44px,6.5vw,130px);line-height:1.02">СУШЬ<br><span style="color:var(--red)">БЛЕФУЕТ</span></div>' +
+    '<p class="muted" style="font-size:clamp(15px,1.5vw,30px);max-width:52vw">Пати-игра про ремонт, блеф и предателей. 5–10 игроков, телефоны + этот экран.</p>' +
+    '<button class="btn btn-red" id="btn-create" style="width:auto;padding:1.2vw 4vw;font-size:clamp(16px,1.6vw,32px);min-height:0">Создать комнату</button>' +
+    '<span class="tiny muted">или открой игру на телефоне и войди по коду</span></div>';
+  $('#btn-create').addEventListener('click', () => { Sound.click(); socket.emit('createRoom'); });
+}
+socket.on('connect', () => { if (savedCode) socket.emit('tvJoin', { code: savedCode }); else if (!ST) lobbyHome(); });
+socket.on('roomCreated', d => { sessionStorage.setItem('sush_tv', d.code); });
+socket.on('tvFail', () => { sessionStorage.removeItem('sush_tv'); lobbyHome(); });
+socket.on('state', s => { ST = s; render(); });
+if (!savedCode) lobbyHome();
+
+function render() {
+  if (!ST) return;
+  if (ST.phase === 'lobby') { renderLobby(); return; }
+  show('#tv-game');
+  if (ST.event) $('#tv-bg').style.backgroundImage = 'url(' + ST.event.img + ')';
+  $('#tv-round').textContent = 'Раунд ' + ST.round + '/' + ST.maxRounds;
+  $('#sc-civ').textContent = ST.scores.civ; $('#sc-sab').textContent = ST.scores.sab;
+  const key = ST.phase + ':' + ST.round;
+  const fresh = key !== phaseKey;
+  if (fresh) {
+    phaseKey = key;
+    if (rouletteCancel) { rouletteCancel(); rouletteCancel = null; }
+    revealTimers.forEach(clearTimeout); revealTimers = [];
+    if (ST.phase === 'spin') Sound.whoosh();
+    if (ST.phase === 'vote') Sound.drum();
+  }
+  const b = $('#tv-body');
+  if (ST.phase === 'spin') { if (fresh) renderSpin(b); }
+  else if (ST.phase === 'discussion') renderDiscussion(b);
+  else if (ST.phase === 'reveal') renderReveal(b, fresh);
+  else if (ST.phase === 'vote') renderVote(b);
+  else if (ST.phase === 'voteResult') renderVoteResult(b, fresh);
+  else if (ST.phase === 'gameover') renderGameover(b, fresh);
+}
+
+function renderLobby() {
+  show('#tv-lobby');
+  if (ST.players.length > lastCount) Sound.join();
+  lastCount = ST.players.length;
+  const webLink = location.origin + '/?room=' + ST.code;
+  const tgLink = ST.botUsername ? 'https://t.me/' + ST.botUsername + '/app?startapp=' + ST.code : null;
+  $('#lobby-body').innerHTML =
+    '<div class="lobby-grid">' +
+    '<div style="display:flex;flex-direction:column;gap:1.6vw;align-items:flex-start">' +
+    '<div class="muted" style="letter-spacing:.25em;font-weight:800">КОД КОМНАТЫ</div>' +
+    '<div class="bigcode">' + ST.code.split('').map(c => '<span class="display pop">' + c + '</span>').join('') + '</div>' +
+    '<div class="joinlink">📱 ' + esc(webLink) + '</div>' +
+    (tgLink ? '<div class="joinlink">🤖 ' + esc(tgLink) + '</div>' : '') +
+    '<div style="display:flex;gap:1vw;width:100%">' +
+    '<button class="btn btn-ghost" id="btn-copy" style="font-size:clamp(12px,1.1vw,20px);min-height:0;padding:1vw">📋 Копировать ссылку</button>' +
+    '<button class="btn btn-ghost" id="btn-tvbots" style="font-size:clamp(12px,1.1vw,20px);min-height:0;padding:1vw">🤖 Демо-боты</button></div>' +
+    '<div class="muted tiny">Хост начинает игру со своего телефона · нужно 5–10 игроков</div>' +
+    '</div>' +
+    '<div class="scroll" style="max-height:64vh;display:flex;flex-direction:column;gap:1vw">' +
+    '<div class="muted" style="font-weight:800;letter-spacing:.2em">ИГРОКИ · ' + ST.players.length + '/10</div>' +
+    (ST.players.length ? ST.players.map(p =>
+      '<div class="pchip pop"><div class="avatar" style="background:hsl(' + ((p.name.charCodeAt(0) * 47) % 360) + ' 55% 42%)">' + esc(p.name[0]) + '</div>' +
+      '<span style="flex:1">' + esc(p.name) + '</span>' + (p.id === ST.hostId ? '👑' : '') + (p.isBot ? '<span class="tiny muted">бот</span>' : '<span class="dot' + (p.connected ? '' : ' off') + '"></span>') + '</div>').join('')
+      : '<div class="muted" style="padding:2vw 0">Пока пусто… заходите по коду 🍣</div>') +
+    '</div></div>';
+  $('#btn-copy').addEventListener('click', () => {
+    const link = tgLink || webLink;
+    (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => toast('Ссылка скопирована', true)).catch(() => toast(link));
+    Sound.click();
+  });
+  $('#btn-tvbots').addEventListener('click', () => { Sound.click(); socket.emit('bots'); });
+}
+
+function renderSpin(b) {
+  b.innerHTML = '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:2vw">' +
+    '<div class="display" style="font-size:clamp(26px,3vw,60px);text-align:center">ЧТО СЛОМАЛОСЬ НА ЭТОТ РАЗ?</div>' +
+    '<div class="roulette" id="tv-roulette"></div>' +
+    '<div class="muted" style="text-align:center" id="spin-result">крутим…</div></div>';
+  rouletteCancel = buildRoulette($('#tv-roulette'), ST.spin, {
+    cardW: Math.min(280, innerWidth * 0.16), gap: 18, duration: 5400,
+    onDone: ev => { const r = $('#spin-result'); if (r) r.innerHTML = '<span class="display" style="color:var(--red2);font-size:1.4em">' + esc(ev.name) + '</span>'; }
+  });
+}
+
+function renderDiscussion(b) {
+  const dn = ST.duty.map(id => { const p = ST.players.find(x => x.id === id); return p ? p.name : '?'; });
+  const slots = [0, 1, 2].map(i => i < ST.poolCount
+    ? '<div class="slot filled pop"><div class="cardback">🍣</div></div>'
+    : '<div class="slot">' + (i + 1) + '</div>').join('');
+  b.innerHTML =
+    '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vw;text-align:center">' +
+    '<div class="evname display fadeup">' + esc(ST.event.name) + '</div>' +
+    '<div class="evdesc">' + esc(ST.event.desc) + '</div>' +
+    '<div style="display:flex;gap:1.4vw;flex-wrap:wrap;justify-content:center">' +
+    dn.map(n => '<div class="dutyplate">🧑‍🔧 ' + esc(n) + '</div>').join('') + '</div>' +
+    (ST.interceptCount ? '<div class="pill pill-red pop" style="font-size:clamp(13px,1.2vw,24px)">⚠ Кто-то зафиксировал перехват рецепта</div>' : '') +
+    '</div>' +
+    '<div style="padding-bottom:.6vw"><div class="muted tiny" style="text-align:center;margin-bottom:.8vw;letter-spacing:.2em">РЕМОНТ · ' + ST.poolCount + '/3 · анонимно</div>' +
+    '<div class="tvslots">' + slots + '</div></div>';
+}
+
+const OUT = { fixed: 'ПОЧИНЕНО!', sabotage: 'САБОТАЖ! СИСТЕМА УГРОБЛЕНА!', error: 'ОШИБКА РЕМОНТА! СИСТЕМА УГРОБЛЕНА!' };
+function renderReveal(b, fresh) {
+  const r = ST.reveal; if (!r) return;
+  const cards = [0, 1, 2].map(i => {
+    const c = r.cards[i];
+    if (!c) return '<div class="flip3d"><div class="slot" style="height:100%">пусто</div></div>';
+    const it = IT(c.itemId);
+    return '<div class="flip3d" id="trv' + i + '"><div class="flip-inner">' +
+      '<div class="face back"><div class="cardback" style="font-size:5vw">🍣</div></div>' +
+      '<div class="face front' + (c.sabotage ? ' sab' : '') + '"><img src="' + it.img + '" alt=""><div class="nm">' + esc(it.name) + (c.sabotage ? ' 🔪' : '') + '</div></div>' +
+      '</div></div>';
+  }).join('');
+  b.innerHTML = '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.8vw">' +
+    '<div class="revealgrid">' + cards + '</div>' +
+    '<div class="muted" style="text-align:center">Рецепт: ' + r.recipe.map(i => esc(IT(i).name)).join(' · ') + (r.interceptHit ? ' · <span style="color:var(--red2)">перехват угадан!</span>' : '') + '</div>' +
+    '<div id="tv-banner" style="display:flex;justify-content:center"></div></div>';
+  const flipAll = () => r.cards.forEach((c, i) => { const el = $('#trv' + i); if (el) el.classList.add('flipped'); });
+  const banner = () => {
+    const el = $('#tv-banner'); if (!el) return;
+    const good = r.outcome === 'fixed';
+    el.innerHTML = '<div class="banner tvbanner display slam ' + (good ? 'banner-green' : 'banner-red') + '">' + OUT[r.outcome] + '</div>';
+    good ? Sound.good() : Sound.bad();
+  };
+  if (fresh) {
+    r.cards.forEach((c, i) => revealTimers.push(setTimeout(() => {
+      const el = $('#trv' + i); if (el) { el.classList.add('flipped'); Sound.flip(); if (c.sabotage) revealTimers.push(setTimeout(() => el.classList.add('shake'), 720)); }
+    }, 500 + i * 800)));
+    revealTimers.push(setTimeout(banner, 500 + r.cards.length * 800 + 250));
+  } else { flipAll(); banner(); }
+}
+
+function renderVote(b) {
+  const alive = ST.players.filter(p => p.alive);
+  b.innerHTML = '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:2vw">' +
+    '<div class="display" style="font-size:clamp(34px,4.4vw,90px);text-align:center">⚖️ СУД</div>' +
+    '<div class="muted" style="text-align:center">Кто саботировал? Голосуйте на телефонах · ' + (ST.vote ? ST.vote.voted + '/' + ST.vote.total : '') + ' проголосовали</div>' +
+    '<div class="votegrid">' + alive.map(p => '<div class="pchip" style="justify-content:center"><div class="avatar" style="background:hsl(' + ((p.name.charCodeAt(0) * 47) % 360) + ' 55% 42%)">' + esc(p.name[0]) + '</div>' + esc(p.name) + '</div>').join('') + '</div></div>';
+}
+
+function renderVoteResult(b, fresh) {
+  const vr = ST.voteResult; if (!vr) return;
+  if (vr.eliminated) {
+    const sab = vr.eliminated.role === 'sab';
+    b.innerHTML = '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vw;text-align:center">' +
+      '<div class="muted" style="letter-spacing:.3em;font-weight:800">ОТПРАВЛЕН В БАНЮ ♨️</div>' +
+      '<div class="votename display steam slam">' + esc(vr.eliminated.name) + '</div>' +
+      '<div class="display ' + (sab ? 'role-sab' : 'role-civ') + '" style="font-size:clamp(30px,4vw,84px)">' + (sab ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</div></div>';
+    if (fresh) { sab ? Sound.bad() : Sound.good(); }
+  } else {
+    b.innerHTML = '<div style="flex:1;display:flex;align-items:center;justify-content:center"><div class="banner banner-red tvbanner display fadeup">' + (vr.reason === 'skip' ? 'СУД ПРОПУЩЕН — НИКТО НЕ ВЫБЫЛ' : 'ГОЛОСА РАЗДЕЛИЛИСЬ — НИКТО НЕ ВЫБЫЛ') + '</div></div>';
+    if (fresh) Sound.drum();
+  }
+}
+
+function renderGameover(b, fresh) {
+  const g = ST.gameover; if (!g) return;
+  const win = g.winner === 'civ';
+  b.innerHTML =
+    '<div style="text-align:center;margin-bottom:1.4vw">' +
+    '<div class="muted" style="letter-spacing:.35em;font-weight:800">ИГРА ОКОНЧЕНА</div>' +
+    '<div class="display slam" style="font-size:clamp(38px,5.6vw,110px);color:' + (win ? 'var(--rice)' : 'var(--red)') + '">' + (win ? 'ПОБЕДА МИРНЫХ' : 'ПОБЕДА ПРЕДАТЕЛЕЙ') + '</div>' +
+    '<div class="muted">' + esc(g.reason) + ' · счёт ' + ST.scores.civ + ':' + ST.scores.sab + '</div></div>' +
+    '<div class="go-grid">' +
+    '<div class="scroll" style="display:flex;flex-direction:column;gap:.8vw">' +
+    g.players.map(p => '<div class="pchip"><span style="flex:1">' + esc(p.name) + (p.alive ? '' : ' ♨️') + '</span><b style="color:' + (p.role === 'sab' ? 'var(--red)' : 'var(--rice)') + '">' + (p.role === 'sab' ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</b></div>').join('') +
+    '</div>' +
+    '<div class="scroll"><table class="logtable"><thead><tr><th>Р</th><th>Событие</th><th>Рецепт</th><th>Кто что кинул</th><th>Итог</th></tr></thead><tbody>' +
+    g.log.map(l => '<tr><td>' + l.round + '</td><td>' + esc(EV(l.eventId).name) + '</td><td class="tiny">' + l.recipe.map(i => esc(IT(i).name)).join(', ') + '</td><td class="tiny">' + (l.cards.length ? l.cards.map(c => esc(c.name) + ' → ' + esc(IT(c.itemId).name) + (c.sabotage ? ' 🔪' : '')).join('<br>') : '—') + (l.eliminated ? '<br><span style="color:var(--amber)">♨️ ' + esc(l.eliminated.name) + ' (' + (l.eliminated.role === 'sab' ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + ')</span>' : '') + '</td><td style="color:' + (l.outcome === 'fixed' ? 'var(--green2)' : 'var(--red2)') + ';font-weight:800">' + (l.outcome === 'fixed' ? 'ПОЧИНЕНО' : l.outcome === 'sabotage' ? 'САБОТАЖ' : 'ОШИБКА') + '</td></tr>').join('') +
+    '</tbody></table></div></div>' +
+    '<div style="display:flex;justify-content:center;padding-top:1.2vw"><button class="btn btn-rice" id="btn-again" style="width:auto;padding:1vw 4vw;font-size:clamp(15px,1.5vw,30px);min-height:0">🍣 СЫГРАТЬ ЕЩЁ РАЗ</button></div>';
+  $('#btn-again').addEventListener('click', () => { Sound.click(); socket.emit('restart'); });
+  if (fresh) { Sound.fanfare(win); confetti(win ? ['#22C55E', '#F5F1E8', '#4ADE80', '#FBBF24'] : ['#EF4444', '#F87171', '#7F1D1D', '#F59E0B']); }
+}
+
+setInterval(() => {
+  if (!ST || !ST.phaseEndsAt || ST.phase === 'lobby' || ST.phase === 'gameover') { $('#tv-timer').textContent = '—'; $('#tv-timerbar').style.width = '0%'; return; }
+  const left = ST.phaseEndsAt - Date.now();
+  $('#tv-timer').textContent = fmt(left);
+  const total = { spin: 6800, discussion: 150000, reveal: 6000, vote: 30000, voteResult: 5000 }[ST.phase] || 1;
+  $('#tv-timerbar').style.width = Math.max(0, Math.min(100, left / total * 100)) + '%';
+}, 250);
+</script>
+</body>
+</html>
