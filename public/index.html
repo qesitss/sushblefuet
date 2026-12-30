@@ -3,30 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0C0C0E">
+<meta name="theme-color" content="#0B0B0C">
 <title>СУШЬ БЛЕФУЕТ</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤴</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared.css">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  .wrap{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:0 16px calc(16px + env(safe-area-inset-bottom))}
+  .wrap{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
   .grow{flex:1;min-height:0}
-  .hand3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .grid12{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .actionbar{padding-top:12px;display:flex;flex-direction:column;gap:10px}
-  .startbtn{width:168px;height:168px;border-radius:50%;margin:14px auto 6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.3;background:var(--gold);color:#141414;font-weight:800;border:none}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .acts{padding-top:10px;display:flex;flex-direction:column;gap:8px}
+  .startbtn{width:160px;height:160px;border-radius:50%;margin:12px auto 4px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.3;background:var(--gold);color:var(--ink);font-weight:800}
   .startbtn:disabled{background:var(--card2);color:var(--dim)}
-  .voterow{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;font-weight:700;font-size:15px}
-  .voterow:active{transform:scale(.98)}
-  .avatar{width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:var(--card2);color:var(--gold2);border:1px solid var(--line)}
-  .islot{aspect-ratio:1;border-radius:14px}
-  .modetab{flex:1;min-height:42px;border-radius:12px;font-weight:700;font-size:13px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
-  .modetab.on{border-color:var(--gold);color:var(--gold2)}
-  .modetab.on.int{border-color:var(--gold);color:var(--gold2)}
-  .poolstrip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px}
-  .logrow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px}
-  .stepper{display:flex;align-items:center;justify-content:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px}
+  .stepper{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
+  .islot{aspect-ratio:1;border-radius:12px}
+  .hint{color:var(--dim);font-size:11px;text-align:center}
 </style>
 </head>
 <body>
@@ -38,17 +31,17 @@
       <div style="flex:1"></div>
       <button class="iconbtn" id="snd1">🔊</button>
     </div>
-    <div class="grow scroll" style="display:flex;flex-direction:column;justify-content:center;gap:14px">
+    <div class="grow scroll" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
       <div class="fadeup">
-        <div class="display" style="font-size:30px;line-height:1.2">Ремонт. Блеф.<br><span style="color:var(--gold2)">Предатель.</span></div>
-        <p class="muted" style="margin-top:10px;font-size:14px;line-height:1.5">5–10 игроков · один большой экран · телефоны в руках.</p>
+        <div class="display" style="font-size:28px;line-height:1.2">Ремонт. Блеф.<br><span style="color:var(--gold2)">Предатель.</span></div>
+        <p class="muted" style="margin-top:8px;font-size:13px;line-height:1.5">5–10 игроков · телефоны + один экран</p>
       </div>
       <input id="in-name" maxlength="20" placeholder="Имя" autocomplete="off">
       <input id="in-code" maxlength="4" placeholder="КОД" style="text-transform:uppercase;letter-spacing:.4em;font-weight:800;text-align:center;font-size:20px" autocomplete="off">
       <button class="btn btn-gold" id="btn-join">Войти</button>
-      <button class="btn btn-ghost" id="btn-rules">📜 Правила</button>
+      <button class="btn" id="btn-rules">📜 Правила</button>
       <button class="btn btn-ghost" id="btn-demo">🤴 Демо-режим</button>
-      <a href="/tv" target="_blank" class="muted tiny" style="text-align:center;padding:6px">📺 ТВ-экран</a>
+      <a href="/tv" target="_blank" class="hint" style="padding:4px">📺 ТВ-экран</a>
     </div>
   </div>
 </section>
@@ -60,32 +53,30 @@
       <div style="flex:1"></div><span class="dot" id="netdot"></span>
       <button class="iconbtn" id="snd2">🔊</button>
     </div>
-    <div class="grow scroll" style="display:flex;flex-direction:column;gap:12px">
+    <div class="grow scroll" style="display:flex;flex-direction:column;gap:10px">
       <div class="bigcode" id="lobby-code"></div>
-      <div class="tiny muted" style="text-align:center" id="lobby-count"></div>
-      <div id="lobby-players" style="display:flex;flex-direction:column;gap:8px"></div>
-      <div id="host-zone" style="display:none;flex-direction:column;gap:10px">
+      <div class="hint" id="lobby-count"></div>
+      <div id="lobby-players" style="display:flex;flex-direction:column;gap:6px"></div>
+      <div id="host-zone" style="display:none;flex-direction:column;gap:8px">
         <div class="stepper">
           <button class="iconbtn" id="t-minus">−</button>
           <div style="text-align:center">
-            <div class="display" id="t-num" style="font-size:24px;color:var(--gold2)">7</div>
-            <div class="tiny muted">игроков · рекомендуем 7</div>
+            <div class="display" id="t-num" style="font-size:22px;color:var(--gold2)">7</div>
+            <div class="hint">игроков · рекомендуем 7</div>
           </div>
           <button class="iconbtn" id="t-plus">＋</button>
         </div>
-        <button class="btn btn-ghost" id="btn-bots" style="min-height:46px;font-size:13px">🤴 Добить ботами до <span id="bots-n">7</span></button>
+        <button class="btn" id="btn-bots" style="min-height:44px;font-size:13px">🤴 Добить ботами до <span id="bots-n">7</span></button>
         <button class="startbtn" id="btn-start">НАЧАТЬ<br>ИГРУ</button>
-        <div class="tiny muted" style="text-align:center" id="start-hint"></div>
+        <div class="hint" id="start-hint"></div>
       </div>
-      <div id="wait-zone" class="muted" style="text-align:center;padding:24px 0;font-weight:700">Ждём, пока хост начнёт игру…</div>
+      <div id="wait-zone" class="muted" style="text-align:center;padding:20px 0;font-weight:700">Ждём старта хоста…</div>
     </div>
-    <button class="btn btn-ghost" id="btn-leave" style="min-height:44px;font-size:13px;margin-top:10px">Выйти</button>
+    <button class="btn btn-ghost" id="btn-leave" style="min-height:42px;font-size:13px;margin-top:8px">Выйти</button>
   </div>
 </section>
 
 <section class="screen" id="scr-game">
-  <div class="bgphoto" id="game-bg"></div>
-  <div class="bgscrim"></div>
   <div class="wrap">
     <div class="topbar" style="padding-left:0;padding-right:0">
       <span class="pill pill-gold" id="g-round"></span>
@@ -95,34 +86,17 @@
       <button class="iconbtn" id="snd3">🔊</button>
     </div>
     <div class="timerbar" style="margin-bottom:10px"><i id="g-timerbar" style="width:100%"></i></div>
-    <button class="btn btn-ghost" id="btn-spoiler" style="min-height:48px;font-size:12px;letter-spacing:.08em;touch-action:none">👁 УДЕРЖИВАЙ — РОЛЬ</button>
-    <div class="grow scroll" id="game-body" style="padding-top:12px;display:flex;flex-direction:column;gap:12px"></div>
-    <div class="actionbar" id="game-actions"></div>
+    <div class="grow scroll" id="game-body" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div class="acts" id="game-actions"></div>
   </div>
 </section>
 
 <div class="rules-veil" id="rules">
   <div class="rules-card scroll">
-    <div class="display" style="font-size:22px;color:var(--gold2);text-align:center">🤴 ПРАВИЛА</div>
-    <ul>
-      <li><b class="g">5–10 игроков</b>, до <b class="g">7 раундов</b>. Роли на всю игру: <b class="g">Мирные</b> и <b class="g">Предатели</b> (1 при 5–7, 2 при 8–10, знают друг друга).</li>
-      <li>Раунд: выбирается <b class="g">сломанная система</b> и секретный <b class="g">рецепт из 3 предметов</b>.</li>
-      <li><b class="g">2 Дежурных</b> видят рецепт и объясняют предметы намёками, не называя их. Карт не кидают.</li>
-      <li><b class="g">Мирные</b> кидают по 1 карте со руки в <b class="g">стол ремонта</b> (3 слота, анонимно, только первые 3).</li>
-      <li><b class="g">Предатель</b>: кинуть любую карту как <b class="g">саботаж</b> ИЛИ угадать рецепт через <b class="g">перехват</b> (3 слота).</li>
-      <li>Стол = рецепт и чисто → <b class="g">+1 Мирным</b>. Иначе <b class="g">+1 Предателям</b>.</li>
-      <li><b class="g">Суд 30 сек</b>: кого в баню ♨️. Выбывший показывает роль. Мёртвые только смотрят.</li>
-      <li>Победа Мирных: <b class="g">4 очка</b> или изгнаны все предатели. Предателей: <b class="g">4 очка</b> или их не меньше, чем мирных.</li>
-    </ul>
+    <div class="display" style="font-size:20px;color:var(--gold2);text-align:center">🤴 ПРАВИЛА</div>
+    <div id="rules-body"></div>
     <button class="btn btn-gold" id="rules-close">Понятно</button>
   </div>
-</div>
-
-<div class="spoiler-veil" id="veil">
-  <div class="tiny muted" style="letter-spacing:.3em">ТВОЯ РОЛЬ</div>
-  <div class="display role-word" id="veil-role">МИРНЫЙ</div>
-  <div id="veil-partner" class="pill pill-red" style="display:none"></div>
-  <div class="tiny muted">отпусти, чтобы скрыть</div>
 </div>
 
 <script src="/socket.io/socket.io.js"></script>
@@ -131,11 +105,12 @@
 'use strict';
 const socket = io();
 let me = null, ST = null, PR = null;
-let selCard = null, sabSel = null, intSel = [], intMode = false, target = 7;
+let armId = null, intSel = [], intMode = false, target = 7;
 let phaseKey = '', revealTimers = [], lastPool = 0;
 const saved = (() => { try { return JSON.parse(sessionStorage.getItem('sush_me') || 'null'); } catch (e) { return null; } })();
 
 bindSoundBtn($('#snd1')); bindSoundBtn($('#snd2')); bindSoundBtn($('#snd3'));
+$('#rules-body').innerHTML = RULES_HTML;
 if (tgUser) $('#in-name').value = (tgUser.first_name || '').slice(0, 20);
 const urlRoom = new URLSearchParams(location.search).get('room') || tgStart || '';
 if (urlRoom) $('#in-code').value = String(urlRoom).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
@@ -168,21 +143,6 @@ socket.on('connect', () => { $('#netdot').classList.remove('off'); const s = me 
 socket.on('disconnect', () => { $('#netdot').classList.add('off'); toast('Переподключение…'); });
 if (saved) socket.emit('rejoin', saved);
 
-const veil = $('#veil'), spBtn = $('#btn-spoiler');
-spBtn.addEventListener('pointerdown', e => {
-  e.preventDefault(); spBtn.setPointerCapture(e.pointerId);
-  if (!PR || !PR.role) return;
-  const sab = PR.role === 'sab';
-  $('#veil-role').textContent = sab ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ';
-  $('#veil-role').className = 'display role-word ' + (sab ? 'role-sab' : 'role-civ');
-  const pt = $('#veil-partner');
-  if (sab && PR.partnerNames.length) { pt.style.display = ''; pt.textContent = '🤝 Напарник: ' + PR.partnerNames.join(', '); }
-  else pt.style.display = 'none';
-  veil.classList.add('on'); haptic('light'); Sound.click();
-});
-['pointerup', 'pointercancel'].forEach(ev => spBtn.addEventListener(ev, () => veil.classList.remove('on')));
-spBtn.addEventListener('contextmenu', e => e.preventDefault());
-
 socket.on('private', p => { PR = p; render(); });
 socket.on('state', s => { ST = s; if (s.targetSize) target = s.targetSize; render(); });
 
@@ -191,21 +151,18 @@ function render() {
   if (ST.phase === 'lobby') { renderLobby(); return; }
   if (!PR) return;
   show('#scr-game');
-  if (ST.event) $('#game-bg').style.backgroundImage = 'url(' + ST.event.img + ')';
-  $('#g-round').textContent = 'Раунд ' + ST.round + '/' + ST.maxRounds;
-  $('#g-score').innerHTML = '🛠 ' + ST.scores.civ + ' : <span style="color:var(--red)">' + ST.scores.sab + '</span> 🔪';
-  spBtn.style.display = (PR.role && ST.phase !== 'gameover') ? '' : 'none';
+  $('#g-round').textContent = ST.round + '/' + ST.maxRounds;
+  $('#g-score').innerHTML = '🛠 ' + ST.scores.civ + ' : ' + ST.scores.sab + ' 🔪';
   const key = ST.phase + ':' + ST.round;
   const fresh = key !== phaseKey;
   if (fresh) {
-    phaseKey = key; selCard = null; sabSel = null; intSel = []; intMode = false; lastPool = 0;
+    phaseKey = key; armId = null; intSel = []; intMode = false; lastPool = 0;
     revealTimers.forEach(clearTimeout); revealTimers = [];
     if (ST.phase === 'spin') Sound.whoosh();
     if (ST.phase === 'vote') Sound.drum();
   }
   const body = $('#game-body'), act = $('#game-actions');
-  if (ST.phase === 'spin') renderSpin(body, act, fresh);
-  else if (ST.phase === 'discussion') renderDiscussion(body, act);
+  if (ST.phase === 'spin' || ST.phase === 'discussion') renderDiscussion(body, act, fresh);
   else if (ST.phase === 'reveal') renderReveal(body, act, fresh);
   else if (ST.phase === 'vote') renderVote(body, act);
   else if (ST.phase === 'voteResult') renderVoteResult(body, act, fresh);
@@ -215,20 +172,20 @@ function render() {
 function renderLobby() {
   show('#scr-lobby');
   $('#lobby-code').innerHTML = ST.code.split('').map(c => '<span>' + c + '</span>').join('');
-  $('#lobby-count').textContent = ST.players.length + '/10 · нужно минимум 5';
+  $('#lobby-count').textContent = ST.players.length + '/10 · минимум 5';
   const isHost = PR && PR.isHost;
   $('#lobby-players').innerHTML = ST.players.map(p =>
-    '<div class="voterow pop"><div class="avatar">' + (p.isBot ? '🤴' : esc(p.name[0] || '?')) + '</div>' +
-    '<span style="flex:1">' + esc(p.name) + (me && p.id === me.playerId ? ' <span class="tiny muted">(ты)</span>' : '') + '</span>' +
-    (p.id === ST.hostId ? '<span title="хост">👑</span>' : '') +
-    (p.isBot ? '<span class="tiny muted">бот</span>' : '<span class="dot' + (p.connected ? '' : ' off') + '"></span>') +
-    (isHost && p.id !== me.playerId ? '<button class="iconbtn" style="width:30px;height:30px;font-size:13px" data-kick="' + p.id + '">✕</button>' : '') +
+    '<div class="row pop"><div class="av">' + (p.isBot ? '🤴' : esc(p.name[0] || '?')) + '</div>' +
+    '<span style="flex:1">' + esc(p.name) + '</span>' +
+    (p.id === ST.hostId ? '<span class="tag host">хост</span>' : '') +
+    (p.isBot ? '<span class="tag">бот</span>' : '<span class="dot' + (p.connected ? '' : ' off') + '"></span>') +
+    (isHost && p.id !== me.playerId ? '<button class="iconbtn" style="width:28px;height:28px;font-size:12px" data-kick="' + p.id + '">✕</button>' : '') +
     '</div>').join('');
   $('#host-zone').style.display = isHost ? 'flex' : 'none';
   $('#wait-zone').style.display = isHost ? 'none' : '';
   if (isHost) {
     $('#t-num').textContent = target; $('#bots-n').textContent = target;
-    $('#start-hint').textContent = ST.players.length >= 5 ? 'Роли раздаются один раз' : 'Мало игроков — при старте добьётся ботами до ' + target;
+    $('#start-hint').textContent = ST.players.length >= 5 ? '' : 'Мало игроков — при старте добьётся ботами до ' + target;
   }
 }
 $('#lobby-players').addEventListener('click', e => {
@@ -236,88 +193,93 @@ $('#lobby-players').addEventListener('click', e => {
 });
 
 function dutyNames() { return ST.duty.map(id => { const p = ST.players.find(x => x.id === id); return p ? p.name : '?'; }); }
+function evCardHTML() {
+  if (!ST.event) return '';
+  return '<div class="evcard pop"><img src="' + ST.event.img + '" alt=""><div class="t"><div class="nm">' + esc(ST.event.name) + '</div><div class="ds">' + esc(ST.event.desc) + '</div><div class="tiny muted">🧑‍🔧 Дежурные: ' + esc(dutyNames().join(' + ')) + '</div></div></div>';
+}
 function poolHTML() {
   const items = ST.poolItems || [];
   const slots = [0, 1, 2].map(i => items[i]
     ? '<div class="flip3d islot poolflip" data-ix="' + i + '"><div class="flip-inner"><div class="face back"><div class="cardback">🤴</div></div><div class="face front"><img src="' + IT(items[i]).img + '" alt=""><div class="nm">' + esc(IT(items[i]).name) + '</div></div></div></div>'
     : '<div class="slot islot">🤴</div>').join('');
-  return '<div class="poolstrip"><div class="tiny muted" style="letter-spacing:.15em;text-align:center;margin-bottom:8px">СТОЛ РЕМОНТА · ' + items.length + '/3</div><div class="hand3">' + slots + '</div></div>';
+  return '<div><div class="sect" style="margin-bottom:6px">СТОЛ РЕМОНТА · ' + items.length + '/3</div><div class="g3">' + slots + '</div></div>';
 }
 function animatePool() {
   document.querySelectorAll('.poolflip').forEach(el => {
     const ix = +el.dataset.ix;
-    if (ix >= lastPool) setTimeout(() => { el.classList.add('flipped'); Sound.flip(); }, 200 + ix * 150);
+    if (ix >= lastPool) setTimeout(() => { el.classList.add('flipped'); Sound.flip(); }, 150 + ix * 140);
     else el.classList.add('flipped');
   });
   lastPool = (ST.poolItems || []).length;
 }
-
-function renderSpin(body, act, fresh) {
-  act.innerHTML = '';
-  if (fresh && ST.event) {
-    body.innerHTML = '<div style="flex:1;display:flex;align-items:center;justify-content:center"><div class="evcard pop" style="width:100%"><img src="' + ST.event.img + '" alt=""><div class="t"><div class="tiny muted">ЧТО СЛОМАЛОСЬ</div><div class="display" style="font-size:20px">' + esc(ST.event.name) + '</div></div></div></div>';
-  }
+function roleBoxHTML() {
+  if (!PR || !PR.role) return '';
+  const sab = PR.role === 'sab';
+  let goal = '';
+  if (!PR.alive) goal = 'Ты в бане ♨️ — просто смотри.';
+  else if (PR.isDuty) goal = 'Объясни 3 предмета рецепта намёками, не называя их. Карт не кидаешь.';
+  else if (sab) goal = 'Сорви ремонт: кинь саботаж или угадай рецепт перехватом.' + (PR.partnerNames.length ? ' Напарник: ' + PR.partnerNames.join(', ') + '.' : '');
+  else goal = 'Почини систему: кинь в стол карту из рецепта.';
+  return '<div class="rolebox"><div class="rl' + (sab ? ' sab' : '') + '">' + (PR.isDuty ? '🧑‍🔧 ДЕЖУРНЫЙ · ' : '') + (sab ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</div><div class="gl">' + esc(goal) + '</div></div>';
 }
 
-function renderDiscussion(body, act) {
+function renderDiscussion(body, act, fresh) {
   if (!PR) return;
-  let h = '<div class="chip" style="align-self:center">🧑‍🔧 Дежурные: <b>' + esc(dutyNames().join(' + ')) + '</b></div>';
-  h += poolHTML();
-  if (ST.interceptCount > 0) h += '<div class="pill pill-red pop" style="align-self:center">⚠ Перехват зафиксирован</div>';
-  if (!PR.alive) {
-    h += '<div class="banner banner-red"><span class="steam"></span> Ты в бане. Смотри, как они мучаются.</div>';
+  let h = evCardHTML() + roleBoxHTML() + poolHTML();
+  if (ST.interceptCount > 0) h += '<div class="pill pill-red pop" style="align-self:flex-start">⚠ перехват зафиксирован</div>';
+  if (ST.phase === 'spin') { body.innerHTML = h || '<div class="hint">…</div>'; act.innerHTML = ''; return; }
+  if (!PR.alive) { body.innerHTML = h; act.innerHTML = ''; animatePool(); return; }
+  if (PR.isDuty) {
+    h += '<div><div class="sect" style="margin-bottom:6px">РЕЦЕПТ</div><div class="g3">' + (PR.recipe || []).map(id => itemCardHTML(id, 'locked')).join('') + '</div></div>';
     body.innerHTML = h; act.innerHTML = ''; animatePool(); return;
   }
-  if (PR.isDuty) {
-    h += '<p class="muted" style="font-size:13px;text-align:center;line-height:1.5">Объясни эти 3 предмета намёками, <b style="color:var(--text)">не называя их</b>.</p>';
-    h += '<div class="hand3">' + (PR.recipe || []).map(id => itemCardHTML(id, 'locked')).join('') + '</div>';
-    body.innerHTML = h;
-    act.innerHTML = PR.isHost ? '<button class="btn btn-ghost" id="btn-early" style="min-height:44px;font-size:12px">⏩ Завершить досрочно</button>' : '';
-    bindEarly(); animatePool(); return;
-  }
   if (PR.role === 'civ') {
-    h += '<div class="hand3">' + (PR.hand || []).map(id => itemCardHTML(id, selCard === id ? 'sel' : '')).join('') + '</div>';
-    body.innerHTML = h;
-    if (PR.thrown) act.innerHTML = '<button class="btn btn-green" disabled>✓ Карта на столе</button>';
-    else if (ST.poolCount >= 3) act.innerHTML = '<button class="btn" disabled>Стол заполнен</button>';
-    else act.innerHTML = '<button class="btn btn-green" id="btn-throw"' + (selCard ? '' : ' disabled') + '>Кинуть в ремонт</button>';
-    body.querySelectorAll('.hand3 .itemcard').forEach(c => c.addEventListener('click', () => { selCard = c.dataset.item; Sound.click(); haptic('light'); render(); }));
-    const tb = $('#btn-throw'); if (tb) tb.addEventListener('click', () => { Sound.whoosh(); haptic('medium'); socket.emit('throw', { itemId: selCard }); });
-    if (PR.isHost) { act.innerHTML += '<button class="btn btn-ghost" id="btn-early" style="min-height:44px;font-size:12px">⏩ Завершить досрочно</button>'; bindEarly(); }
+    if (PR.thrown) {
+      h += '<div><div class="sect" style="margin-bottom:6px">ТВОЯ РУКА</div><div class="g3">' + (PR.hand || []).map(id => itemCardHTML(id, id === PR.thrownItem ? 'locked sel' : 'locked')).join('') + '</div><div class="hint">карта на столе</div></div>';
+      body.innerHTML = h; act.innerHTML = ''; animatePool(); return;
+    }
+    h += '<div><div class="sect" style="margin-bottom:6px">ТВОЯ РУКА</div><div class="g3">' + (PR.hand || []).map(id => itemCardHTML(id, armId === id ? 'sel' : '')).join('') + '</div><div class="hint">' + (armId ? 'тапни ещё раз — кинуть в ремонт' : 'тапни карту два раза, чтобы кинуть') + '</div></div>';
+    body.innerHTML = h; act.innerHTML = ST.poolCount >= 3 ? '<div class="hint">стол заполнен</div>' : '';
+    body.querySelectorAll('.itemcard').forEach(c => c.addEventListener('click', () => {
+      const id = c.dataset.item;
+      if (armId === id) { Sound.whoosh(); haptic('medium'); socket.emit('throw', { itemId: id }); }
+      else { armId = id; Sound.click(); haptic('light'); render(); }
+    }));
     animatePool(); return;
   }
-  h += '<div style="display:flex;gap:8px">' +
-    '<button class="modetab' + (!intMode ? ' on' : '') + '" id="tab-sab">🔪 САБОТАЖ</button>' +
-    '<button class="modetab int' + (intMode ? ' on' : '') + '" id="tab-int"' + (PR.canIntercept || PR.intercept ? '' : ' disabled style="opacity:.35"') + '>🎯 ПЕРЕХВАТ</button></div>';
+  /* предатель */
+  h += '<div style="display:flex;gap:6px"><button class="btn' + (!intMode ? ' btn-gold' : '') + '" id="tab-sab" style="min-height:40px;font-size:12px">🔪 САБОТАЖ</button><button class="btn' + (intMode ? ' btn-gold' : '') + '" id="tab-int" style="min-height:40px;font-size:12px"' + (PR.canIntercept || PR.intercept ? '' : ' disabled') + '>🎯 ПЕРЕХВАТ</button></div>';
   if (!intMode) {
-    h += '<div class="grid12 scroll" style="max-height:36vh">' + ITEMS.map(it => itemCardHTML(it.id, sabSel === it.id ? 'sel-red' : '')).join('') + '</div>';
-    body.innerHTML = h;
-    if (PR.thrown) act.innerHTML = '<button class="btn btn-red" disabled>✓ Саботаж на столе</button>';
-    else if (ST.poolCount >= 3) act.innerHTML = '<button class="btn" disabled>Стол заполнен</button>';
-    else act.innerHTML = '<button class="btn btn-red" id="btn-sab"' + (sabSel ? '' : ' disabled') + '>Кинуть саботаж</button>';
-    body.querySelectorAll('.grid12 .itemcard').forEach(c => c.addEventListener('click', () => { sabSel = c.dataset.item; Sound.click(); haptic('light'); render(); }));
-    const sb = $('#btn-sab'); if (sb) sb.addEventListener('click', () => { Sound.whoosh(); haptic('heavy'); socket.emit('throw', { itemId: sabSel }); });
+    if (PR.thrown) {
+      h += '<div class="hint">саботаж на столе</div>';
+      body.innerHTML = h; act.innerHTML = ''; animatePool(); return;
+    }
+    h += '<div><div class="sect" style="margin-bottom:6px">ЛЮБОЙ ПРЕДМЕТ</div><div class="g4 scroll" style="max-height:34vh">' + ITEMS.map(it => itemCardHTML(it.id, armId === it.id ? 'sel-red' : '')).join('') + '</div><div class="hint">' + (armId ? 'тапни ещё раз — кинуть саботаж' : 'два тапа по предмету = саботаж') + '</div></div>';
+    body.innerHTML = h; act.innerHTML = ST.poolCount >= 3 ? '<div class="hint">стол заполнен</div>' : '';
+    body.querySelectorAll('.itemcard').forEach(c => c.addEventListener('click', () => {
+      const id = c.dataset.item;
+      if (armId === id) { Sound.whoosh(); haptic('heavy'); socket.emit('throw', { itemId: id }); }
+      else { armId = id; Sound.click(); haptic('light'); render(); }
+    }));
   } else {
-    h += '<div class="hand3">' + [0, 1, 2].map(i => intSel[i]
+    h += '<div><div class="sect" style="margin-bottom:6px">ПЕРЕХВАТ · ' + intSel.length + '/3</div><div class="g3">' + [0, 1, 2].map(i => intSel[i]
       ? '<div class="slot filled islot"><img src="' + IT(intSel[i]).img + '" alt=""><div class="nm">' + esc(IT(intSel[i]).name) + '</div></div>'
-      : '<div class="slot islot">' + (i + 1) + '</div>').join('') + '</div>';
-    h += '<div class="grid12 scroll" style="max-height:28vh">' + ITEMS.map(it => itemCardHTML(it.id, intSel.includes(it.id) ? 'sel' : '')).join('') + '</div>';
+      : '<div class="slot islot">' + (i + 1) + '</div>').join('') + '</div></div>';
+    h += '<div class="g4 scroll" style="max-height:26vh">' + ITEMS.map(it => itemCardHTML(it.id, intSel.includes(it.id) ? 'sel' : '')).join('') + '</div>';
     body.innerHTML = h;
-    if (PR.intercept) act.innerHTML = '<button class="btn btn-gold" disabled>✓ Перехват: ' + PR.intercept.map(i => esc(IT(i).name)).join(' · ') + '</button>';
-    else act.innerHTML = '<button class="btn btn-gold" id="btn-int"' + (intSel.length === 3 ? '' : ' disabled') + '>Зафиксировать (' + intSel.length + '/3)</button>';
-    body.querySelectorAll('.grid12 .itemcard').forEach(c => c.addEventListener('click', () => {
+    act.innerHTML = PR.intercept ? '<div class="hint">перехват зафиксирован</div>'
+      : '<button class="btn btn-gold" id="btn-int"' + (intSel.length === 3 ? '' : ' disabled') + '>Зафиксировать перехват</button>';
+    body.querySelectorAll('.g4 .itemcard').forEach(c => c.addEventListener('click', () => {
       const id = c.dataset.item, ix = intSel.indexOf(id);
       if (ix >= 0) intSel.splice(ix, 1); else if (intSel.length < 3) intSel.push(id);
       Sound.click(); render();
     }));
     const ib = $('#btn-int'); if (ib) ib.addEventListener('click', () => { Sound.drum(); haptic('medium'); socket.emit('intercept', { items: intSel }); });
   }
-  $('#tab-sab').addEventListener('click', () => { intMode = false; Sound.click(); render(); });
-  const ti = $('#tab-int'); if (ti) ti.addEventListener('click', () => { if (PR.canIntercept || PR.intercept) { intMode = true; Sound.click(); render(); } });
-  if (PR.isHost) { act.innerHTML += '<button class="btn btn-ghost" id="btn-early" style="min-height:44px;font-size:12px">⏩ Завершить досрочно</button>'; bindEarly(); }
+  $('#tab-sab').addEventListener('click', () => { intMode = false; armId = null; Sound.click(); render(); });
+  const ti = $('#tab-int'); if (ti) ti.addEventListener('click', () => { if (PR.canIntercept || PR.intercept) { intMode = true; armId = null; Sound.click(); render(); } });
   animatePool();
 }
-function bindEarly() { const b = $('#btn-early'); if (b) b.addEventListener('click', () => { Sound.click(); socket.emit('endEarly'); }); }
 
 const OUTCOME_TXT = { fixed: 'ПОЧИНЕНО!', sabotage: 'САБОТАЖ! СИСТЕМА УГРОБЛЕНА!', error: 'ОШИБКА РЕМОНТА! СИСТЕМА УГРОБЛЕНА!' };
 function renderReveal(body, act, fresh) {
@@ -329,30 +291,30 @@ function renderReveal(body, act, fresh) {
     const it = IT(c.itemId);
     return '<div class="itemcard locked pop' + (c.sabotage ? ' sab' : '') + '" style="animation-delay:' + (i * 0.12) + 's"><img src="' + it.img + '" alt=""><div class="nm">' + esc(it.name) + (c.sabotage ? ' 🔪' : '') + '</div></div>';
   }).join('');
-  body.innerHTML = '<div class="hand3">' + cards + '</div>' +
-    '<div class="tiny muted" style="text-align:center">Рецепт: ' + r.recipe.map(i => esc(IT(i).name)).join(' · ') + (r.interceptHit ? ' · <span style="color:var(--red)">перехват угадан</span>' : '') + '</div>' +
+  body.innerHTML = evCardHTML() + '<div><div class="sect" style="margin-bottom:6px">СТОЛ РЕМОНТА</div><div class="g3">' + cards + '</div></div>' +
+    '<div class="hint">Рецепт: ' + r.recipe.map(i => esc(IT(i).name)).join(' · ') + (r.interceptHit ? ' · перехват угадан' : '') + '</div>' +
     '<div id="rv-banner"></div>';
   if (fresh) setTimeout(() => {
     const b = $('#rv-banner'); if (!b) return;
     const good = r.outcome === 'fixed';
-    b.innerHTML = '<div class="banner slam ' + (good ? 'banner-green' : 'banner-red') + ' display" style="font-size:16px">' + OUTCOME_TXT[r.outcome] + '</div>';
+    b.innerHTML = '<div class="banner slam ' + (good ? 'banner-green' : 'banner-red') + '">' + OUTCOME_TXT[r.outcome] + '</div>';
     good ? Sound.good() : Sound.bad(); haptic(good ? 'ok' : 'bad');
-  }, 600);
+  }, 500);
 }
 
 function renderVote(body, act) {
   act.innerHTML = '';
-  if (!PR || !PR.alive) { body.innerHTML = '<div class="display" style="font-size:22px;text-align:center">⚖️ СУД</div><div class="muted" style="text-align:center">Голосуют живые. Ты в бане ♨️</div><div class="pill" style="align-self:center">' + (ST.vote ? ST.vote.voted + '/' + ST.vote.total : '') + ' голосов</div>'; return; }
+  if (!PR || !PR.alive) { body.innerHTML = '<div class="display" style="font-size:20px;text-align:center">⚖️ СУД</div><div class="hint">голосуют живые · ты в бане ♨️</div><div class="pill" style="align-self:center">' + (ST.vote ? ST.vote.voted + '/' + ST.vote.total : '') + '</div>'; return; }
   if (PR.vote != null) {
-    const t = PR.vote === 'skip' ? 'Пропустить' : (ST.players.find(p => p.id === PR.vote) || {}).name;
-    body.innerHTML = '<div class="display" style="font-size:22px;text-align:center">⚖️ СУД</div><div class="banner banner-green">✓ Голос учтён: ' + esc(t) + '</div>';
+    const t = PR.vote === 'skip' ? 'пропуск' : (ST.players.find(p => p.id === PR.vote) || {}).name;
+    body.innerHTML = '<div class="display" style="font-size:20px;text-align:center">⚖️ СУД</div><div class="banner banner-green">голос учтён: ' + esc(t) + '</div>';
     return;
   }
   const alive = ST.players.filter(p => p.alive);
-  body.innerHTML = '<div class="display" style="font-size:22px;text-align:center">⚖️ СУД</div>' +
-    '<p class="muted tiny" style="text-align:center">Кто саботировал? Отправь в баню ♨️</p>' +
-    alive.map(p => '<button class="voterow" data-vote="' + p.id + '"><div class="avatar">' + (p.isBot ? '🤴' : esc(p.name[0])) + '</div>' + esc(p.name) + '</button>').join('') +
-    '<button class="btn btn-ghost" data-vote="skip" style="min-height:48px;font-size:13px">Пропустить</button>';
+  body.innerHTML = '<div class="display" style="font-size:20px;text-align:center">⚖️ СУД</div>' +
+    '<div class="hint">кого в баню ♨️</div>' +
+    alive.map(p => '<button class="row" data-vote="' + p.id + '"><div class="av">' + (p.isBot ? '🤴' : esc(p.name[0])) + '</div>' + esc(p.name) + '</button>').join('') +
+    '<button class="btn btn-ghost" data-vote="skip" style="min-height:44px;font-size:13px">Пропустить</button>';
   body.querySelectorAll('[data-vote]').forEach(b => b.addEventListener('click', () => { Sound.drum(); haptic('medium'); socket.emit('vote', { target: b.dataset.vote }); }));
 }
 
@@ -361,30 +323,30 @@ function renderVoteResult(body, act, fresh) {
   const vr = ST.voteResult; if (!vr) return;
   if (vr.eliminated) {
     const sab = vr.eliminated.role === 'sab';
-    body.innerHTML = '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">' +
-      '<div class="steam display" style="font-size:28px;text-align:center">' + esc(vr.eliminated.name) + '</div>' +
-      '<div class="display ' + (sab ? 'role-sab' : 'role-civ') + ' slam" style="font-size:36px">' + (sab ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</div>' +
-      '<div class="muted">в бане ♨️</div></div>';
+    body.innerHTML = '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">' +
+      '<div class="hint">В БАНЮ ♨️</div>' +
+      '<div class="display slam" style="font-size:30px;text-align:center">' + esc(vr.eliminated.name) + '</div>' +
+      '<div class="display ' + (sab ? '' : '') + ' pop" style="font-size:22px;color:' + (sab ? 'var(--red)' : 'var(--text)') + '">' + (sab ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</div></div>';
     if (fresh) { sab ? Sound.bad() : Sound.good(); haptic(sab ? 'bad' : 'ok'); }
   } else {
-    body.innerHTML = '<div style="flex:1;display:flex;align-items:center;justify-content:center"><div class="banner banner-red fadeup" style="width:100%">' + (vr.reason === 'skip' ? 'Суд пропущен — никто не выбыл' : 'Голоса разделились — никто не выбыл') + '</div></div>';
+    body.innerHTML = '<div style="flex:1;display:flex;align-items:center;justify-content:center"><div class="banner banner-red fadeup" style="width:100%">' + (vr.reason === 'skip' ? 'суд пропущен' : 'голоса разделились') + '</div></div>';
   }
 }
 
 function renderGameover(body, act, fresh) {
   const g = ST.gameover; if (!g) return;
   const win = g.winner === 'civ';
-  body.innerHTML = '<div class="display slam" style="font-size:26px;text-align:center;color:' + (win ? 'var(--gold2)' : 'var(--red)') + '">' + (win ? '🤴 ПОБЕДА МИРНЫХ' : '🔪 ПОБЕДА ПРЕДАТЕЛЕЙ') + '</div>' +
-    '<div class="muted tiny" style="text-align:center">' + esc(g.reason) + ' · ' + ST.scores.civ + ':' + ST.scores.sab + '</div>' +
-    g.players.map(p => '<div class="voterow" style="cursor:default"><div class="avatar">' + (p.role === 'sab' ? '🔪' : '🤴') + '</div><span style="flex:1">' + esc(p.name) + (p.alive ? '' : ' ♨️') + '</span><b style="color:' + (p.role === 'sab' ? 'var(--red)' : 'var(--gold2)') + '">' + (p.role === 'sab' ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</b></div>').join('') +
-    '<div class="display" style="font-size:14px;margin-top:4px;color:var(--gold2)">Лог раундов</div>' +
-    g.log.map(l => '<div class="logrow"><b>Р' + l.round + ' · ' + esc(EV(l.eventId).name) + '</b> — <span style="color:' + (l.outcome === 'fixed' ? '#7FD68F' : 'var(--red)') + '">' + OUTCOME_TXT[l.outcome] + '</span>' +
-      '<div class="tiny muted" style="margin-top:4px">Рецепт: ' + l.recipe.map(i => esc(IT(i).name)).join(', ') + '</div>' +
-      '<div class="tiny" style="margin-top:4px">' + (l.cards.length ? l.cards.map(c => esc(c.name) + ' → ' + esc(IT(c.itemId).name) + (c.sabotage ? ' 🔪' : '')).join('<br>') : 'карты не кинули') + '</div>' +
-      (l.eliminated ? '<div class="tiny" style="margin-top:4px;color:var(--gold2)">♨️ ' + esc(l.eliminated.name) + ' — ' + (l.eliminated.role === 'sab' ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</div>' : '') + '</div>').join('');
-  act.innerHTML = (PR && PR.isHost) ? '<button class="btn btn-gold" id="btn-again">🤴 Сыграть ещё</button>' : '<div class="muted tiny" style="text-align:center;padding:8px">Хост может запустить новую игру</div>';
+  body.innerHTML = '<div class="display slam" style="font-size:24px;text-align:center;color:' + (win ? 'var(--gold2)' : 'var(--red)') + '">' + (win ? '🤴 ПОБЕДА МИРНЫХ' : '🔪 ПОБЕДА ПРЕДАТЕЛЕЙ') + '</div>' +
+    '<div class="hint">' + esc(g.reason) + ' · ' + ST.scores.civ + ':' + ST.scores.sab + '</div>' +
+    g.players.map(p => '<div class="row"><div class="av">' + (p.role === 'sab' ? '🔪' : '🤴') + '</div><span style="flex:1">' + esc(p.name) + (p.alive ? '' : ' ♨️') + '</span><b style="color:' + (p.role === 'sab' ? 'var(--red)' : 'var(--gold2)') + ';font-size:12px">' + (p.role === 'sab' ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</b></div>').join('') +
+    '<div class="sect" style="margin-top:4px">ЛОГ</div>' +
+    g.log.map(l => '<div class="row" style="flex-direction:column;align-items:flex-start;gap:3px;font-size:13px"><b>Р' + l.round + ' · ' + esc(EV(l.eventId).name) + ' — <span style="color:' + (l.outcome === 'fixed' ? '#7FD68F' : 'var(--red)') + '">' + (l.outcome === 'fixed' ? 'починено' : l.outcome === 'sabotage' ? 'саботаж' : 'ошибка') + '</span></b>' +
+      '<span class="tiny muted">рецепт: ' + l.recipe.map(i => esc(IT(i).name)).join(', ') + '</span>' +
+      '<span class="tiny">' + (l.cards.length ? l.cards.map(c => esc(c.name) + ' → ' + esc(IT(c.itemId).name) + (c.sabotage ? ' 🔪' : '')).join(' · ') : 'не кидали') + '</span>' +
+      (l.eliminated ? '<span class="tiny" style="color:var(--gold2)">♨️ ' + esc(l.eliminated.name) + '</span>' : '') + '</div>').join('');
+  act.innerHTML = (PR && PR.isHost) ? '<button class="btn btn-gold" id="btn-again">🤴 Сыграть ещё</button>' : '<div class="hint">хост может начать заново</div>';
   const ab = $('#btn-again'); if (ab) ab.addEventListener('click', () => { Sound.click(); socket.emit('restart'); });
-  if (fresh) { Sound.fanfare(win); haptic(win ? 'ok' : 'bad'); confetti(win ? ['#D8B45C', '#F0D080', '#EDEDEF', '#46A758'] : ['#E5484D', '#D8B45C', '#7F1D1D', '#F0D080']); }
+  if (fresh) { Sound.fanfare(win); haptic(win ? 'ok' : 'bad'); confetti(win ? ['#D8B45C', '#F0D080', '#EDEDEF', '#46A758'] : ['#E5484D', '#D8B45C', '#F0D080']); }
 }
 
 setInterval(() => {
