@@ -3,42 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0C0C0E">
+<meta name="theme-color" content="#0B0B0C">
 <title>СУШЬ БЛЕФУЕТ · ТВ</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤴</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared.css">
 <style>
-  body{font-size:clamp(14px,1.3vw,22px)}
-  .tvwrap{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:2.2vw 3vw}
-  .tvtop{display:flex;align-items:center;gap:1.2vw;margin-bottom:1.2vw}
-  .tvlogo{font-size:clamp(18px,1.8vw,32px);font-weight:800;letter-spacing:.04em}
-  .score{display:flex;align-items:center;gap:1vw;font-size:clamp(16px,1.8vw,34px);font-weight:800}
-  .score .s{padding:.4vw 1.2vw;border-radius:1vw;background:var(--card);border:1px solid var(--line)}
+  body{font-size:clamp(14px,1.2vw,22px)}
+  .tvwrap{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:2vw 3vw}
+  .tvtop{display:flex;align-items:center;gap:1vw;margin-bottom:1vw}
+  .tvlogo{font-size:clamp(16px,1.6vw,30px);font-weight:800}
+  .score{font-size:clamp(15px,1.6vw,30px);font-weight:800}
   .score .sab{color:var(--red)}
-  .tvtimer{font-size:clamp(24px,2.6vw,52px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold2)}
+  .tvtimer{font-size:clamp(20px,2.2vw,44px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold2)}
   .tvbody{flex:1;min-height:0;display:flex;flex-direction:column}
-  .lobby-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3vw;flex:1;min-height:0;align-items:center}
-  .joinlink{background:var(--card);border:1px solid var(--line);border-radius:1.2vw;padding:1vw 1.4vw;font-size:clamp(13px,1.2vw,22px);word-break:break-all}
-  .pchip{display:flex;align-items:center;gap:.8vw;background:var(--card);border:1px solid var(--line);border-radius:1.2vw;padding:1vw 1.4vw;font-weight:700;font-size:clamp(15px,1.5vw,26px)}
-  .pchip .avatar{width:2.4vw;height:2.4vw;min-width:32px;min-height:32px;border-radius:.8vw;display:flex;align-items:center;justify-content:center;background:var(--card2);border:1px solid var(--line);color:var(--gold2);font-weight:800}
-  .dutyplate{display:inline-flex;align-items:center;gap:1vw;background:#0C0C0Ecc;border:1px solid #D8B45C66;border-radius:1.4vw;padding:1.1vw 2.2vw;font-size:clamp(20px,2.4vw,48px);font-weight:800;backdrop-filter:blur(6px)}
-  .tvslots{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;width:min(52vw,860px);margin:0 auto}
-  .tvslots .slot,.tvslots .flip3d{aspect-ratio:.8}
-  .tvslots .nm{font-size:clamp(12px,1.1vw,20px)}
-  .evname{font-size:clamp(36px,5vw,100px);line-height:1.05;text-shadow:0 4px 30px #000}
-  .evdesc{font-size:clamp(15px,1.6vw,30px);color:var(--muted);max-width:60vw}
-  .revealgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;width:min(60vw,980px);margin:0 auto}
-  .revealgrid .itemcard{aspect-ratio:.78;display:flex;flex-direction:column}
-  .revealgrid .itemcard img{flex:1;min-height:0}
-  .revealgrid .nm{font-size:clamp(14px,1.4vw,24px)}
-  .tvbanner{font-size:clamp(24px,3.2vw,64px);padding:1.5vw 3vw;border-radius:1.6vw}
-  .votegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16vw,1fr));gap:1.2vw;width:min(80vw,1300px);margin:0 auto}
-  .votename{font-size:clamp(44px,7vw,150px);line-height:1.05}
-  .logtable{width:100%;border-collapse:collapse;font-size:clamp(12px,1.1vw,20px)}
-  .logtable td,.logtable th{padding:.6vw .9vw;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .lobby-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3vw;flex:1;min-height:0;align-items:center}
+  .joinlink{background:var(--card);border:1px solid var(--line);border-radius:1.2vw;padding:.9vw 1.3vw;font-size:clamp(12px,1.1vw,20px);word-break:break-all}
+  .pchip{display:flex;align-items:center;gap:.8vw;background:var(--card);border:1px solid var(--line);border-radius:1.2vw;padding:.9vw 1.3vw;font-weight:700;font-size:clamp(14px,1.4vw,26px)}
+  .pchip .av{width:2.3vw;height:2.3vw;min-width:30px;min-height:30px;border-radius:.7vw;font-size:clamp(12px,1.1vw,20px)}
+  .dutyplate{display:inline-flex;align-items:center;gap:.8vw;background:var(--card);border:1px solid #D8B45C55;border-radius:1.2vw;padding:1vw 2vw;font-size:clamp(18px,2.2vw,44px);font-weight:800}
+  .tvslots{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw;width:min(46vw,760px);margin:0 auto}
+  .tvslots .slot,.tvslots .flip3d{aspect-ratio:.85}
+  .evbig{width:min(46vw,820px);border-radius:1.6vw}
+  .evbig img{aspect-ratio:16/9}
+  .evbig .t{padding:1.2vw 1.6vw}
+  .evbig .nm{font-size:clamp(24px,3vw,60px)}
+  .evbig .ds{font-size:clamp(13px,1.3vw,26px)}
+  .revealgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;width:min(52vw,860px);margin:0 auto}
+  .revealgrid .itemcard{aspect-ratio:.85;display:flex;flex-direction:column}
+  .revealgrid .itemcard img{flex:1;min-height:0;aspect-ratio:auto}
+  .revealgrid .nm{font-size:clamp(12px,1.2vw,22px)}
+  .tvbanner{font-size:clamp(22px,3vw,60px);padding:1.4vw 3vw;border-radius:1.4vw}
+  .votegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15vw,1fr));gap:1vw;width:min(78vw,1250px);margin:0 auto}
+  .votename{font-size:clamp(40px,6.5vw,140px);line-height:1.05}
+  .logtable{width:100%;border-collapse:collapse;font-size:clamp(11px,1vw,19px)}
+  .logtable td,.logtable th{padding:.5vw .8vw;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
   .logtable th{color:var(--muted);font-size:.85em;text-transform:uppercase;letter-spacing:.08em}
-  .go-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:2.4vw;flex:1;min-height:0}
+  .go-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:2vw;flex:1;min-height:0}
+  .tvnext{min-height:0;padding:.8vw 2vw;font-size:clamp(13px,1.3vw,24px);width:auto;border-radius:1.2vw}
 </style>
 </head>
 <body>
@@ -48,6 +50,7 @@
     <div class="tvtop">
       <div class="tvlogo">🤴 СУШЬ <b style="color:var(--gold2)">БЛЕФУЕТ</b></div>
       <div style="flex:1"></div>
+      <button class="iconbtn" id="lrules">📜</button>
       <button class="iconbtn" id="tsnd">🔊</button>
     </div>
     <div class="tvbody" id="lobby-body"></div>
@@ -55,20 +58,28 @@
 </section>
 
 <section class="screen" id="tv-game">
-  <div class="bgphoto" id="tv-bg"></div>
-  <div class="bgscrim" style="background:linear-gradient(180deg,#0C0C0Ed9 0%,#0C0C0E99 45%,#0C0C0Ee8 100%)"></div>
   <div class="tvwrap">
     <div class="tvtop">
-      <span class="pill pill-gold" id="tv-round" style="font-size:clamp(13px,1.2vw,24px)"></span>
-      <div class="score"><span class="s">🛠 <b id="sc-civ">0</b></span><span style="color:var(--dim)">:</span><span class="s sab"><b id="sc-sab">0</b> 🔪</span></div>
+      <span class="pill pill-gold" id="tv-round"></span>
+      <div class="score">🛠 <b id="sc-civ">0</b> : <b id="sc-sab" class="sab">0</b> 🔪</div>
       <div style="flex:1"></div>
       <div class="tvtimer" id="tv-timer">—</div>
+      <button class="btn btn-gold tvnext" id="tv-next" style="display:none">⏭ Далее</button>
+      <button class="iconbtn" id="grules">📜</button>
       <button class="iconbtn" id="tsnd2">🔊</button>
     </div>
-    <div class="timerbar" style="margin-bottom:1.2vw"><i id="tv-timerbar" style="width:100%"></i></div>
+    <div class="timerbar" style="margin-bottom:1vw"><i id="tv-timerbar" style="width:100%"></i></div>
     <div class="tvbody" id="tv-body"></div>
   </div>
 </section>
+
+<div class="rules-veil" id="tvrules-veil">
+  <div class="rules-card scroll" style="width:min(900px,92vw)">
+    <div class="display" style="font-size:clamp(20px,2.4vw,44px);color:var(--gold2);text-align:center">🤴 ПРАВИЛА</div>
+    <div id="tvrules-body" style="font-size:clamp(13px,1.3vw,24px)"></div>
+    <button class="btn btn-gold" id="tvrules-close" style="width:auto;align-self:center;padding:.8vw 3vw">Закрыть</button>
+  </div>
+</div>
 
 <script src="/socket.io/socket.io.js"></script>
 <script src="/shared.js"></script>
@@ -78,18 +89,24 @@ const socket = io();
 let ST = null, phaseKey = '', revealTimers = [], lastCount = 0;
 const savedCode = sessionStorage.getItem('sush_tv');
 bindSoundBtn($('#tsnd')); bindSoundBtn($('#tsnd2'));
+$('#tvrules-body').innerHTML = RULES_HTML;
 const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); };
+const openRules = () => { Sound.click(); $('#tvrules-veil').classList.add('on'); };
+$('#lrules').addEventListener('click', openRules);
+$('#grules').addEventListener('click', openRules);
+$('#tvrules-close').addEventListener('click', () => { Sound.click(); $('#tvrules-veil').classList.remove('on'); });
 
 function lobbyHome() {
   show('#tv-lobby');
   $('#lobby-body').innerHTML =
-    '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8vw;text-align:center">' +
-    '<div style="font-size:clamp(56px,7vw,140px)">🤴</div>' +
-    '<div class="display" style="font-size:clamp(40px,6vw,120px);line-height:1.05">СУШЬ <span style="color:var(--gold2)">БЛЕФУЕТ</span></div>' +
-    '<p class="muted" style="font-size:clamp(14px,1.4vw,28px);max-width:50vw">Пати-игра про ремонт, блеф и предателей. 5–10 игроков, телефоны + этот экран.</p>' +
-    '<button class="btn btn-gold" id="btn-create" style="width:auto;padding:1.1vw 3.6vw;font-size:clamp(15px,1.5vw,30px);min-height:0">Создать комнату</button>' +
-    '<span class="tiny muted">или войди по коду с телефона</span></div>';
+    '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vw;text-align:center">' +
+    '<div style="font-size:clamp(50px,6.5vw,130px)">🤴</div>' +
+    '<div class="display" style="font-size:clamp(36px,5.5vw,110px);line-height:1.05">СУШЬ <span style="color:var(--gold2)">БЛЕФУЕТ</span></div>' +
+    '<p class="muted" style="font-size:clamp(13px,1.3vw,26px);max-width:46vw">Пати-игра про ремонт, блеф и предателей</p>' +
+    '<button class="btn btn-gold" id="btn-create" style="width:auto;padding:1vw 3.4vw;font-size:clamp(14px,1.4vw,28px);min-height:0">Создать комнату</button>' +
+    '<button class="btn btn-ghost" id="btn-rules2" style="width:auto;padding:.8vw 2.6vw;font-size:clamp(12px,1.1vw,22px);min-height:0">📜 Правила для всех</button></div>';
   $('#btn-create').addEventListener('click', () => { Sound.click(); socket.emit('createRoom'); });
+  $('#btn-rules2').addEventListener('click', openRules);
 }
 socket.on('connect', () => { if (savedCode) socket.emit('tvJoin', { code: savedCode }); else if (!ST) lobbyHome(); });
 socket.on('roomCreated', d => { sessionStorage.setItem('sush_tv', d.code); });
@@ -97,13 +114,23 @@ socket.on('tvFail', () => { sessionStorage.removeItem('sush_tv'); lobbyHome(); }
 socket.on('state', s => { ST = s; render(); });
 if (!savedCode) lobbyHome();
 
+function nextLabel() {
+  if (!ST) return null;
+  if (ST.phase === 'discussion') return '⏭ Начать голосование';
+  if (ST.phase === 'reveal') return '⏭ Суд';
+  if (ST.phase === 'voteResult') return '⏭ Дальше';
+  return null;
+}
 function render() {
   if (!ST) return;
   if (ST.phase === 'lobby') { renderLobby(); return; }
   show('#tv-game');
-  if (ST.event) $('#tv-bg').style.backgroundImage = 'url(' + ST.event.img + ')';
   $('#tv-round').textContent = 'Раунд ' + ST.round + '/' + ST.maxRounds;
   $('#sc-civ').textContent = ST.scores.civ; $('#sc-sab').textContent = ST.scores.sab;
+  const nl = nextLabel();
+  const nb = $('#tv-next');
+  nb.style.display = nl ? '' : 'none';
+  if (nl) nb.textContent = nl;
   const key = ST.phase + ':' + ST.round;
   const fresh = key !== phaseKey;
   if (fresh) {
@@ -113,13 +140,13 @@ function render() {
     if (ST.phase === 'vote') Sound.drum();
   }
   const b = $('#tv-body');
-  if (ST.phase === 'spin') renderSpin(b, fresh);
-  else if (ST.phase === 'discussion') renderDiscussion(b);
+  if (ST.phase === 'spin' || ST.phase === 'discussion') renderDiscussion(b, fresh);
   else if (ST.phase === 'reveal') renderReveal(b, fresh);
   else if (ST.phase === 'vote') renderVote(b);
   else if (ST.phase === 'voteResult') renderVoteResult(b, fresh);
   else if (ST.phase === 'gameover') renderGameover(b, fresh);
 }
+$('#tv-next').addEventListener('click', () => { Sound.click(); socket.emit('next'); });
 
 function renderLobby() {
   show('#tv-lobby');
@@ -129,22 +156,21 @@ function renderLobby() {
   const tgLink = ST.botUsername ? 'https://t.me/' + ST.botUsername + '/app?startapp=' + ST.code : null;
   $('#lobby-body').innerHTML =
     '<div class="lobby-grid">' +
-    '<div style="display:flex;flex-direction:column;gap:1.4vw;align-items:flex-start">' +
-    '<div class="muted" style="letter-spacing:.25em;font-weight:700">КОД КОМНАТЫ</div>' +
+    '<div style="display:flex;flex-direction:column;gap:1.2vw;align-items:flex-start">' +
+    '<div class="sect">КОД КОМНАТЫ</div>' +
     '<div class="bigcode">' + ST.code.split('').map(c => '<span class="pop">' + c + '</span>').join('') + '</div>' +
     '<div class="joinlink">📱 ' + esc(webLink) + '</div>' +
     (tgLink ? '<div class="joinlink">🤴 ' + esc(tgLink) + '</div>' : '') +
-    '<div class="joinlink" style="font-size:clamp(11px,1vw,18px);line-height:1.6">🤴 <b style="color:var(--gold2)">Правила:</b> 7 раундов · 2 дежурных намёками объясняют рецепт из 3 предметов · мирные кидают карты в стол ремонта (3 слота, анонимно) · предатели саботируют или угадывают перехват · 4 очка или изгнание всех предателей = победа · суд 30 сек, выбывший в бане ♨️</div>' +
     '<div style="display:flex;gap:1vw;width:100%">' +
-    '<button class="btn btn-ghost" id="btn-copy" style="font-size:clamp(12px,1.1vw,20px);min-height:0;padding:1vw">📋 Копировать</button>' +
-    '<button class="btn btn-ghost" id="btn-tvbots" style="font-size:clamp(12px,1.1vw,20px);min-height:0;padding:1vw">🤴 Демо-боты</button></div>' +
-    '<div class="muted tiny">Хост начинает со своего телефона · состав добьётся ботами до ' + (ST.targetSize || 7) + '</div>' +
+    '<button class="btn" id="btn-copy" style="min-height:0;padding:.9vw;font-size:clamp(12px,1.1vw,20px)">📋 Копировать</button>' +
+    '<button class="btn" id="btn-tvbots" style="min-height:0;padding:.9vw;font-size:clamp(12px,1.1vw,20px)">🤴 Демо-боты</button></div>' +
+    '<div class="tiny muted">хост начинает с телефона · состав добьётся ботами до ' + (ST.targetSize || 7) + '</div>' +
     '</div>' +
-    '<div class="scroll" style="max-height:64vh;display:flex;flex-direction:column;gap:1vw">' +
-    '<div class="muted" style="font-weight:700;letter-spacing:.2em">ИГРОКИ · ' + ST.players.length + '/10</div>' +
+    '<div class="scroll" style="max-height:66vh;display:flex;flex-direction:column;gap:.9vw">' +
+    '<div class="sect">ИГРОКИ · ' + ST.players.length + '/10</div>' +
     (ST.players.length ? ST.players.map(p =>
-      '<div class="pchip pop"><div class="avatar">' + (p.isBot ? '🤴' : esc(p.name[0])) + '</div>' +
-      '<span style="flex:1">' + esc(p.name) + '</span>' + (p.id === ST.hostId ? '👑' : '') + (p.isBot ? '<span class="tiny muted">бот</span>' : '<span class="dot' + (p.connected ? '' : ' off') + '"></span>') + '</div>').join('')
+      '<div class="pchip pop"><div class="av">' + (p.isBot ? '🤴' : esc(p.name[0])) + '</div>' +
+      '<span style="flex:1">' + esc(p.name) + '</span>' + (p.id === ST.hostId ? '<span class="tag host">хост</span>' : '') + (p.isBot ? '<span class="tag">бот</span>' : '<span class="dot' + (p.connected ? '' : ' off') + '"></span>') + '</div>').join('')
       : '<div class="muted" style="padding:2vw 0">Пока пусто… заходите по коду 🤴</div>') +
     '</div></div>';
   $('#btn-copy').addEventListener('click', () => {
@@ -155,27 +181,23 @@ function renderLobby() {
   $('#btn-tvbots').addEventListener('click', () => { Sound.click(); socket.emit('bots', { count: ST.targetSize || 7 }); });
 }
 
-function renderSpin(b, fresh) {
-  if (!fresh || !ST.event) return;
-  b.innerHTML = '<div style="flex:1;display:flex;align-items:center;justify-content:center"><div class="evcard pop" style="width:min(46vw,820px)"><img src="' + ST.event.img + '" alt=""><div class="t"><div class="muted tiny" style="letter-spacing:.2em">ЧТО СЛОМАЛОСЬ</div><div class="display" style="font-size:clamp(22px,2.4vw,48px)">' + esc(ST.event.name) + '</div><div class="muted" style="font-size:clamp(13px,1.2vw,24px)">' + esc(ST.event.desc) + '</div></div></div></div>';
-}
-
-function renderDiscussion(b) {
+function renderDiscussion(b, fresh) {
+  if (!ST.event) return;
   const dn = ST.duty.map(id => { const p = ST.players.find(x => x.id === id); return p ? p.name : '?'; });
   const items = ST.poolItems || [];
   const slots = [0, 1, 2].map(i => items[i]
     ? '<div class="slot filled pop"><img src="' + IT(items[i]).img + '" alt=""><div class="nm">' + esc(IT(items[i]).name) + '</div></div>'
     : '<div class="slot">🤴</div>').join('');
   b.innerHTML =
-    '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5vw;text-align:center">' +
-    '<div class="evname display fadeup">' + esc(ST.event.name) + '</div>' +
-    '<div class="evdesc">' + esc(ST.event.desc) + '</div>' +
-    '<div style="display:flex;gap:1.4vw;flex-wrap:wrap;justify-content:center">' +
-    dn.map(n => '<div class="dutyplate">🧑‍🔧 ' + esc(n) + '</div>').join('') + '</div>' +
-    (ST.interceptCount ? '<div class="pill pill-red pop" style="font-size:clamp(13px,1.2vw,24px)">⚠ Перехват зафиксирован</div>' : '') +
-    '</div>' +
-    '<div style="padding-bottom:.6vw"><div class="muted tiny" style="text-align:center;margin-bottom:.8vw;letter-spacing:.2em">СТОЛ РЕМОНТА · ' + items.length + '/3 · кто кинул — секрет</div>' +
-    '<div class="tvslots">' + slots + '</div></div>';
+    '<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:3vw">' +
+    '<div class="evcard evbig' + (fresh ? ' pop' : '') + '"><img src="' + ST.event.img + '" alt=""><div class="t"><div class="nm">' + esc(ST.event.name) + '</div><div class="ds">' + esc(ST.event.desc) + '</div></div></div>' +
+    '<div style="display:flex;flex-direction:column;gap:1.4vw;align-items:center">' +
+    '<div class="sect">ДЕЖУРНЫЕ</div>' +
+    '<div style="display:flex;gap:1vw;flex-wrap:wrap;justify-content:center">' + dn.map(n => '<div class="dutyplate">🧑‍🔧 ' + esc(n) + '</div>').join('') + '</div>' +
+    (ST.interceptCount ? '<div class="pill pill-red pop">⚠ перехват зафиксирован</div>' : '') +
+    '<div class="sect" style="margin-top:1vw">СТОЛ РЕМОНТА · ' + items.length + '/3 · кто кинул — секрет</div>' +
+    '<div class="tvslots">' + slots + '</div>' +
+    '</div></div>';
 }
 
 const OUT = { fixed: 'ПОЧИНЕНО!', sabotage: 'САБОТАЖ! СИСТЕМА УГРОБЛЕНА!', error: 'ОШИБКА РЕМОНТА! СИСТЕМА УГРОБЛЕНА!' };
@@ -183,13 +205,13 @@ function renderReveal(b, fresh) {
   const r = ST.reveal; if (!r) return;
   const cards = [0, 1, 2].map(i => {
     const c = r.cards[i];
-    if (!c) return '<div class="slot" style="aspect-ratio:.78">пусто</div>';
+    if (!c) return '<div class="slot" style="aspect-ratio:.85">пусто</div>';
     const it = IT(c.itemId);
-    return '<div class="itemcard locked pop' + (c.sabotage ? ' sab' : '') + '" style="animation-delay:' + (i * 0.15) + 's;aspect-ratio:.78;display:flex;flex-direction:column"><img src="' + it.img + '" alt="" style="flex:1;min-height:0"><div class="nm">' + esc(it.name) + (c.sabotage ? ' 🔪' : '') + '</div></div>';
+    return '<div class="itemcard locked pop' + (c.sabotage ? ' sab' : '') + '" style="animation-delay:' + (i * 0.15) + 's;aspect-ratio:.85;display:flex;flex-direction:column"><img src="' + it.img + '" alt="" style="flex:1;min-height:0;aspect-ratio:auto"><div class="nm">' + esc(it.name) + (c.sabotage ? ' 🔪' : '') + '</div></div>';
   }).join('');
-  b.innerHTML = '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.8vw">' +
+  b.innerHTML = '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vw">' +
     '<div class="revealgrid">' + cards + '</div>' +
-    '<div class="muted" style="text-align:center">Рецепт: ' + r.recipe.map(i => esc(IT(i).name)).join(' · ') + (r.interceptHit ? ' · <span style="color:var(--red)">перехват угадан</span>' : '') + '</div>' +
+    '<div class="muted">Рецепт: ' + r.recipe.map(i => esc(IT(i).name)).join(' · ') + (r.interceptHit ? ' · перехват угадан' : '') + '</div>' +
     '<div id="tv-banner" style="display:flex;justify-content:center"></div></div>';
   const banner = () => {
     const el = $('#tv-banner'); if (!el || el.innerHTML) return;
@@ -197,25 +219,25 @@ function renderReveal(b, fresh) {
     el.innerHTML = '<div class="banner tvbanner display slam ' + (good ? 'banner-green' : 'banner-red') + '">' + OUT[r.outcome] + '</div>';
     good ? Sound.good() : Sound.bad();
   };
-  if (fresh) revealTimers.push(setTimeout(banner, 800)); else banner();
+  if (fresh) revealTimers.push(setTimeout(banner, 700)); else banner();
 }
 
 function renderVote(b) {
   const alive = ST.players.filter(p => p.alive);
-  b.innerHTML = '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:2vw">' +
-    '<div class="display" style="font-size:clamp(32px,4.2vw,86px);text-align:center">⚖️ СУД</div>' +
-    '<div class="muted" style="text-align:center">Голосуйте на телефонах · ' + (ST.vote ? ST.vote.voted + '/' + ST.vote.total : '') + '</div>' +
-    '<div class="votegrid">' + alive.map(p => '<div class="pchip" style="justify-content:center"><div class="avatar">' + (p.isBot ? '🤴' : esc(p.name[0])) + '</div>' + esc(p.name) + '</div>').join('') + '</div></div>';
+  b.innerHTML = '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8vw">' +
+    '<div class="display" style="font-size:clamp(30px,4vw,80px)">⚖️ СУД</div>' +
+    '<div class="muted">голосуют на телефонах · ' + (ST.vote ? ST.vote.voted + '/' + ST.vote.total : '') + '</div>' +
+    '<div class="votegrid">' + alive.map(p => '<div class="pchip" style="justify-content:center"><div class="av">' + (p.isBot ? '🤴' : esc(p.name[0])) + '</div>' + esc(p.name) + '</div>').join('') + '</div></div>';
 }
 
 function renderVoteResult(b, fresh) {
   const vr = ST.voteResult; if (!vr) return;
   if (vr.eliminated) {
     const sab = vr.eliminated.role === 'sab';
-    b.innerHTML = '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4vw;text-align:center">' +
-      '<div class="muted" style="letter-spacing:.3em;font-weight:700">В БАНЮ ♨️</div>' +
-      '<div class="votename display steam slam">' + esc(vr.eliminated.name) + '</div>' +
-      '<div class="display ' + (sab ? 'role-sab' : 'role-civ') + '" style="font-size:clamp(28px,3.8vw,80px)">' + (sab ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</div></div>';
+    b.innerHTML = '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vw;text-align:center">' +
+      '<div class="sect">В БАНЮ ♨️</div>' +
+      '<div class="votename display slam">' + esc(vr.eliminated.name) + '</div>' +
+      '<div class="display pop" style="font-size:clamp(26px,3.4vw,72px);color:' + (sab ? 'var(--red)' : 'var(--text)') + '">' + (sab ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</div></div>';
     if (fresh) { sab ? Sound.bad() : Sound.good(); }
   } else {
     b.innerHTML = '<div style="flex:1;display:flex;align-items:center;justify-content:center"><div class="banner banner-red tvbanner display fadeup">' + (vr.reason === 'skip' ? 'СУД ПРОПУЩЕН' : 'ГОЛОСА РАЗДЕЛИЛИСЬ') + '</div></div>';
@@ -227,20 +249,20 @@ function renderGameover(b, fresh) {
   const g = ST.gameover; if (!g) return;
   const win = g.winner === 'civ';
   b.innerHTML =
-    '<div style="text-align:center;margin-bottom:1.4vw">' +
-    '<div class="muted" style="letter-spacing:.35em;font-weight:700">ИГРА ОКОНЧЕНА</div>' +
-    '<div class="display slam" style="font-size:clamp(36px,5.4vw,104px);color:' + (win ? 'var(--gold2)' : 'var(--red)') + '">' + (win ? '🤴 ПОБЕДА МИРНЫХ' : '🔪 ПОБЕДА ПРЕДАТЕЛЕЙ') + '</div>' +
-    '<div class="muted">' + esc(g.reason) + ' · счёт ' + ST.scores.civ + ':' + ST.scores.sab + '</div></div>' +
+    '<div style="text-align:center;margin-bottom:1.2vw">' +
+    '<div class="sect">ИГРА ОКОНЧЕНА</div>' +
+    '<div class="display slam" style="font-size:clamp(34px,5vw,100px);color:' + (win ? 'var(--gold2)' : 'var(--red)') + '">' + (win ? '🤴 ПОБЕДА МИРНЫХ' : '🔪 ПОБЕДА ПРЕДАТЕЛЕЙ') + '</div>' +
+    '<div class="muted">' + esc(g.reason) + ' · ' + ST.scores.civ + ':' + ST.scores.sab + '</div></div>' +
     '<div class="go-grid">' +
-    '<div class="scroll" style="display:flex;flex-direction:column;gap:.8vw">' +
-    g.players.map(p => '<div class="pchip"><div class="avatar">' + (p.role === 'sab' ? '🔪' : '🤴') + '</div><span style="flex:1">' + esc(p.name) + (p.alive ? '' : ' ♨️') + '</span><b style="color:' + (p.role === 'sab' ? 'var(--red)' : 'var(--gold2)') + '">' + (p.role === 'sab' ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</b></div>').join('') +
+    '<div class="scroll" style="display:flex;flex-direction:column;gap:.7vw">' +
+    g.players.map(p => '<div class="pchip"><div class="av">' + (p.role === 'sab' ? '🔪' : '🤴') + '</div><span style="flex:1">' + esc(p.name) + (p.alive ? '' : ' ♨️') + '</span><b style="color:' + (p.role === 'sab' ? 'var(--red)' : 'var(--gold2)') + ';font-size:.8em">' + (p.role === 'sab' ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</b></div>').join('') +
     '</div>' +
-    '<div class="scroll"><table class="logtable"><thead><tr><th>Р</th><th>Событие</th><th>Рецепт</th><th>Кто что кинул</th><th>Итог</th></tr></thead><tbody>' +
-    g.log.map(l => '<tr><td>' + l.round + '</td><td>' + esc(EV(l.eventId).name) + '</td><td class="tiny">' + l.recipe.map(i => esc(IT(i).name)).join(', ') + '</td><td class="tiny">' + (l.cards.length ? l.cards.map(c => esc(c.name) + ' → ' + esc(IT(c.itemId).name) + (c.sabotage ? ' 🔪' : '')).join('<br>') : '—') + (l.eliminated ? '<br><span style="color:var(--gold2)">♨️ ' + esc(l.eliminated.name) + ' (' + (l.eliminated.role === 'sab' ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + ')</span>' : '') + '</td><td style="color:' + (l.outcome === 'fixed' ? '#7FD68F' : 'var(--red)') + ';font-weight:700">' + (l.outcome === 'fixed' ? 'ПОЧИНЕНО' : l.outcome === 'sabotage' ? 'САБОТАЖ' : 'ОШИБКА') + '</td></tr>').join('') +
+    '<div class="scroll"><table class="logtable"><thead><tr><th>Р</th><th>Событие</th><th>Рецепт</th><th>Кинули</th><th>Итог</th></tr></thead><tbody>' +
+    g.log.map(l => '<tr><td>' + l.round + '</td><td>' + esc(EV(l.eventId).name) + '</td><td class="tiny">' + l.recipe.map(i => esc(IT(i).name)).join(', ') + '</td><td class="tiny">' + (l.cards.length ? l.cards.map(c => esc(c.name) + ' → ' + esc(IT(c.itemId).name) + (c.sabotage ? ' 🔪' : '')).join('<br>') : '—') + (l.eliminated ? '<br><span style="color:var(--gold2)">♨️ ' + esc(l.eliminated.name) + '</span>' : '') + '</td><td style="color:' + (l.outcome === 'fixed' ? '#7FD68F' : 'var(--red)') + ';font-weight:700">' + (l.outcome === 'fixed' ? 'ПОЧИНЕНО' : l.outcome === 'sabotage' ? 'САБОТАЖ' : 'ОШИБКА') + '</td></tr>').join('') +
     '</tbody></table></div></div>' +
-    '<div style="display:flex;justify-content:center;padding-top:1.2vw"><button class="btn btn-gold" id="btn-again" style="width:auto;padding:1vw 3.6vw;font-size:clamp(15px,1.5vw,28px);min-height:0">🤴 СЫГРАТЬ ЕЩЁ</button></div>';
+    '<div style="display:flex;justify-content:center;padding-top:1vw"><button class="btn btn-gold" id="btn-again" style="width:auto;padding:.9vw 3.4vw;font-size:clamp(14px,1.4vw,26px);min-height:0">🤴 СЫГРАТЬ ЕЩЁ</button></div>';
   $('#btn-again').addEventListener('click', () => { Sound.click(); socket.emit('restart'); });
-  if (fresh) { Sound.fanfare(win); confetti(win ? ['#D8B45C', '#F0D080', '#EDEDEF', '#46A758'] : ['#E5484D', '#D8B45C', '#7F1D1D', '#F0D080']); }
+  if (fresh) { Sound.fanfare(win); confetti(win ? ['#D8B45C', '#F0D080', '#EDEDEF', '#46A758'] : ['#E5484D', '#D8B45C', '#F0D080']); }
 }
 
 setInterval(() => {
