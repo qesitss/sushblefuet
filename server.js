@@ -8,16 +8,15 @@ const { Server } = require('socket.io');
 const PORT = process.env.PORT || 3000;
 const BOT_TOKEN = process.env.BOT_TOKEN || '';
 const MAX_ROUNDS = 7, WIN_SCORE = 4;
-const SPIN_MS = 2600, DISCUSSION_MS = 150000, REVEAL_MS = 6000, VOTE_MS = 30000, VOTE_RESULT_MS = 5000;
 
 const EVENTS = [
-  { id: 'upstairs_toilet',   name: 'Туалет наверху', desc: 'Забился и грозит затопить первый этаж',            img: '/events/upstairs_toilet.jpg' },
-  { id: 'downstairs_toilet', name: 'Туалет внизу',   desc: 'Заклинило дверь и сорвало бачок',                  img: '/events/downstairs_toilet.jpg' },
-  { id: 'septic_tank',       name: 'Септик',         desc: 'Пошел подозрительный запах, уровень на максимуме', img: '/events/septic_tank.jpg' },
-  { id: 'coffee_machine',    name: 'Кофемашина',     desc: 'Шипит, плюется кипятком и отказывается варить',    img: '/events/coffee_machine.jpg' },
-  { id: 'dishwasher',        name: 'Посудомойка',    desc: 'Встала посреди цикла с полной ванной пены',        img: '/events/dishwasher.jpg' },
-  { id: 'kitchen_sink',      name: 'Раковина',       desc: 'Вода стоит по края, снизу капает',                 img: '/events/kitchen_sink.jpg' },
-  { id: 'refrigerators',     name: 'Холодильники',   desc: 'Перестали морозить, еда и напитки под угрозой',    img: '/events/refrigerators.jpg' }
+  { id: 'upstairs_toilet',   name: 'Туалет наверху', desc: 'Забился и грозит затопить первый этаж',            img: '/events/upstairs_toilet.png' },
+  { id: 'downstairs_toilet', name: 'Туалет внизу',   desc: 'Заклинило дверь и сорвало бачок',                  img: '/events/downstairs_toilet.png' },
+  { id: 'septic_tank',       name: 'Септик',         desc: 'Пошел подозрительный запах, уровень на максимуме', img: '/events/septic_tank.png' },
+  { id: 'coffee_machine',    name: 'Кофемашина',     desc: 'Шипит, плюется кипятком и отказывается варить',    img: '/events/coffee_machine.png' },
+  { id: 'dishwasher',        name: 'Посудомойка',    desc: 'Встала посреди цикла с полной ванной пены',        img: '/events/dishwasher.png' },
+  { id: 'kitchen_sink',      name: 'Раковина',       desc: 'Вода стоит по края, снизу капает',                 img: '/events/kitchen_sink.png' },
+  { id: 'refrigerators',     name: 'Холодильники',   desc: 'Перестали морозить, еда и напитки под угрозой',    img: '/events/refrigerators.png' }
 ];
 const ITEMS = [
   { id: 'wire',           name: 'Бухта проволоки',   img: '/items/1.png' },
@@ -77,7 +76,7 @@ if (BOT_TOKEN) {
     bot.start(ctx => {
       const code = (ctx.startPayload || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
       const url = publicUrl() + (code ? '/?room=' + code : '');
-      ctx.replyWithHTML('🤴 <b>СУШЬ БЛЕФУЕТ</b>\n\nПати-игра про ремонт, блеф и предателей.\n' + (code ? 'Комната: <b>' + code + '</b>\n' : '') + '\n5–10 игроков · телефоны + один экран',
+      ctx.replyWithHTML('👑 <b>СУШЬ БЛЕФУЕТ</b>\n\nПати-игра про ремонт, блеф и предателей.\n' + (code ? 'Комната: <b>' + code + '</b>\n' : '') + '\n5–10 игроков · телефоны + один экран',
         Markup.inlineKeyboard([[Markup.button.webApp('🎮 Играть', url)], [Markup.button.url('📺 ТВ-экран', publicUrl() + '/tv')]]));
     });
     bot.command('tv', ctx => ctx.reply('📺 Экран: ' + publicUrl() + '/tv'));
@@ -103,7 +102,15 @@ function newRoom(code) {
     voteResult: null, gameover: null, log: [], tvSockets: new Set(), lastTouch: Date.now(), targetSize: 7 };
   rooms.set(code, room); return room;
 }
-function setPhaseTimer(room, ms, fn) { clearTimeout(room.timer); room.phaseEndsAt = Date.now() + ms; room.timer = setTimeout(() => { try { fn(); } catch (e) { console.error(e); } }, ms); }
+/* Таймеры убраны — фазы ждут ведущего (advance) или игровых действий */
+function setPhaseTimer(room, ms, fn) {
+  clearTimeout(room.timer);
+  room.timer = null;
+  room.phaseEndsAt = 0;
+  if (!ms || ms <= 0) return;
+  room.phaseEndsAt = Date.now() + ms;
+  room.timer = setTimeout(() => { try { fn(); } catch (e) { console.error(e); } }, ms);
+}
 function clearBots(room) { room.botTimers.forEach(clearTimeout); room.botTimers = []; }
 function alivePlayers(room) { return [...room.players.values()].filter(p => p.alive); }
 function traitors(room) { return [...room.players.values()].filter(p => p.role === 'sab'); }
@@ -177,19 +184,19 @@ function nextRound(room) {
     });
   }
   room.phase = 'spin'; room.reveal = null; room.voteResult = null;
-  setPhaseTimer(room, SPIN_MS, () => startDiscussion(room));
+  setPhaseTimer(room, 0, () => startDiscussion(room));
   broadcast(room);
 }
 function startDiscussion(room) {
   room.phase = 'discussion';
-  setPhaseTimer(room, DISCUSSION_MS, () => resolveRound(room));
+  setPhaseTimer(room, 0, () => resolveRound(room));
   scheduleDiscussionBots(room);
   broadcast(room);
 }
 function throwCard(room, p, itemId) {
   if (room.phase !== 'discussion') return 'Сейчас не фаза ремонта';
   if (!p.alive) return 'Ты уже в бане ♨️';
-  if (room.duty.includes(p.id)) return 'Дежурные не кидают карты';
+  if (room.duty.includes(p.id)) return 'Хозяин дачи не кидает карты';
   if (p.thrown) return 'Ты уже кинул карту';
   if (room.pool.length >= 3) return 'Ремонт уже укомплектован';
   if (!ITEM_IDS.includes(itemId)) return 'Неизвестный предмет';
@@ -202,7 +209,7 @@ function throwCard(room, p, itemId) {
 function lockIntercept(room, p, ids) {
   if (room.phase !== 'discussion') return 'Сейчас не фаза обсуждения';
   if (p.role !== 'sab' || !p.alive) return 'Недоступно';
-  if (room.duty.includes(p.id)) return 'Дежурный не может перехватывать';
+  if (room.duty.includes(p.id)) return 'Хозяин дачи не может перехватывать';
   if (p.thrown) return 'Ты уже кинул карту — перехват недоступен';
   if (p.intercept) return 'Перехват уже зафиксирован';
   if (!Array.isArray(ids) || ids.length !== 3 || new Set(ids).size !== 3 || ids.some(i => !ITEM_IDS.includes(i))) return 'Выбери ровно 3 разных предмета';
@@ -228,12 +235,12 @@ function resolveRound(room) {
   });
   room.phase = 'reveal';
   const winner = checkWinner(room);
-  setPhaseTimer(room, REVEAL_MS, () => { if (winner) finishGame(room, winner); else startVote(room); });
+  setPhaseTimer(room, 0, () => { if (winner) finishGame(room, winner); else startVote(room); });
   broadcast(room);
 }
 function startVote(room) {
   room.phase = 'vote';
-  setPhaseTimer(room, VOTE_MS, () => resolveVote(room));
+  setPhaseTimer(room, 0, () => resolveVote(room));
   scheduleVoteBots(room);
   broadcast(room);
 }
@@ -261,7 +268,7 @@ function resolveVote(room) {
   } else room.voteResult = { eliminated: null, reason: skip >= topN && skip > 0 ? 'skip' : 'tie' };
   room.phase = 'voteResult';
   const winner = checkWinner(room);
-  setPhaseTimer(room, VOTE_RESULT_MS, () => {
+  setPhaseTimer(room, 0, () => {
     if (winner) finishGame(room, winner);
     else if (room.round >= MAX_ROUNDS) finishGame(room, room.scores.civ > room.scores.sab ? 'civ' : 'sab', 'Лимит 7 раундов — решает счёт');
     else nextRound(room);
@@ -294,8 +301,10 @@ function restart(room) {
   broadcast(room);
 }
 function advance(room) {
-  if (room.phase === 'discussion') resolveRound(room);
+  if (room.phase === 'spin') { clearTimeout(room.timer); startDiscussion(room); }
+  else if (room.phase === 'discussion') resolveRound(room);
   else if (room.phase === 'reveal') { clearTimeout(room.timer); const w = checkWinner(room); if (w) finishGame(room, w); else startVote(room); }
+  else if (room.phase === 'vote') { clearTimeout(room.timer); resolveVote(room); }
   else if (room.phase === 'voteResult') {
     clearTimeout(room.timer); const w = checkWinner(room);
     if (w) finishGame(room, w);
@@ -338,7 +347,7 @@ function scheduleDiscussionBots(room) {
         if (r < 0.4) throwCard(room, p, ITEM_IDS[rnd(ITEM_IDS.length)]);
         else if (r < 0.75) lockIntercept(room, p, shuffle(ITEM_IDS).slice(0, 3));
       }
-    }, 5000 + rnd(22000)));
+    }, 4000 + rnd(18000)));
   });
 }
 function scheduleVoteBots(room) {
@@ -473,4 +482,4 @@ io.on('connection', socket => {
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => console.log('🤴 СУШЬ БЛЕФУЕТ запущен на порту ' + PORT));
+server.listen(PORT, '0.0.0.0', () => console.log('👑 СУШЬ БЛЕФУЕТ запущен на порту ' + PORT));
