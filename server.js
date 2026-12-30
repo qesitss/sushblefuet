@@ -128,8 +128,7 @@ function pub(room) {
     vote: room.phase === 'vote' ? { voted: alivePlayers(room).filter(p => p.vote != null).length, total: alivePlayers(room).length } : null,
     voteResult: room.phase === 'voteResult' ? room.voteResult : null,
     gameover: room.phase === 'gameover' ? room.gameover : null,
-    phaseEndsAt: room.phaseEndsAt,
-    debugHand: Object.fromEntries([...room.hands.entries()].map(([id, h]) => [id, h.length]))
+    phaseEndsAt: room.phaseEndsAt
   };
 }
 function priv(room, p) {
@@ -179,7 +178,6 @@ function nextRound(room) {
   const civs = alive.map(id => room.players.get(id)).filter(p => p.role === 'civ' && !d.includes(p.id));
   civs.forEach(p => {
     const hand = [];
-    // раздаём по одному рецепту каждому мирному, потом добиваем до 3
     const recipeCopy = [...room.recipe];
     const forced = recipeCopy.shift();
     if (forced) hand.push(forced);
@@ -189,8 +187,6 @@ function nextRound(room) {
     }
     room.hands.set(p.id, shuffle(hand).slice(0, 3));
   });
-
-  // на всякий случай: если мирных не-дежурных нет, раздадим дежурным как обычным (чтобы не было пустых рук)
   if (civs.length === 0) {
     alive.map(id => room.players.get(id)).filter(p => p.role === 'civ').forEach(p => {
       const hand = [];
@@ -255,6 +251,7 @@ function resolveRound(room) {
 }
 function startVote(room) {
   room.phase = 'vote';
+  room.players.forEach(p => { p.vote = null; });
   setPhaseTimer(room, 0, () => resolveVote(room));
   scheduleVoteBots(room);
   broadcast(room);
@@ -276,9 +273,12 @@ function resolveVote(room) {
   counts.forEach((n, id) => { if (n > topN) { top = id; topN = n; tie = false; } else if (n === topN) tie = true; });
   let eliminated = null;
   if (top && !tie && topN > skip) {
-    const p = room.players.get(top); p.alive = false;
-    eliminated = { name: p.name, role: p.role };
-    if (room.log.length) room.log[room.log.length - 1].eliminated = eliminated;
+    const p = room.players.get(top);
+    if (p) {
+      p.alive = false;
+      eliminated = { name: p.name, role: p.role };
+      if (room.log.length) room.log[room.log.length - 1].eliminated = eliminated;
+    }
     room.voteResult = { eliminated };
   } else room.voteResult = { eliminated: null, reason: skip >= topN && skip > 0 ? 'skip' : 'tie' };
   room.phase = 'voteResult';
@@ -315,8 +315,6 @@ function restart(room) {
   room.players.forEach(p => { p.role = null; p.alive = true; p.thrown = false; p.thrownItem = null; p.vote = null; p.intercept = null; });
   broadcast(room);
 }
-
-/* advance — определён здесь */
 function advance(room) {
   if (!room) return;
   if (room.phase === 'spin') { clearTimeout(room.timer); startDiscussion(room); }
@@ -330,7 +328,6 @@ function advance(room) {
     else nextRound(room);
   }
 }
-
 function addBots(room, target) {
   const want = Math.min(10, Math.max(target, room.players.size));
   const names = shuffle(BOT_NAMES);
