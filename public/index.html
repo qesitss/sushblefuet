@@ -253,14 +253,28 @@ function bindCardClicks(body, handler) {
 }
 
 function renderDiscussion(body, act, fresh) {
-  if (!PR) return;
+  if (!PR) {
+    body.innerHTML = '<div class="hint">ждём данные роли…</div>';
+    setTimeout(render, 500);
+    return;
+  }
   let h = evTextHTML() + roleBoxHTML() + poolHTML();
   if (ST.interceptCount > 0) h += '<div class="pill pill-red pulse-gold" style="align-self:flex-start">⚠ перехват зафиксирован</div>';
-  if (!PR.alive) { body.innerHTML = h; act.innerHTML = ''; animatePool(); return; }
+
+  if (!PR.alive) {
+    body.innerHTML = h + '<div class="hint">ты в бане ♨️</div>';
+    act.innerHTML = '';
+    animatePool();
+    return;
+  }
+
   if (PR.isDuty) {
-    h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">РЕЦЕПТ</div><div class="g3">' + (PR.recipe || []).map(id => itemCardHTML(id, 'locked card-in')).join('') + '</div></div>';
+    h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">РЕЦЕПТ</div><div class="g3">' +
+      (PR.recipe || []).map(id => itemCardHTML(id, 'locked card-in')).join('') +
+      '</div></div>';
     body.innerHTML = h; act.innerHTML = ''; animatePool(); return;
   }
+
   if (PR.role === 'civ') {
     const hand = PR.hand || [];
     if (PR.thrown) {
@@ -270,9 +284,14 @@ function renderDiscussion(body, act, fresh) {
       body.innerHTML = h; act.innerHTML = ''; animatePool(); return;
     }
     if (!hand.length) {
-      h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">ТВОЯ РУКА</div><div class="hint">карты ещё не пришли…</div></div>';
-      body.innerHTML = h; act.innerHTML = ''; animatePool();
-      setTimeout(render, 300); return;
+      const dbg = PR.handDebug ? (' · phase=' + PR.handDebug.phase + ' hasHand=' + PR.handDebug.hasHand + ' len=' + PR.handDebug.handLen) : '';
+      h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">ТВОЯ РУКА</div>' +
+        '<div class="g3">' + [0,1,2].map(() => itemCardHTML('wire','locked card-in')).join('') + '</div>' +
+        '<div class="hint">карты ещё не пришли…' + dbg + '</div></div>';
+      body.innerHTML = h; act.innerHTML = '';
+      animatePool();
+      setTimeout(render, 400);
+      return;
     }
     h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">ТВОЯ РУКА</div><div class="g3">' +
       hand.map(id => itemCardHTML(id, (armId === id ? 'sel' : '') + ' card-in')).join('') +
@@ -284,6 +303,7 @@ function renderDiscussion(body, act, fresh) {
     });
     animatePool(); return;
   }
+
   /* предатель */
   h += '<div style="display:flex;gap:6px"><button class="btn' + (!intMode ? ' btn-gold' : '') + '" id="tab-sab" type="button" style="min-height:40px;font-size:12px">🔪 САБОТАЖ</button><button class="btn' + (intMode ? ' btn-gold' : '') + '" id="tab-int" type="button" style="min-height:40px;font-size:12px"' + (PR.canIntercept || PR.intercept ? '' : ' disabled') + '>🎯 ПЕРЕХВАТ</button></div>';
   if (!intMode) {
