@@ -22,7 +22,7 @@ const ITEMS = [
   { id: 'zip_tie',        name: 'Пластиковый хомут', img: '/items/12.png' }
 ];
 const EV = id => EVENTS.find(e => e.id === id);
-const IT = id => ITEMS.find(i => i.id === id) || { id: id, name: id, img: '' };
+const IT = id => ITEMS.find(i => i.id === id) || { id, name: id, img: '/items/1.png' };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = s => document.querySelector(s);
 const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -41,7 +41,6 @@ const tgUser = TG && TG.initDataUnsafe && TG.initDataUnsafe.user ? TG.initDataUn
 const tgStart = TG && TG.initDataUnsafe ? TG.initDataUnsafe.start_param : null;
 const haptic = kind => { try { if (!TG || !TG.HapticFeedback) return; if (kind === 'ok' || kind === 'bad') TG.HapticFeedback.notificationOccurred(kind === 'ok' ? 'success' : 'error'); else TG.HapticFeedback.impactOccurred(kind || 'light'); } catch (e) {} };
 
-/* fallback только для реально 404 */
 const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">' +
   '<rect width="600" height="600" fill="#151513"/>' +
@@ -133,7 +132,9 @@ function confetti(colors) {
 
 function itemCardHTML(id, cls) {
   const it = IT(id);
-  return '<div class="itemcard ' + (cls || '') + '" data-item="' + it.id + '"><img src="' + it.img + '" alt="' + esc(it.name) + '"><div class="nm">' + esc(it.name) + '</div></div>';
+  return '<div class="itemcard ' + (cls || '') + '" data-item="' + it.id + '">' +
+    '<img src="' + it.img + '" alt="' + esc(it.name) + '" onerror="this.src=\'/items/1.png\'">' +
+    '<div class="nm">' + esc(it.name) + '</div></div>';
 }
 
 const RULES_HTML =
