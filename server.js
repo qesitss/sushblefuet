@@ -135,15 +135,24 @@ function pub(room) {
 function priv(room, p) {
   const isDuty = room.duty.includes(p.id);
   const partners = p.role === 'sab' ? traitors(room).filter(t => t.id !== p.id).map(t => t.name) : [];
-  const inDiscussion = room.phase === 'discussion';
+  const inRound = room.phase === 'spin' || room.phase === 'discussion';
   return {
     role: p.role, alive: p.alive, isHost: p.id === room.hostId, isDuty,
     partnerNames: partners,
-    recipe: (isDuty && inDiscussion) ? room.recipe : null,
-    hand: (inDiscussion && p.alive && !isDuty && p.role === 'civ') ? (room.hands.get(p.id) || []) : null,
+    recipe: (isDuty && inRound) ? room.recipe : null,
+    hand: (inRound && p.alive && !isDuty && p.role === 'civ') ? (room.hands.get(p.id) || []) : null,
     thrown: p.thrown, thrownItem: p.thrownItem || null,
-    intercept: p.intercept, canIntercept: inDiscussion && p.alive && p.role === 'sab' && !isDuty && !p.thrown && !p.intercept,
-    vote: p.vote
+    intercept: p.intercept,
+    canIntercept: room.phase === 'discussion' && p.alive && p.role === 'sab' && !isDuty && !p.thrown && !p.intercept,
+    vote: p.vote,
+    handDebug: {
+      phase: room.phase,
+      alive: p.alive,
+      isDuty,
+      role: p.role,
+      hasHand: room.hands.has(p.id),
+      handLen: (room.hands.get(p.id) || []).length
+    }
   };
 }
 function broadcast(room) {
