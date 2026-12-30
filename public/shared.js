@@ -33,7 +33,7 @@ const tgUser = TG && TG.initDataUnsafe && TG.initDataUnsafe.user ? TG.initDataUn
 const tgStart = TG && TG.initDataUnsafe ? TG.initDataUnsafe.start_param : null;
 const haptic = kind => { try { if (!TG || !TG.HapticFeedback) return; if (kind === 'ok' || kind === 'bad') TG.HapticFeedback.notificationOccurred(kind === 'ok' ? 'success' : 'error'); else TG.HapticFeedback.impactOccurred(kind || 'light'); } catch (e) {} };
 
-/* FALLBACK-КАРТИНКА: жёсткий бункерный значок */
+/* FALLBACK — только если реально 404, и пробуем .jpg */
 const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">' +
   '<rect width="600" height="600" fill="#151513"/>' +
@@ -42,23 +42,19 @@ const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '<text x="300" y="430" font-family="Courier New,monospace" font-size="28" fill="#9A978C" text-anchor="middle" letter-spacing="6">НЕТ ФОТО</text>' +
   '</svg>'
 );
-
-/* Авто-подмена .jpg → .png при ошибке загрузки события */
 document.addEventListener('error', e => {
   const t = e.target;
   if (!t || t.tagName !== 'IMG') return;
   if (t.dataset.fb === '1') return;
-  // Если это картинка события и ещё не пробовали .png — пробуем
-  if (t.src.endsWith('.jpg') && !t.dataset.triedPng) {
-    t.dataset.triedPng = '1';
-    t.src = t.src.replace(/\.jpg$/, '.png');
+  if (t.src.endsWith('.png') && !t.dataset.triedJpg) {
+    t.dataset.triedJpg = '1';
+    t.src = t.src.replace(/\.png$/, '.jpg');
     return;
   }
   t.dataset.fb = '1';
   t.src = FALLBACK_IMG;
 }, true);
 
-/* ЗВУК */
 const Sound = (() => {
   let ctx = null, master = null;
   let muted = localStorage.getItem('sush_mute') === '1';
@@ -139,11 +135,11 @@ const RULES_HTML =
   '<ul>' +
   '<li><b class="g">5–10 игроков</b>, до <b class="g">7 раундов</b>. Роли на всю игру: мирные и предатели (1 при 5–7, 2 при 8–10, знают друг друга).</li>' +
   '<li>Раунд: ломается <b class="g">система</b>, загадывается секретный <b class="g">рецепт из 3 предметов</b>.</li>' +
-  '<li><b class="g">2 дежурных</b> видят рецепт и объясняют предметы намёками, не называя их. Карт не кидают.</li>' +
+  '<li><b class="g">Хозяин дачи</b> (2 дежурных) видит рецепт и объясняет предметы намёками, не называя их прямо. Карт не кидает.</li>' +
   '<li><b class="g">Мирные</b> кидают по 1 карте со своей руки в стол ремонта (3 слота, анонимно, только первые 3).</li>' +
-  '<li><b class="g">Предатель</b>: кинуть любую карту как саботаж ИЛИ угадать рецепт через перехват (3 слота).</li>' +
+  '<li><b class="g">Предатель</b>: кинуть любую карту как саботаж ИЛИ угадать рецепт через перехват (3 слота). Не должен угадать рецепт.</li>' +
   '<li>Стол совпал с рецептом и чисто → <b class="g">+1 мирным</b>. Иначе <b class="g">+1 предателям</b>.</li>' +
-  '<li><b class="g">Суд 30 сек</b>: кого в баню ♨️. Выбывший показывает роль. Мёртвые только смотрят.</li>' +
+  '<li><b class="g">Суд</b>: кого в баню ♨️. Выбывший показывает роль. Мёртвые только смотрят.</li>' +
   '<li>Победа мирных: <b class="g">4 очка</b> или изгнаны все предатели. Предателей: <b class="g">4 очка</b> или их не меньше, чем мирных.</li>' +
-  '<li>Ведущий у телевизора жмёт <b class="g">«Далее»</b>, когда все готовы — таймеры есть, но не обязательны.</li>' +
+  '<li>Ведущий у телевизора жмёт <b class="g">«Далее»</b>, когда все готовы — таймеров нет.</li>' +
   '</ul>';
