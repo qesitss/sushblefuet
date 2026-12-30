@@ -220,9 +220,13 @@ function evTextHTML() {
 }
 function poolHTML() {
   const items = ST.poolItems || [];
-  const slots = [0, 1, 2].map(i => items[i]
-    ? '<div class="slot filled islot card-in"><img src="' + IT(items[i]).img + '" alt=""><div class="nm">' + esc(IT(items[i]).name) + '</div></div>'
-    : '<div class="slot islot">🤴</div>').join('');
+  const slots = [0, 1, 2].map(i => {
+    if (items[i]) {
+      const it = IT(items[i]);
+      return '<div class="slot filled islot card-in"><img src="' + it.img + '" alt="' + esc(it.name) + '" onerror="this.src=\'/items/1.png\'"><div class="nm">' + esc(it.name) + '</div></div>';
+    }
+    return '<div class="slot islot"><span style="opacity:.4">' + (i + 1) + '</span></div>';
+  }).join('');
   return '<div><div class="sect" style="margin-bottom:6px">СТОЛ РЕМОНТА · ' + items.length + '/3</div><div class="g3">' + slots + '</div></div>';
 }
 function animatePool() {
@@ -252,18 +256,27 @@ function renderDiscussion(body, act, fresh) {
   if (!PR) return;
   let h = evTextHTML() + roleBoxHTML() + poolHTML();
   if (ST.interceptCount > 0) h += '<div class="pill pill-red pulse-gold" style="align-self:flex-start">⚠ перехват зафиксирован</div>';
-  if (ST.phase === 'spin') { body.innerHTML = h || '<div class="hint">…</div>'; act.innerHTML = ''; return; }
   if (!PR.alive) { body.innerHTML = h; act.innerHTML = ''; animatePool(); return; }
   if (PR.isDuty) {
     h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">РЕЦЕПТ</div><div class="g3">' + (PR.recipe || []).map(id => itemCardHTML(id, 'locked card-in')).join('') + '</div></div>';
     body.innerHTML = h; act.innerHTML = ''; animatePool(); return;
   }
   if (PR.role === 'civ') {
+    const hand = PR.hand || [];
     if (PR.thrown) {
-      h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">ТВОЯ РУКА</div><div class="g3">' + (PR.hand || []).map(id => itemCardHTML(id, id === PR.thrownItem ? 'locked sel' : 'locked')).join('') + '</div><div class="hint">карта на столе</div></div>';
+      h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">ТВОЯ РУКА</div><div class="g3">' +
+        hand.map(id => itemCardHTML(id, id === PR.thrownItem ? 'locked sel' : 'locked')).join('') +
+        '</div><div class="hint">карта на столе</div></div>';
       body.innerHTML = h; act.innerHTML = ''; animatePool(); return;
     }
-    h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">ТВОЯ РУКА</div><div class="g3">' + (PR.hand || []).map(id => itemCardHTML(id, (armId === id ? 'sel' : '') + ' card-in')).join('') + '</div><div class="hint">' + (armId ? 'тапни ещё раз — кинуть в ремонт' : 'тапни карту два раза, чтобы кинуть') + '</div></div>';
+    if (!hand.length) {
+      h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">ТВОЯ РУКА</div><div class="hint">карты ещё не пришли…</div></div>';
+      body.innerHTML = h; act.innerHTML = ''; animatePool();
+      setTimeout(render, 300); return;
+    }
+    h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">ТВОЯ РУКА</div><div class="g3">' +
+      hand.map(id => itemCardHTML(id, (armId === id ? 'sel' : '') + ' card-in')).join('') +
+      '</div><div class="hint">' + (armId ? 'тапни ещё раз — кинуть в ремонт' : 'тапни карту два раза, чтобы кинуть') + '</div></div>';
     body.innerHTML = h; act.innerHTML = ST.poolCount >= 3 ? '<div class="hint">стол заполнен</div>' : '';
     bindCardClicks(body, id => {
       if (armId === id) { Sound.whoosh(); haptic('medium'); socket.emit('throw', { itemId: id }); }
@@ -271,6 +284,7 @@ function renderDiscussion(body, act, fresh) {
     });
     animatePool(); return;
   }
+  /* предатель */
   h += '<div style="display:flex;gap:6px"><button class="btn' + (!intMode ? ' btn-gold' : '') + '" id="tab-sab" type="button" style="min-height:40px;font-size:12px">🔪 САБОТАЖ</button><button class="btn' + (intMode ? ' btn-gold' : '') + '" id="tab-int" type="button" style="min-height:40px;font-size:12px"' + (PR.canIntercept || PR.intercept ? '' : ' disabled') + '>🎯 ПЕРЕХВАТ</button></div>';
   if (!intMode) {
     if (PR.thrown) {
@@ -312,7 +326,7 @@ function renderReveal(body, act, fresh) {
     const c = r.cards[i];
     if (!c) return '<div class="slot islot">пусто</div>';
     const it = IT(c.itemId);
-    return '<div class="itemcard locked card-in' + (c.sabotage ? ' sab' : '') + '" style="animation-delay:' + (i * 0.1) + 's"><img src="' + it.img + '" alt=""><div class="nm">' + esc(it.name) + (c.sabotage ? ' 🔪' : '') + '</div></div>';
+    return '<div class="itemcard locked card-in' + (c.sabotage ? ' sab' : '') + '" style="animation-delay:' + (i * 0.1) + 's"><img src="' + it.img + '" alt="" onerror="this.src=\'/items/1.png\'"><div class="nm">' + esc(it.name) + (c.sabotage ? ' 🔪' : '') + '</div></div>';
   }).join('');
   body.innerHTML = evTextHTML() + '<div class="phase-in"><div class="sect" style="margin-bottom:6px">СТОЛ РЕМОНТА</div><div class="g3">' + cards + '</div></div>' +
     '<div class="hint">Рецепт: ' + r.recipe.map(i => esc(IT(i).name)).join(' · ') + (r.interceptHit ? ' · перехват угадан' : '') + '</div>' +
