@@ -47,7 +47,10 @@ app.use((req, res, next) => {
   if (host && !/^(localhost|127\.)/.test(host)) lastPublicUrl = proto + '://' + host;
   next();
 });
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', extensions: ['html'] }));
+app.use(express.static(path.join(__dirname, 'public'), {
+  extensions: ['html'], etag: false, maxAge: 0,
+  setHeaders: res => res.setHeader('Cache-Control', 'no-store')
+}));
 app.get('/tv', (req, res) => res.sendFile(path.join(__dirname, 'public', 'tv.html')));
 app.get('/play', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 const publicUrl = () => process.env.PUBLIC_URL || lastPublicUrl || ('http://localhost:' + PORT);
@@ -74,10 +77,10 @@ if (BOT_TOKEN) {
     bot.start(ctx => {
       const code = (ctx.startPayload || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
       const url = publicUrl() + (code ? '/?room=' + code : '');
-      ctx.replyWithHTML('🤴 <b>СУШЬ БЛЕФУЕТ</b>\n\nПати-игра про ремонт, блеф и предателей.\n' + (code ? 'Тебя зовут в комнату <b>' + code + '</b>!\n' : '') + '\n5–10 игроков · телефоны + один большой экран',
+      ctx.replyWithHTML('🤴 <b>СУШЬ БЛЕФУЕТ</b>\n\nПати-игра про ремонт, блеф и предателей.\n' + (code ? 'Комната: <b>' + code + '</b>\n' : '') + '\n5–10 игроков · телефоны + один экран',
         Markup.inlineKeyboard([[Markup.button.webApp('🎮 Играть', url)], [Markup.button.url('📺 ТВ-экран', publicUrl() + '/tv')]]));
     });
-    bot.command('tv', ctx => ctx.reply('📺 Экран для телевизора: ' + publicUrl() + '/tv'));
+    bot.command('tv', ctx => ctx.reply('📺 Экран: ' + publicUrl() + '/tv'));
     bot.telegram.getMe().then(u => { botUsername = u.username; }).catch(() => {});
     bot.telegram.setChatMenuButton({ menuButton: { type: 'web_app', text: 'Играть', web_app: { url: publicUrl() } } }).catch(() => {});
     bot.launch({ dropPendingUpdates: true }).catch(e => console.error('Bot launch failed:', e.message));
@@ -85,7 +88,7 @@ if (BOT_TOKEN) {
     process.once('SIGTERM', () => bot.stop('SIGTERM'));
     console.log('🤖 Telegram-бот запущен');
   } catch (e) { console.error('Bot init failed:', e.message); }
-} else console.log('ℹ️ BOT_TOKEN не задан — работает веб-режим.');
+} else console.log('ℹ️ BOT_TOKEN не задан — веб-режим.');
 
 const rooms = new Map();
 const rnd = n => Math.floor(Math.random() * n);
@@ -221,7 +224,6 @@ function resolveRound(room) {
   room.log.push({
     round: room.round, eventId: room.event, recipe: room.recipe,
     cards: room.pool.map(c => ({ itemId: c.itemId, name: room.players.get(c.by) ? room.players.get(c.by).name : '?', sabotage: c.sabotage })),
-    intercepts: [...room.intercepts.entries()].map(([id, ids]) => ({ name: room.players.get(id) ? room.players.get(id).name : '?', items: ids, correct: [...ids].sort().join(',') === recipeSorted })),
     outcome, eliminated: null
   });
   room.phase = 'reveal';
@@ -277,7 +279,7 @@ function checkWinner(room) {
 }
 function finishGame(room, winner, reason) {
   clearBots(room); clearTimeout(room.timer);
-  const reasons = { civ: room.scores.civ >= WIN_SCORE ? '4 очка починки' : 'Все предатели отправлены в баню', sab: room.scores.sab >= WIN_SCORE ? '4 очка саботажа' : 'Предатели сравнялись с мирными' };
+  const reasons = { civ: room.scores.civ >= WIN_SCORE ? '4 очка починки' : 'Все предатели изгнаны', sab: room.scores.sab >= WIN_SCORE ? '4 очка саботажа' : 'Предателей не меньше, чем мирных' };
   room.phase = 'gameover'; room.phaseEndsAt = 0;
   room.gameover = { winner, reason: reason || reasons[winner],
     players: [...room.players.values()].map(p => ({ name: p.name, role: p.role, alive: p.alive })), log: room.log };
@@ -290,6 +292,16 @@ function restart(room) {
   room.reveal = null; room.voteResult = null; room.gameover = null; room.log = []; room.phaseEndsAt = 0;
   room.players.forEach(p => { p.role = null; p.alive = true; p.thrown = false; p.thrownItem = null; p.vote = null; p.intercept = null; });
   broadcast(room);
+}
+function advance(room) {
+  if (room.phase === 'discussion') resolveRound(room);
+  else if (room.phase === 'reveal') { clearTimeout(room.timer); const w = checkWinner(room); if (w) finishGame(room, w); else startVote(room); }
+  else if (room.phase === 'voteResult') {
+    clearTimeout(room.timer); const w = checkWinner(room);
+    if (w) finishGame(room, w);
+    else if (room.round >= MAX_ROUNDS) finishGame(room, room.scores.civ > room.scores.sab ? 'civ' : 'sab', 'Лимит 7 раундов — решает счёт');
+    else nextRound(room);
+  }
 }
 function addBots(room, target) {
   const want = Math.min(10, Math.max(target, room.players.size));
@@ -314,7 +326,6 @@ function scheduleDiscussionBots(room) {
   const token = room.round + ':' + Math.random();
   room._botToken = token;
   alivePlayers(room).filter(p => p.isBot && !room.duty.includes(p.id)).forEach(p => {
-    const delay = 5000 + rnd(22000);
     room.botTimers.push(setTimeout(() => {
       if (room._botToken !== token || room.phase !== 'discussion' || p.thrown || !p.alive) return;
       if (p.role === 'civ') {
@@ -327,7 +338,7 @@ function scheduleDiscussionBots(room) {
         if (r < 0.4) throwCard(room, p, ITEM_IDS[rnd(ITEM_IDS.length)]);
         else if (r < 0.75) lockIntercept(room, p, shuffle(ITEM_IDS).slice(0, 3));
       }
-    }, delay));
+    }, 5000 + rnd(22000)));
   });
 }
 function scheduleVoteBots(room) {
@@ -375,7 +386,7 @@ io.on('connection', socket => {
   socket.on('join', ({ name, code, initData } = {}) => {
     const room = rooms.get(String(code || '').toUpperCase().trim());
     if (!room) return fail('Комната не найдена');
-    if (room.phase !== 'lobby') return fail('Игра уже началась — дождись следующей');
+    if (room.phase !== 'lobby') return fail('Игра уже началась');
     if (room.players.size >= 10) return fail('Комната заполнена (10/10)');
     const tg = verifyInitData(initData);
     if (tg.ok && tg.user) {
@@ -435,8 +446,8 @@ io.on('connection', socket => {
   });
   socket.on('throw', ({ itemId } = {}) => { const { room, p } = actor(socket); if (!room || !p) return; const err = throwCard(room, p, itemId); if (err) fail(err); });
   socket.on('intercept', ({ items } = {}) => { const { room, p } = actor(socket); if (!room || !p) return; const err = lockIntercept(room, p, items); if (err) fail(err); });
-  socket.on('endEarly', () => { const { room, p } = actor(socket); if (!room || !p || p.id !== room.hostId) return; if (room.phase === 'discussion') resolveRound(room); });
   socket.on('vote', ({ target } = {}) => { const { room, p } = actor(socket); if (!room || !p) return; const err = castVote(room, p, target); if (err) fail(err); });
+  socket.on('next', () => { const room = rooms.get(socket.data.tv); if (room && socket.data.tv === room.code) advance(room); });
   socket.on('restart', () => {
     const { room, p } = actor(socket);
     const r = room || rooms.get(socket.data.tv);
