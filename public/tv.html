@@ -14,7 +14,6 @@
   .tvlogo{font-size:clamp(16px,1.6vw,30px);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
   .score{font-size:clamp(15px,1.6vw,30px);font-weight:700;letter-spacing:.08em}
   .score .sab{color:var(--red)}
-  .tvtimer{font-size:clamp(20px,2.2vw,44px);font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold2)}
   .tvbody{flex:1;min-height:0;display:flex;flex-direction:column}
   .lobby-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3vw;flex:1;min-height:0;align-items:center}
   .joinlink{background:var(--panel);border:1px solid var(--line-strong);padding:.9vw 1.3vw;font-size:clamp(12px,1.1vw,20px);word-break:break-all;letter-spacing:.02em}
@@ -62,12 +61,10 @@
       <span class="pill pill-gold" id="tv-round"></span>
       <div class="score">🛠 <b id="sc-civ">0</b> : <b id="sc-sab" class="sab">0</b> 🔪</div>
       <div style="flex:1"></div>
-      <div class="tvtimer" id="tv-timer">—</div>
       <button class="btn btn-gold tvnext" id="tv-next" style="display:none">⏭ Далее</button>
       <button class="iconbtn" id="grules">📜</button>
       <button class="iconbtn" id="tsnd2">🔊</button>
     </div>
-    <div class="timerbar" style="margin-bottom:1vw"><i id="tv-timerbar" style="width:0%"></i></div>
     <div class="tvbody" id="tv-body"></div>
   </div>
 </section>
@@ -264,14 +261,6 @@ function renderGameover(b, fresh) {
   $('#btn-again').addEventListener('click', () => { Sound.click(); socket.emit('restart'); });
   if (fresh) { Sound.fanfare(win); confetti(win ? ['#D9A521', '#F2C94C', '#E8E6DF', '#5A8F4A'] : ['#C8402F', '#D9A521', '#F2C94C']); }
 }
-
-setInterval(() => {
-  if (!ST || !ST.phaseEndsAt || ST.phase === 'lobby' || ST.phase === 'gameover') { $('#tv-timer').textContent = '—'; $('#tv-timerbar').style.width = '0%'; return; }
-  const left = ST.phaseEndsAt - Date.now();
-  $('#tv-timer').textContent = fmt(left);
-  const total = { spin: 2600, discussion: 150000, reveal: 6000, vote: 30000, voteResult: 5000 }[ST.phase] || 1;
-  $('#tv-timerbar').style.width = Math.max(0, Math.min(100, left / total * 100)) + '%';
-}, 250);
 </script>
 </body>
 </html>
