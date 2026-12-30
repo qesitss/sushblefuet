@@ -148,3 +148,13 @@ input::placeholder{color:var(--dim);text-transform:none;letter-spacing:0}
 #confetti{pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.itemcard img,
+.slot.filled img {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: #E8E6DF;
+}
+.itemcard img { width: 100% !important; aspect-ratio: 1 / 1; object-fit: contain; padding: 10%; }
+.slot.filled img { width: 100% !important; height: 100% !important; object-fit: contain; padding: 8%; }
