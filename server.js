@@ -128,7 +128,8 @@ function pub(room) {
     vote: room.phase === 'vote' ? { voted: alivePlayers(room).filter(p => p.vote != null).length, total: alivePlayers(room).length } : null,
     voteResult: room.phase === 'voteResult' ? room.voteResult : null,
     gameover: room.phase === 'gameover' ? room.gameover : null,
-    phaseEndsAt: room.phaseEndsAt
+    phaseEndsAt: room.phaseEndsAt,
+    debugHand: Object.fromEntries([...room.hands.entries()].map(([id, h]) => [id, h.length]))
   };
 }
 function priv(room, p) {
