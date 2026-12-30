@@ -300,18 +300,6 @@ function restart(room) {
   room.players.forEach(p => { p.role = null; p.alive = true; p.thrown = false; p.thrownItem = null; p.vote = null; p.intercept = null; });
   broadcast(room);
 }
-function advance(room) {
-  if (room.phase === 'spin') { clearTimeout(room.timer); startDiscussion(room); }
-  else if (room.phase === 'discussion') resolveRound(room);
-  else if (room.phase === 'reveal') { clearTimeout(room.timer); const w = checkWinner(room); if (w) finishGame(room, w); else startVote(room); }
-  else if (room.phase === 'vote') { clearTimeout(room.timer); resolveVote(room); }
-  else if (room.phase === 'voteResult') {
-    clearTimeout(room.timer); const w = checkWinner(room);
-    if (w) finishGame(room, w);
-    else if (room.round >= MAX_ROUNDS) finishGame(room, room.scores.civ > room.scores.sab ? 'civ' : 'sab', 'Лимит 7 раундов — решает счёт');
-    else nextRound(room);
-  }
-}
 function addBots(room, target) {
   const want = Math.min(10, Math.max(target, room.players.size));
   const names = shuffle(BOT_NAMES);
