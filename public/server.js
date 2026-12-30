@@ -21,21 +21,18 @@ const EVENTS = [
   { id: 'refrigerators',     name: 'Холодильники',   desc: 'Перестали морозить, еда и напитки под угрозой',    img: '/events/refrigerators.jpg' }
 ];
 const ITEMS = [
-  { id: 'blue_tape',      name: 'Синяя изолента',       img: '/items/blue_tape.jpg' },
-  { id: 'wrench',         name: 'Разводной ключ',       img: '/items/wrench.jpg' },
-  { id: 'plunger',        name: 'Вантуз',               img: '/items/plunger.jpg' },
-  { id: 'sledgehammer',   name: 'Кувалда',              img: '/items/sledgehammer.jpg' },
-  { id: 'wd40',           name: 'ВД-40',                img: '/items/wd40.jpg' },
-  { id: 'pliers',         name: 'Пассатижи',            img: '/items/pliers.jpg' },
-  { id: 'cement_bag',     name: 'Мешок цемента',        img: '/items/cement_bag.jpg' },
-  { id: 'soldering_iron', name: 'Паяльник',             img: '/items/soldering_iron.jpg' },
-  { id: 'zip_tie',        name: 'Пластиковый хомут',    img: '/items/zip_tie.jpg' },
-  { id: 'super_glue',     name: 'Суперклей',            img: '/items/super_glue.jpg' },
-  { id: 'chainsaw',       name: 'Бензопила',            img: '/items/chainsaw.jpg' },
-  { id: 'metal_file',     name: 'Напильник',            img: '/items/metal_file.jpg' },
-  { id: 'headlamp',       name: 'Фонарик налобный',     img: '/items/headlamp.jpg' },
-  { id: 'staple_gun',     name: 'Строительный степлер', img: '/items/staple_gun.jpg' },
-  { id: 'tape_measure',   name: 'Рулетка',              img: '/items/tape_measure.jpg' }
+  { id: 'wire',           name: 'Бухта проволоки',   img: '/items/1.png' },
+  { id: 'wrench',         name: 'Разводной ключ',    img: '/items/2.png' },
+  { id: 'flashlight',     name: 'Фонарик',           img: '/items/3.png' },
+  { id: 'saw',            name: 'Ножовка',           img: '/items/4.png' },
+  { id: 'soldering_iron', name: 'Паяльник',          img: '/items/5.png' },
+  { id: 'jerry_can',      name: 'Канистра',          img: '/items/6.png' },
+  { id: 'screws',         name: 'Пакет саморезов',   img: '/items/7.png' },
+  { id: 'cement_bag',     name: 'Мешок цемента',     img: '/items/8.png' },
+  { id: 'bucket',         name: 'Ведро',             img: '/items/9.png' },
+  { id: 'crowbar',        name: 'Лом-гвоздодёр',     img: '/items/10.png' },
+  { id: 'blue_tape',      name: 'Синяя изолента',    img: '/items/11.png' },
+  { id: 'zip_tie',        name: 'Пластиковый хомут', img: '/items/12.png' }
 ];
 const ITEM_IDS = ITEMS.map(i => i.id);
 const BOT_NAMES = ['Санёк', 'Тётя Люся', 'Михалыч', 'Димон', 'Кот Борис', 'Баба Зина', 'Прораб', 'Жора', 'Витёк', 'Стас'];
