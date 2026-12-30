@@ -140,19 +140,11 @@ function priv(room, p) {
     role: p.role, alive: p.alive, isHost: p.id === room.hostId, isDuty,
     partnerNames: partners,
     recipe: (isDuty && inRound) ? room.recipe : null,
-    hand: (inRound && p.alive && !isDuty && p.role === 'civ') ? (room.hands.get(p.id) || []) : null,
+    hand: (inRound && p.alive && p.role === 'civ' && !isDuty) ? (room.hands.get(p.id) || []) : null,
     thrown: p.thrown, thrownItem: p.thrownItem || null,
     intercept: p.intercept,
     canIntercept: room.phase === 'discussion' && p.alive && p.role === 'sab' && !isDuty && !p.thrown && !p.intercept,
-    vote: p.vote,
-    handDebug: {
-      phase: room.phase,
-      alive: p.alive,
-      isDuty,
-      role: p.role,
-      hasHand: room.hands.has(p.id),
-      handLen: (room.hands.get(p.id) || []).length
-    }
+    vote: p.vote
   };
 }
 function broadcast(room) {
