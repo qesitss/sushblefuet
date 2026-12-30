@@ -300,7 +300,7 @@ function restart(room) {
   broadcast(room);
 }
 
-/* ГЛАВНОЕ: advance определён здесь */
+/* advance — определён здесь */
 function advance(room) {
   if (!room) return;
   if (room.phase === 'spin') { clearTimeout(room.timer); startDiscussion(room); }
