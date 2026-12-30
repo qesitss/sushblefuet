@@ -110,7 +110,7 @@
 const socket = io();
 let me = null, ST = null, PR = null;
 let armId = null, intSel = [], intMode = false, target = 7;
-let phaseKey = '', lastPool = 0;
+let phaseKey = '', lastPool = 0, lastRenderHash = '';
 const saved = (() => { try { return JSON.parse(sessionStorage.getItem('sush_me') || 'null'); } catch (e) { return null; } })();
 
 bindSoundBtn($('#snd1')); bindSoundBtn($('#snd2')); bindSoundBtn($('#snd3'));
@@ -166,8 +166,6 @@ if (saved) socket.emit('rejoin', saved);
 socket.on('private', p => { PR = p; render(); });
 socket.on('state', s => { ST = s; if (s.targetSize) target = s.targetSize; render(); });
 
-/* === ЕДИНАЯ ТОЧКА РЕНДЕРА === */
-let lastRenderHash = '';
 function stateHash() {
   return JSON.stringify({
     phase: ST && ST.phase, round: ST && ST.round,
@@ -213,7 +211,68 @@ function render() {
   if (fresh) { body.classList.remove('phase-in'); void body.offsetWidth; body.classList.add('phase-in'); }
 }
 
-/* === РЕНДЕР ФАЗЫ РЕМОНТА (без обратных вызовов render) === */
+function renderLobby() {
+  show('#scr-lobby');
+  $('#lobby-code').innerHTML = ST.code.split('').map(c => '<span>' + c + '</span>').join('');
+  $('#lobby-count').textContent = ST.players.length + '/10 · минимум 5';
+  const isHost = PR && PR.isHost;
+  $('#lobby-players').innerHTML = ST.players.map(p =>
+    '<div class="row card-in"><div class="av">' + (p.isBot ? '🤴' : esc(p.name[0] || '?')) + '</div>' +
+    '<span style="flex:1">' + esc(p.name) + '</span>' +
+    (p.id === ST.hostId ? '<span class="tag host">хост</span>' : '') +
+    (p.isBot ? '<span class="tag">бот</span>' : '<span class="dot' + (p.connected ? '' : ' off') + '"></span>') +
+    (isHost && p.id !== me.playerId ? '<button class="iconbtn" type="button" style="width:28px;height:28px;font-size:12px" data-kick="' + p.id + '">✕</button>' : '') +
+    '</div>').join('');
+  $('#host-zone').style.display = isHost ? 'flex' : 'none';
+  $('#wait-zone').style.display = isHost ? 'none' : '';
+  if (isHost) {
+    $('#t-num').textContent = target; $('#bots-n').textContent = target;
+    $('#start-hint').textContent = ST.players.length >= 5 ? '' : 'Мало игроков — при старте добьётся ботами до ' + target;
+  }
+}
+$('#lobby-players').addEventListener('click', e => {
+  const k = e.target.closest('[data-kick]'); if (k) { Sound.click(); socket.emit('kick', { id: k.dataset.kick }); }
+});
+
+function dutyNames() { return ST.duty.map(id => { const p = ST.players.find(x => x.id === id); return p ? p.name : '?'; }); }
+function evTextHTML() {
+  if (!ST.event) return '';
+  return '<div class="ev-text phase-in"><div class="nm">' + esc(ST.event.name) + '</div><div class="ds">' + esc(ST.event.desc) + '</div><div class="tiny muted">🧑‍🔧 Хозяин дачи: ' + esc(dutyNames().join(' + ')) + '</div></div>';
+}
+function poolHTML() {
+  const items = ST.poolItems || [];
+  const slots = [0, 1, 2].map(i => {
+    if (items[i]) {
+      const it = IT(items[i]);
+      return '<div class="slot filled islot card-in"><img src="' + it.img + '" alt="' + esc(it.name) + '" onerror="this.src=\'/items/1.png\'"><div class="nm">' + esc(it.name) + '</div></div>';
+    }
+    return '<div class="slot islot"><span style="opacity:.4">' + (i + 1) + '</span></div>';
+  }).join('');
+  return '<div><div class="sect" style="margin-bottom:6px">СТОЛ РЕМОНТА · ' + items.length + '/3</div><div class="g3">' + slots + '</div></div>';
+}
+function animatePool() {
+  document.querySelectorAll('.slot.filled').forEach((el, ix) => {
+    if (ix >= lastPool) { el.classList.remove('card-in'); void el.offsetWidth; el.classList.add('card-in'); Sound.flip(); }
+  });
+  lastPool = (ST.poolItems || []).length;
+}
+function roleBoxHTML() {
+  if (!PR || !PR.role) return '';
+  const sab = PR.role === 'sab';
+  let goal = '';
+  if (!PR.alive) goal = 'Ты в бане ♨️ — просто смотри.';
+  else if (PR.isDuty) goal = 'Ты Хозяин дачи. Объясни 3 предмета рецепта намёками, не называя их прямо. Карт не кидаешь.';
+  else if (sab) goal = 'Ты Предатель. Сорви ремонт: кинь саботаж или угадай рецепт перехватом. Не дай угадать.' + (PR.partnerNames.length ? ' Напарник: ' + PR.partnerNames.join(', ') + '.' : '');
+  else goal = 'Ты мирный. Слушай Хозяина дачи и кинь в стол карту из рецепта.';
+  return '<div class="rolebox phase-in"><div class="rl' + (sab ? ' sab' : '') + '">' + (PR.isDuty ? '🧑‍🔧 ХОЗЯИН ДАЧИ' : (sab ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ')) + '</div><div class="gl">' + esc(goal) + '</div></div>';
+}
+
+function bindCardClicks(body, handler) {
+  body.querySelectorAll('.itemcard').forEach(c => {
+    c.addEventListener('click', e => { e.preventDefault(); handler(c.dataset.item, c); });
+  });
+}
+
 function renderDiscussion(body, act) {
   if (!PR) {
     body.innerHTML = '<div class="hint">ждём данные роли…</div>';
@@ -232,9 +291,12 @@ function renderDiscussion(body, act) {
   }
 
   if (PR.isDuty) {
-    h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">РЕЦЕПТ</div><div class="g3">' +
-      (PR.recipe || []).map(id => itemCardHTML(id, 'locked card-in')).join('') +
-      '</div></div>';
+    const rec = PR.recipe || [];
+    h += '<div class="phase-in"><div class="sect" style="margin-bottom:6px">РЕЦЕПТ ХОЗЯИНА ДАЧИ</div>' +
+      (rec.length
+        ? '<div class="g3">' + rec.map(id => itemCardHTML(id, 'locked card-in')).join('') + '</div>'
+        : '<div class="hint">рецепт ещё не пришёл…</div>') +
+      '</div>';
     body.innerHTML = h; act.innerHTML = '';
     animatePool(); return;
   }
@@ -302,16 +364,16 @@ function renderDiscussion(body, act) {
 
 const OUTCOME_TXT = { fixed: 'ПОЧИНЕНО!', sabotage: 'САБОТАЖ! СИСТЕМА УГРОБЛЕНА!', error: 'ОШИБКА РЕМОНТА! СИСТЕМА УГРОБЛЕНА!' };
 function renderReveal(body, act, fresh) {
-  const r = ST.reveal; if (!r) return;
+  const r = ST.reveal; if (!r) { body.innerHTML = '<div class="hint">ждём итог…</div>'; act.innerHTML = ''; return; }
   act.innerHTML = '';
   const cards = [0, 1, 2].map(i => {
-    const c = r.cards[i];
+    const c = r.cards && r.cards[i];
     if (!c) return '<div class="slot islot">пусто</div>';
     const it = IT(c.itemId);
     return '<div class="itemcard locked card-in' + (c.sabotage ? ' sab' : '') + '" style="animation-delay:' + (i * 0.1) + 's"><img src="' + it.img + '" alt="" onerror="this.src=\'/items/1.png\'"><div class="nm">' + esc(it.name) + (c.sabotage ? ' 🔪' : '') + '</div></div>';
   }).join('');
   body.innerHTML = evTextHTML() + '<div class="phase-in"><div class="sect" style="margin-bottom:6px">СТОЛ РЕМОНТА</div><div class="g3">' + cards + '</div></div>' +
-    '<div class="hint">Рецепт: ' + r.recipe.map(i => esc(IT(i).name)).join(' · ') + (r.interceptHit ? ' · перехват угадан' : '') + '</div>' +
+    '<div class="hint">Рецепт: ' + (r.recipe || []).map(i => esc(IT(i).name)).join(' · ') + (r.interceptHit ? ' · перехват угадан' : '') + '</div>' +
     '<div id="rv-banner"></div>';
   if (fresh) setTimeout(() => {
     const b = $('#rv-banner'); if (!b) return;
@@ -323,23 +385,32 @@ function renderReveal(body, act, fresh) {
 
 function renderVote(body, act) {
   act.innerHTML = '';
-  if (!PR || !PR.alive) { body.innerHTML = '<div class="display phase-in" style="font-size:20px;text-align:center">⚖️ СУД</div><div class="hint">голосуют живые · ты в бане ♨️</div><div class="pill" style="align-self:center">' + (ST.vote ? ST.vote.voted + '/' + ST.vote.total : '') + '</div>'; return; }
+  if (!PR || !PR.alive) {
+    body.innerHTML = '<div class="display phase-in" style="font-size:20px;text-align:center">⚖️ СУД</div>' +
+      '<div class="hint">голосуют живые · ты в бане ♨️</div>' +
+      '<div class="pill" style="align-self:center">' + (ST.vote && ST.vote.total ? ST.vote.voted + '/' + ST.vote.total : '') + '</div>';
+    return;
+  }
   if (PR.vote != null) {
-    const t = PR.vote === 'skip' ? 'пропуск' : (ST.players.find(p => p.id === PR.vote) || {}).name;
+    const t = PR.vote === 'skip' ? 'пропуск' : ((ST.players.find(p => p.id === PR.vote) || {}).name || '?');
     body.innerHTML = '<div class="display phase-in" style="font-size:20px;text-align:center">⚖️ СУД</div><div class="banner banner-green slam">голос учтён: ' + esc(t) + '</div>';
     return;
   }
-  const alive = ST.players.filter(p => p.alive);
+  const alive = (ST.players || []).filter(p => p.alive);
   body.innerHTML = '<div class="display phase-in" style="font-size:20px;text-align:center">⚖️ СУД</div>' +
     '<div class="hint">кого в баню ♨️</div>' +
-    alive.map((p, i) => '<button class="row card-in" type="button" style="animation-delay:' + (i * 0.05) + 's" data-vote="' + p.id + '"><div class="av">' + (p.isBot ? '🤴' : esc(p.name[0])) + '</div>' + esc(p.name) + '</button>').join('') +
+    alive.map((p, i) => '<button class="row card-in" type="button" style="animation-delay:' + (i * 0.05) + 's" data-vote="' + p.id + '"><div class="av">' + (p.isBot ? '🤴' : esc((p.name || '?')[0])) + '</div>' + esc(p.name) + '</button>').join('') +
     '<button class="btn btn-ghost card-in" type="button" data-vote="skip" style="min-height:44px;font-size:13px">Пропустить</button>';
   body.querySelectorAll('[data-vote]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); Sound.drum(); haptic('medium'); socket.emit('vote', { target: b.dataset.vote }); }));
 }
 
 function renderVoteResult(body, act, fresh) {
   act.innerHTML = '';
-  const vr = ST.voteResult; if (!vr) return;
+  const vr = ST.voteResult;
+  if (!vr) {
+    body.innerHTML = '<div class="display" style="font-size:20px;text-align:center">⚖️ СУД</div><div class="hint">ждём итог…</div>';
+    return;
+  }
   if (vr.eliminated) {
     const sab = vr.eliminated.role === 'sab';
     body.innerHTML = '<div class="phase-in" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">' +
@@ -358,11 +429,11 @@ function renderGameover(body, act, fresh) {
   const win = g.winner === 'civ';
   body.innerHTML = '<div class="display slam" style="font-size:24px;text-align:center;color:' + (win ? 'var(--gold2)' : 'var(--red)') + '">' + (win ? '👑 ПОБЕДА МИРНЫХ' : '🔪 ПОБЕДА ПРЕДАТЕЛЕЙ') + '</div>' +
     '<div class="hint">' + esc(g.reason) + ' · ' + ST.scores.civ + ':' + ST.scores.sab + '</div>' +
-    g.players.map(p => '<div class="row"><div class="av">' + (p.role === 'sab' ? '🔪' : '🤴') + '</div><span style="flex:1">' + esc(p.name) + (p.alive ? '' : ' ♨️') + '</span><b style="color:' + (p.role === 'sab' ? 'var(--red)' : 'var(--gold2)') + ';font-size:12px">' + (p.role === 'sab' ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</b></div>').join('') +
+    (g.players || []).map(p => '<div class="row"><div class="av">' + (p.role === 'sab' ? '🔪' : '🤴') + '</div><span style="flex:1">' + esc(p.name) + (p.alive ? '' : ' ♨️') + '</span><b style="color:' + (p.role === 'sab' ? 'var(--red)' : 'var(--gold2)') + ';font-size:12px">' + (p.role === 'sab' ? 'ПРЕДАТЕЛЬ' : 'МИРНЫЙ') + '</b></div>').join('') +
     '<div class="sect" style="margin-top:4px">ЛОГ</div>' +
-    g.log.map(l => '<div class="row" style="flex-direction:column;align-items:flex-start;gap:3px;font-size:13px"><b>Р' + l.round + ' · ' + esc(EV(l.eventId).name) + ' — <span style="color:' + (l.outcome === 'fixed' ? '#7FD68F' : 'var(--red)') + '">' + (l.outcome === 'fixed' ? 'починено' : l.outcome === 'sabotage' ? 'саботаж' : 'ошибка') + '</span></b>' +
-      '<span class="tiny muted">рецепт: ' + l.recipe.map(i => esc(IT(i).name)).join(', ') + '</span>' +
-      '<span class="tiny">' + (l.cards.length ? l.cards.map(c => esc(c.name) + ' → ' + esc(IT(c.itemId).name) + (c.sabotage ? ' 🔪' : '')).join(' · ') : 'не кидали') + '</span>' +
+    (g.log || []).map(l => '<div class="row" style="flex-direction:column;align-items:flex-start;gap:3px;font-size:13px"><b>Р' + l.round + ' · ' + esc(EV(l.eventId).name) + ' — <span style="color:' + (l.outcome === 'fixed' ? '#7FD68F' : 'var(--red)') + '">' + (l.outcome === 'fixed' ? 'починено' : l.outcome === 'sabotage' ? 'саботаж' : 'ошибка') + '</span></b>' +
+      '<span class="tiny muted">рецепт: ' + (l.recipe || []).map(i => esc(IT(i).name)).join(', ') + '</span>' +
+      '<span class="tiny">' + (l.cards && l.cards.length ? l.cards.map(c => esc(c.name) + ' → ' + esc(IT(c.itemId).name) + (c.sabotage ? ' 🔪' : '')).join(' · ') : 'не кидали') + '</span>' +
       (l.eliminated ? '<span class="tiny" style="color:var(--gold2)">♨️ ' + esc(l.eliminated.name) + '</span>' : '') + '</div>').join('');
   act.innerHTML = (PR && PR.isHost) ? '<button class="btn btn-gold" id="btn-again" type="button">🤴 Сыграть ещё</button>' : '<div class="hint">хост может начать заново</div>';
   const ab = $('#btn-again'); if (ab) ab.addEventListener('click', e => { e.preventDefault(); Sound.click(); socket.emit('restart'); });
