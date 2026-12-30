@@ -9,38 +9,38 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared.css">
 <style>
-  body{font-size:clamp(14px,1.2vw,22px)}
-  .tvwrap{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:2vw 3vw}
-  .tvtop{display:flex;align-items:center;gap:1vw;margin-bottom:1vw}
-  .tvlogo{font-size:clamp(16px,1.6vw,30px);font-weight:800}
-  .score{font-size:clamp(15px,1.6vw,30px);font-weight:800}
-  .score .sab{color:var(--red)}
-  .tvtimer{font-size:clamp(20px,2.2vw,44px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold2)}
-  .tvbody{flex:1;min-height:0;display:flex;flex-direction:column}
-  .lobby-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3vw;flex:1;min-height:0;align-items:center}
-  .joinlink{background:var(--card);border:1px solid var(--line);border-radius:1.2vw;padding:.9vw 1.3vw;font-size:clamp(12px,1.1vw,20px);word-break:break-all}
-  .pchip{display:flex;align-items:center;gap:.8vw;background:var(--card);border:1px solid var(--line);border-radius:1.2vw;padding:.9vw 1.3vw;font-weight:700;font-size:clamp(14px,1.4vw,26px)}
-  .pchip .av{width:2.3vw;height:2.3vw;min-width:30px;min-height:30px;border-radius:.7vw;font-size:clamp(12px,1.1vw,20px)}
-  .dutyplate{display:inline-flex;align-items:center;gap:.8vw;background:var(--card);border:1px solid #D8B45C55;border-radius:1.2vw;padding:1vw 2vw;font-size:clamp(18px,2.2vw,44px);font-weight:800}
-  .tvslots{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw;width:min(46vw,760px);margin:0 auto}
-  .tvslots .slot,.tvslots .flip3d{aspect-ratio:.85}
-  .evbig{width:min(46vw,820px);border-radius:1.6vw}
-  .evbig img{aspect-ratio:16/9}
-  .evbig .t{padding:1.2vw 1.6vw}
-  .evbig .nm{font-size:clamp(24px,3vw,60px)}
-  .evbig .ds{font-size:clamp(13px,1.3vw,26px)}
-  .revealgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;width:min(52vw,860px);margin:0 auto}
-  .revealgrid .itemcard{aspect-ratio:.85;display:flex;flex-direction:column}
-  .revealgrid .itemcard img{flex:1;min-height:0;aspect-ratio:auto}
-  .revealgrid .nm{font-size:clamp(12px,1.2vw,22px)}
-  .tvbanner{font-size:clamp(22px,3vw,60px);padding:1.4vw 3vw;border-radius:1.4vw}
-  .votegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15vw,1fr));gap:1vw;width:min(78vw,1250px);margin:0 auto}
-  .votename{font-size:clamp(40px,6.5vw,140px);line-height:1.05}
-  .logtable{width:100%;border-collapse:collapse;font-size:clamp(11px,1vw,19px)}
-  .logtable td,.logtable th{padding:.5vw .8vw;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  .logtable th{color:var(--muted);font-size:.85em;text-transform:uppercase;letter-spacing:.08em}
-  .go-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:2vw;flex:1;min-height:0}
-  .tvnext{min-height:0;padding:.8vw 2vw;font-size:clamp(13px,1.3vw,24px);width:auto;border-radius:1.2vw}
+body{font-size:clamp(14px,1.2vw,22px)}
+.tvwrap{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:2vw 3vw}
+.tvtop{display:flex;align-items:center;gap:1vw;margin-bottom:1vw;border-bottom:1px solid var(--line);padding-bottom:1vw}
+.tvlogo{font-size:clamp(16px,1.6vw,30px);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.score{font-size:clamp(15px,1.6vw,30px);font-weight:700;letter-spacing:.08em}
+.score .sab{color:var(--red)}
+.tvtimer{font-size:clamp(20px,2.2vw,44px);font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold2)}
+.tvbody{flex:1;min-height:0;display:flex;flex-direction:column}
+.lobby-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3vw;flex:1;min-height:0;align-items:center}
+.joinlink{background:var(--panel);border:1px solid var(--line-strong);padding:.9vw 1.3vw;font-size:clamp(12px,1.1vw,20px);word-break:break-all;letter-spacing:.02em}
+.pchip{display:flex;align-items:center;gap:.8vw;background:var(--panel);border:1px solid var(--line-strong);padding:.9vw 1.3vw;font-weight:700;font-size:clamp(14px,1.4vw,26px)}
+.pchip .av{width:2.3vw;height:2.3vw;min-width:30px;min-height:30px;font-size:clamp(12px,1.1vw,20px)}
+.dutyplate{display:inline-flex;align-items:center;gap:.8vw;background:var(--panel);border:1px solid var(--gold);padding:1vw 2vw;font-size:clamp(18px,2.2vw,44px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.tvslots{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw;width:min(46vw,760px);margin:0 auto}
+.tvslots .slot,.tvslots .flip3d{aspect-ratio:.85}
+.evbig{width:min(46vw,820px)}
+.evbig img{aspect-ratio:16/9}
+.evbig .t{padding:1.2vw 1.6vw}
+.evbig .nm{font-size:clamp(24px,3vw,60px)}
+.evbig .ds{font-size:clamp(13px,1.3vw,26px)}
+.revealgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;width:min(52vw,860px);margin:0 auto}
+.revealgrid .itemcard{aspect-ratio:.85;display:flex;flex-direction:column}
+.revealgrid .itemcard img{flex:1;min-height:0;aspect-ratio:auto}
+.revealgrid .nm{font-size:clamp(12px,1.2vw,22px)}
+.tvbanner{font-size:clamp(22px,3vw,60px);padding:1.4vw 3vw}
+.votegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15vw,1fr));gap:1vw;width:min(78vw,1250px);margin:0 auto}
+.votename{font-size:clamp(40px,6.5vw,140px);line-height:1.05;letter-spacing:.06em;text-transform:uppercase}
+.logtable{width:100%;border-collapse:collapse;font-size:clamp(11px,1vw,19px)}
+.logtable td,.logtable th{padding:.5vw .8vw;border-bottom:1px solid var(--line-strong);text-align:left;vertical-align:top}
+.logtable th{color:var(--muted);font-size:.85em;text-transform:uppercase;letter-spacing:.12em}
+.go-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:2vw;flex:1;min-height:0}
+.tvnext{padding:.8vw 2vw;font-size:clamp(13px,1.3vw,24px);width:auto}
 </style>
 </head>
 <body>
