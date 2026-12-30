@@ -183,16 +183,30 @@ function nextRound(room) {
   room.dutyCursor += 2; room.duty = d;
   room.pool = []; room.intercepts = new Map(); room.hands = new Map();
   room.players.forEach(p => { p.thrown = false; p.thrownItem = null; p.vote = null; p.intercept = null; });
+
   const civs = alive.map(id => room.players.get(id)).filter(p => p.role === 'civ' && !d.includes(p.id));
-  if (civs.length) {
-    const forced = new Map(civs.map(p => [p.id, []]));
-    room.recipe.forEach((item, k) => forced.get(civs[k % civs.length].id).push(item));
-    civs.forEach(p => {
-      const hand = [...forced.get(p.id)];
+  civs.forEach(p => {
+    const hand = [];
+    // раздаём по одному рецепту каждому мирному, потом добиваем до 3
+    const recipeCopy = [...room.recipe];
+    const forced = recipeCopy.shift();
+    if (forced) hand.push(forced);
+    while (hand.length < 3) {
+      const item = ITEM_IDS[rnd(ITEM_IDS.length)];
+      hand.push(item);
+    }
+    room.hands.set(p.id, shuffle(hand).slice(0, 3));
+  });
+
+  // на всякий случай: если мирных не-дежурных нет, раздадим дежурным как обычным (чтобы не было пустых рук)
+  if (civs.length === 0) {
+    alive.map(id => room.players.get(id)).filter(p => p.role === 'civ').forEach(p => {
+      const hand = [];
       while (hand.length < 3) hand.push(ITEM_IDS[rnd(ITEM_IDS.length)]);
-      room.hands.set(p.id, shuffle(hand).slice(0, 3));
+      room.hands.set(p.id, hand);
     });
   }
+
   room.phase = 'spin'; room.reveal = null; room.voteResult = null;
   setPhaseTimer(room, 0, () => startDiscussion(room));
   broadcast(room);
