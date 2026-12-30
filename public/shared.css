@@ -138,3 +138,35 @@ input::placeholder{color:var(--dim);text-transform:none;letter-spacing:0}
 .tiny{font-size:11px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* === МОБИЛЬНЫЙ ФИКС: тапы должны доходить === */
+html, body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: auto;
+  min-height: 100%;
+  touch-action: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.screen {
+  position: relative;
+  inset: auto;
+  min-height: 100dvh;
+  overflow: visible;
+  pointer-events: auto;
+}
+.screen.on { display: flex; }
+button, .btn, .iconbtn, .row, .itemcard, .startbtn, .slot, .pill, a, input, [data-vote], [data-kick] {
+  touch-action: manipulation;
+  -webkit-user-select: auto;
+  user-select: auto;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+button:active, .btn:active, .iconbtn:active, .row:active, .itemcard:active, .startbtn:active {
+  transform: scale(.97);
+}
+.ev-bg { pointer-events: none; }
+.toast-wrap { pointer-events: none; }
+.toast { pointer-events: auto; }
+#confetti { pointer-events: none; }
