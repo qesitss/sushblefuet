@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="/shared.css">
 <style>
   body{font-size:clamp(14px,1.2vw,22px)}
-  .tvwrap{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:2vw 3vw}
-  .tvtop{display:flex;align-items:center;gap:1vw;margin-bottom:1vw;border-bottom:1px solid var(--line);padding-bottom:1vw}
+  .tvwrap{position:relative;z-index:2;display:flex;flex-direction:column;min-height:100dvh;padding:2vw 3vw}
+  .tvtop{display:flex;align-items:center;gap:1vw;margin-bottom:1vw;border-bottom:1px solid var(--line);padding-bottom:1vw;flex-wrap:wrap}
   .tvlogo{font-size:clamp(16px,1.6vw,30px);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
   .score{font-size:clamp(15px,1.6vw,30px);font-weight:700;letter-spacing:.08em}
   .score .sab{color:var(--red)}
@@ -48,8 +48,8 @@
     <div class="tvtop">
       <div class="tvlogo">👑 СУШЬ <b style="color:var(--gold2)">БЛЕФУЕТ</b></div>
       <div style="flex:1"></div>
-      <button class="iconbtn" id="lrules">📜</button>
-      <button class="iconbtn" id="tsnd">🔊</button>
+      <button class="iconbtn" id="lrules" type="button">📜</button>
+      <button class="iconbtn" id="tsnd" type="button">🔊</button>
     </div>
     <div class="tvbody" id="lobby-body"></div>
   </div>
@@ -61,9 +61,9 @@
       <span class="pill pill-gold" id="tv-round"></span>
       <div class="score">🛠 <b id="sc-civ">0</b> : <b id="sc-sab" class="sab">0</b> 🔪</div>
       <div style="flex:1"></div>
-      <button class="btn btn-gold tvnext" id="tv-next" style="display:none">⏭ Далее</button>
-      <button class="iconbtn" id="grules">📜</button>
-      <button class="iconbtn" id="tsnd2">🔊</button>
+      <button class="btn btn-gold tvnext" id="tv-next" type="button" style="display:none">⏭ Далее</button>
+      <button class="iconbtn" id="grules" type="button">📜</button>
+      <button class="iconbtn" id="tsnd2" type="button">🔊</button>
     </div>
     <div class="tvbody" id="tv-body"></div>
   </div>
@@ -73,7 +73,7 @@
   <div class="rules-card scroll" style="width:min(900px,92vw)">
     <div class="display" style="font-size:clamp(20px,2.4vw,44px);color:var(--gold2);text-align:center">👑 ПРАВИЛА</div>
     <div id="tvrules-body" style="font-size:clamp(13px,1.3vw,24px)"></div>
-    <button class="btn btn-gold" id="tvrules-close" style="width:auto;align-self:center;padding:.8vw 3vw">Закрыть</button>
+    <button class="btn btn-gold" id="tvrules-close" type="button" style="width:auto;align-self:center;padding:.8vw 3vw">Закрыть</button>
   </div>
 </div>
 
@@ -88,9 +88,9 @@ bindSoundBtn($('#tsnd')); bindSoundBtn($('#tsnd2'));
 $('#tvrules-body').innerHTML = RULES_HTML;
 const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); };
 const openRules = () => { Sound.click(); $('#tvrules-veil').classList.add('on'); };
-$('#lrules').addEventListener('click', openRules);
-$('#grules').addEventListener('click', openRules);
-$('#tvrules-close').addEventListener('click', () => { Sound.click(); $('#tvrules-veil').classList.remove('on'); });
+$('#lrules').addEventListener('click', e => { e.preventDefault(); openRules(); });
+$('#grules').addEventListener('click', e => { e.preventDefault(); openRules(); });
+$('#tvrules-close').addEventListener('click', e => { e.preventDefault(); Sound.click(); $('#tvrules-veil').classList.remove('on'); });
 
 function lobbyHome() {
   show('#tv-lobby');
@@ -99,10 +99,10 @@ function lobbyHome() {
     '<div style="font-size:clamp(50px,6.5vw,130px)">👑</div>' +
     '<div class="display" style="font-size:clamp(36px,5.5vw,110px);line-height:1.05">СУШЬ <span style="color:var(--gold2)">БЛЕФУЕТ</span></div>' +
     '<p class="muted" style="font-size:clamp(13px,1.3vw,26px);max-width:46vw">Пати-игра про ремонт, блеф и предателей</p>' +
-    '<button class="btn btn-gold" id="btn-create" style="width:auto;padding:1vw 3.4vw;font-size:clamp(14px,1.4vw,28px);min-height:0">Создать комнату</button>' +
-    '<button class="btn btn-ghost" id="btn-rules2" style="width:auto;padding:.8vw 2.6vw;font-size:clamp(12px,1.1vw,22px);min-height:0">📜 Правила для всех</button></div>';
-  $('#btn-create').addEventListener('click', () => { Sound.click(); socket.emit('createRoom'); });
-  $('#btn-rules2').addEventListener('click', openRules);
+    '<button class="btn btn-gold" id="btn-create" type="button" style="width:auto;padding:1vw 3.4vw;font-size:clamp(14px,1.4vw,28px);min-height:0">Создать комнату</button>' +
+    '<button class="btn btn-ghost" id="btn-rules2" type="button" style="width:auto;padding:.8vw 2.6vw;font-size:clamp(12px,1.1vw,22px);min-height:0">📜 Правила для всех</button></div>';
+  $('#btn-create').addEventListener('click', e => { e.preventDefault(); Sound.click(); socket.emit('createRoom'); });
+  $('#btn-rules2').addEventListener('click', e => { e.preventDefault(); openRules(); });
 }
 socket.on('connect', () => { if (savedCode) socket.emit('tvJoin', { code: savedCode }); else if (!ST) lobbyHome(); });
 socket.on('roomCreated', d => { sessionStorage.setItem('sush_tv', d.code); });
@@ -143,7 +143,7 @@ function render() {
   else if (ST.phase === 'voteResult') renderVoteResult(b, fresh);
   else if (ST.phase === 'gameover') renderGameover(b, fresh);
 }
-$('#tv-next').addEventListener('click', () => { Sound.click(); socket.emit('next'); });
+$('#tv-next').addEventListener('click', e => { e.preventDefault(); Sound.click(); socket.emit('next'); });
 
 function renderLobby() {
   show('#tv-lobby');
@@ -159,8 +159,8 @@ function renderLobby() {
     '<div class="joinlink">📱 ' + esc(webLink) + '</div>' +
     (tgLink ? '<div class="joinlink">🤴 ' + esc(tgLink) + '</div>' : '') +
     '<div style="display:flex;gap:1vw;width:100%">' +
-    '<button class="btn" id="btn-copy" style="min-height:0;padding:.9vw;font-size:clamp(12px,1.1vw,20px)">📋 Копировать</button>' +
-    '<button class="btn" id="btn-tvbots" style="min-height:0;padding:.9vw;font-size:clamp(12px,1.1vw,20px)">🤴 Демо-боты</button></div>' +
+    '<button class="btn" id="btn-copy" type="button" style="min-height:0;padding:.9vw;font-size:clamp(12px,1.1vw,20px)">📋 Копировать</button>' +
+    '<button class="btn" id="btn-tvbots" type="button" style="min-height:0;padding:.9vw;font-size:clamp(12px,1.1vw,20px)">🤴 Демо-боты</button></div>' +
     '<div class="tiny muted">хост начинает с телефона · состав добьётся ботами до ' + (ST.targetSize || 7) + '</div>' +
     '</div>' +
     '<div class="scroll" style="max-height:66vh;display:flex;flex-direction:column;gap:.9vw">' +
@@ -170,12 +170,13 @@ function renderLobby() {
       '<span style="flex:1">' + esc(p.name) + '</span>' + (p.id === ST.hostId ? '<span class="tag host">хост</span>' : '') + (p.isBot ? '<span class="tag">бот</span>' : '<span class="dot' + (p.connected ? '' : ' off') + '"></span>') + '</div>').join('')
       : '<div class="muted" style="padding:2vw 0">Пока пусто… заходите по коду 🤴</div>') +
     '</div></div>';
-  $('#btn-copy').addEventListener('click', () => {
+  $('#btn-copy').addEventListener('click', e => {
+    e.preventDefault();
     const link = tgLink || webLink;
     (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => toast('Ссылка скопирована', true)).catch(() => toast(link));
     Sound.click();
   });
-  $('#btn-tvbots').addEventListener('click', () => { Sound.click(); socket.emit('bots', { count: ST.targetSize || 7 }); });
+  $('#btn-tvbots').addEventListener('click', e => { e.preventDefault(); Sound.click(); socket.emit('bots', { count: ST.targetSize || 7 }); });
 }
 
 function renderDiscussion(b, fresh) {
@@ -257,8 +258,8 @@ function renderGameover(b, fresh) {
     '<div class="scroll"><table class="logtable"><thead><tr><th>Р</th><th>Событие</th><th>Рецепт</th><th>Кинули</th><th>Итог</th></tr></thead><tbody>' +
     g.log.map(l => '<tr><td>' + l.round + '</td><td>' + esc(EV(l.eventId).name) + '</td><td class="tiny">' + l.recipe.map(i => esc(IT(i).name)).join(', ') + '</td><td class="tiny">' + (l.cards.length ? l.cards.map(c => esc(c.name) + ' → ' + esc(IT(c.itemId).name) + (c.sabotage ? ' 🔪' : '')).join('<br>') : '—') + (l.eliminated ? '<br><span style="color:var(--gold2)">♨️ ' + esc(l.eliminated.name) + '</span>' : '') + '</td><td style="color:' + (l.outcome === 'fixed' ? '#7FD68F' : 'var(--red)') + ';font-weight:700">' + (l.outcome === 'fixed' ? 'ПОЧИНЕНО' : l.outcome === 'sabotage' ? 'САБОТАЖ' : 'ОШИБКА') + '</td></tr>').join('') +
     '</tbody></table></div></div>' +
-    '<div style="display:flex;justify-content:center;padding-top:1vw"><button class="btn btn-gold" id="btn-again" style="width:auto;padding:.9vw 3.4vw;font-size:clamp(14px,1.4vw,26px);min-height:0">🤴 СЫГРАТЬ ЕЩЁ</button></div>';
-  $('#btn-again').addEventListener('click', () => { Sound.click(); socket.emit('restart'); });
+    '<div style="display:flex;justify-content:center;padding-top:1vw"><button class="btn btn-gold" id="btn-again" type="button" style="width:auto;padding:.9vw 3.4vw;font-size:clamp(14px,1.4vw,26px);min-height:0">🤴 СЫГРАТЬ ЕЩЁ</button></div>';
+  $('#btn-again').addEventListener('click', e => { e.preventDefault(); Sound.click(); socket.emit('restart'); });
   if (fresh) { Sound.fanfare(win); confetti(win ? ['#D9A521', '#F2C94C', '#E8E6DF', '#5A8F4A'] : ['#C8402F', '#D9A521', '#F2C94C']); }
 }
 </script>
