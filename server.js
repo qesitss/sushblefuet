@@ -8,8 +8,7 @@ const { Server } = require('socket.io');
 const PORT = process.env.PORT || 3000;
 const BOT_TOKEN = process.env.BOT_TOKEN || '';
 const MAX_ROUNDS = 7, WIN_SCORE = 4;
-const SPIN_MS = 6800, DISCUSSION_MS = 150000, REVEAL_MS = 6000, VOTE_MS = 30000, VOTE_RESULT_MS = 5000;
-const SPIN_COUNT = 64, SPIN_TARGET = 54;
+const SPIN_MS = 2600, DISCUSSION_MS = 150000, REVEAL_MS = 6000, VOTE_MS = 30000, VOTE_RESULT_MS = 5000;
 
 const EVENTS = [
   { id: 'upstairs_toilet',   name: 'Туалет наверху', desc: 'Забился и грозит затопить первый этаж',            img: '/events/upstairs_toilet.jpg' },
@@ -37,135 +36,6 @@ const ITEMS = [
 const ITEM_IDS = ITEMS.map(i => i.id);
 const BOT_NAMES = ['Санёк', 'Тётя Люся', 'Михалыч', 'Димон', 'Кот Борис', 'Баба Зина', 'Прораб', 'Жора', 'Витёк', 'Стас'];
 
-const GRAIN = '<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0"/></filter>';
-const VIG = '<radialGradient id="vig" cx="50%" cy="46%" r="72%"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.72"/></radialGradient>';
-const STEEL = '<linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3F4F6"/><stop offset="0.5" stop-color="#9CA3AF"/><stop offset="1" stop-color="#4B5563"/></linearGradient>';
-const WOOD = '<linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D97706"/><stop offset="1" stop-color="#7C2D12"/></linearGradient>';
-const REDG = '<linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F87171"/><stop offset="1" stop-color="#991B1B"/></linearGradient>';
-const SOFT = '<filter id="sf" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>';
-
-const EVENT_ART = {
-  upstairs_toilet:
-    '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1420"/><stop offset="1" stop-color="#05070C"/></linearGradient>' +
-    '<radialGradient id="gl" cx="70%" cy="62%" r="60%"><stop offset="0" stop-color="#38BDF8" stop-opacity="0.34"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/></radialGradient>' +
-    '<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#gl)"/>' +
-    '<g fill="#151B28"><path d="M0 900V620h150v-90h150v-90h150v-90h150v550Z"/></g>' +
-    '<g stroke="#2A3550" stroke-width="5" fill="none"><path d="M150 620h150M300 530h150M450 440h150"/></g>' +
-    '<g><rect x="1020" y="250" width="240" height="170" rx="22" fill="#1E2637"/><rect x="1040" y="270" width="200" height="26" rx="13" fill="#2C3A55"/>' +
-    '<path d="M980 430h330v70q0 130-165 130T980 500Z" fill="#232E44"/><ellipse cx="1145" cy="432" rx="165" ry="34" fill="#31405E"/>' +
-    '<ellipse cx="1145" cy="430" rx="128" ry="24" fill="#38BDF8" opacity="0.85"/><rect x="1090" y="620" width="110" height="90" rx="14" fill="#1B2334"/></g>' +
-    '<g fill="none" stroke="#38BDF8" stroke-width="9" opacity="0.8"><path d="M900 760q60-34 120 0t120 0t120 0t120 0t120 0"/><path d="M860 815q60-30 120 0t120 0t120 0t120 0t120 0t120 0" opacity="0.5"/></g>' +
-    '<g fill="#7DD3FC"><circle cx="1120" cy="180" r="7"/><circle cx="1160" cy="120" r="5"/><circle cx="1090" cy="90" r="4"/></g>' +
-    '<circle cx="1330" cy="200" r="16" fill="#F59E0B"/><circle cx="1330" cy="200" r="42" fill="#F59E0B" opacity="0.25" filter="url(#sf)"/>' +
-    '<rect width="1600" height="900" fill="url(#vig)"/><rect width="1600" height="900" filter="url(#gr)" opacity="0.6"/>',
-  downstairs_toilet:
-    '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170F12"/><stop offset="1" stop-color="#070405"/></linearGradient>' +
-    '<radialGradient id="gl" cx="42%" cy="55%" r="62%"><stop offset="0" stop-color="#EF4444" stop-opacity="0.3"/><stop offset="1" stop-color="#EF4444" stop-opacity="0"/></radialGradient>' +
-    '<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#gl)"/>' +
-    '<rect x="430" y="140" width="420" height="700" rx="10" fill="#221721"/><rect x="455" y="165" width="370" height="650" rx="8" fill="#2E1E2B"/>' +
-    '<path d="M825 165 940 210v610l-115-40Z" fill="#3A2434"/><circle cx="800" cy="500" r="16" fill="#F59E0B"/>' +
-    '<g stroke="#EF4444" stroke-width="8" opacity="0.9"><path d="M780 470l-60-60M800 455l-20-80M820 470l50-70"/></g>' +
-    '<g><rect x="1080" y="240" width="230" height="150" rx="20" fill="#26202E"/><path d="M1080 260l230-40" stroke="#3B3347" stroke-width="14"/>' +
-    '<path d="M1050 400h300v60q0 120-150 120t-150-120Z" fill="#2C2536"/></g>' +
-    '<g fill="none" stroke="#7DD3FC" stroke-width="8" opacity="0.85"><path d="M1195 200q-10-60 30-90M1230 210q30-50 80-60M1160 210q-40-40-30-90"/></g>' +
-    '<g fill="#FBBF24"><path d="M980 300l14 30 30 14-30 14-14 30-14-30-30-14 30-14Z"/><path d="M1400 480l10 22 22 10-22 10-10 22-10-22-22-10 22-10Z" opacity="0.8"/></g>' +
-    '<rect width="1600" height="900" fill="url(#vig)"/><rect width="1600" height="900" filter="url(#gr)" opacity="0.6"/>',
-  septic_tank:
-    '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C1410"/><stop offset="1" stop-color="#040705"/></linearGradient>' +
-    '<radialGradient id="gl" cx="50%" cy="66%" r="60%"><stop offset="0" stop-color="#4ADE80" stop-opacity="0.32"/><stop offset="1" stop-color="#4ADE80" stop-opacity="0"/></radialGradient>' +
-    '<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#gl)"/>' +
-    '<path d="M0 380h1600v520H0Z" fill="#101A14"/><path d="M0 380h1600" stroke="#223528" stroke-width="8"/>' +
-    '<rect x="440" y="450" width="720" height="330" rx="160" fill="#16241B" stroke="#2C4433" stroke-width="8"/>' +
-    '<path d="M470 560h660v60q0 130-160 130H630q-160 0-160-130Z" fill="#14532D"/>' +
-    '<path d="M470 560h660" stroke="#4ADE80" stroke-width="10" opacity="0.9"/>' +
-    '<g fill="#4ADE80" opacity="0.85"><circle cx="640" cy="640" r="14"/><circle cx="760" cy="690" r="9"/><circle cx="900" cy="620" r="11"/><circle cx="1010" cy="680" r="8"/><circle cx="700" cy="520" r="7"/><circle cx="950" cy="500" r="6"/></g>' +
-    '<path d="M1160 500h180V300h120" stroke="#2C4433" stroke-width="26" fill="none"/>' +
-    '<g fill="none" stroke="#4ADE80" stroke-width="7" opacity="0.55"><path d="M600 330q20-30 0-60t0-60"/><path d="M800 320q20-30 0-60t0-60"/><path d="M1000 330q20-30 0-60t0-60"/></g>' +
-    '<circle cx="1310" cy="620" r="86" fill="#0D1510" stroke="#2C4433" stroke-width="8"/><path d="M1310 620l52-52" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/><circle cx="1310" cy="620" r="10" fill="#EF4444"/>' +
-    '<rect width="1600" height="900" fill="url(#vig)"/><rect width="1600" height="900" filter="url(#gr)" opacity="0.6"/>',
-  coffee_machine:
-    '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161009"/><stop offset="1" stop-color="#070403"/></linearGradient>' +
-    '<radialGradient id="gl" cx="50%" cy="52%" r="60%"><stop offset="0" stop-color="#F59E0B" stop-opacity="0.3"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>' +
-    '<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#gl)"/>' +
-    '<rect x="560" y="160" width="480" height="560" rx="40" fill="#1F1A14" stroke="#3A2E1F" stroke-width="6"/>' +
-    '<rect x="600" y="200" width="400" height="120" rx="20" fill="#2A2118"/><circle cx="950" cy="260" r="20" fill="#EF4444"/><circle cx="950" cy="260" r="52" fill="#EF4444" opacity="0.3" filter="url(#sf)"/>' +
-    '<rect x="700" y="360" width="200" height="70" rx="14" fill="#3A2E1F"/><rect x="760" y="430" width="80" height="46" rx="8" fill="#4B3A24"/>' +
-    '<path d="M720 600h160l-20 90H740Z" fill="#F5F1E8"/><path d="M880 615h40q30 25 0 55h-32" fill="none" stroke="#F5F1E8" stroke-width="14"/>' +
-    '<g fill="none" stroke="#F5F1E8" stroke-width="9" opacity="0.7"><path d="M700 350q-40-50-10-100t-10-90"/><path d="M900 350q40-50 10-100t10-90"/><path d="M800 340q0-60 0-110"/></g>' +
-    '<g fill="#FBBF24"><circle cx="640" cy="470" r="8"/><circle cx="980" cy="450" r="7"/><circle cx="660" cy="520" r="5"/><circle cx="990" cy="520" r="6"/></g>' +
-    '<rect x="560" y="720" width="480" height="26" rx="13" fill="#2A2118"/>' +
-    '<rect width="1600" height="900" fill="url(#vig)"/><rect width="1600" height="900" filter="url(#gr)" opacity="0.6"/>',
-  dishwasher:
-    '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1416"/><stop offset="1" stop-color="#040708"/></linearGradient>' +
-    '<radialGradient id="gl" cx="50%" cy="58%" r="62%"><stop offset="0" stop-color="#2DD4BF" stop-opacity="0.32"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></radialGradient>' +
-    '<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#gl)"/>' +
-    '<rect x="520" y="180" width="560" height="420" rx="26" fill="#142024" stroke="#254048" stroke-width="6"/>' +
-    '<rect x="560" y="220" width="480" height="40" rx="20" fill="#1D3038"/><circle cx="1000" cy="240" r="12" fill="#EF4444"/>' +
-    '<g stroke="#2DD4BF" stroke-width="6" opacity="0.5"><path d="M580 330h440M580 400h440M580 470h440"/></g>' +
-    '<path d="M520 600 380 840h840L1080 600Z" fill="#18262B"/>' +
-    '<g fill="#E7F6F4"><circle cx="640" cy="560" r="60"/><circle cx="760" cy="520" r="80"/><circle cx="900" cy="550" r="70"/><circle cx="1020" cy="580" r="55"/><circle cx="700" cy="640" r="65"/><circle cx="850" cy="650" r="75"/><circle cx="980" cy="660" r="55"/><circle cx="580" cy="640" r="45"/></g>' +
-    '<g fill="#2DD4BF" opacity="0.5"><circle cx="720" cy="470" r="16"/><circle cx="880" cy="440" r="12"/><circle cx="980" cy="480" r="10"/><circle cx="640" cy="450" r="9"/></g>' +
-    '<rect width="1600" height="900" fill="url(#vig)"/><rect width="1600" height="900" filter="url(#gr)" opacity="0.6"/>',
-  kitchen_sink:
-    '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C1220"/><stop offset="1" stop-color="#04060B"/></linearGradient>' +
-    '<radialGradient id="gl" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#60A5FA" stop-opacity="0.32"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0"/></radialGradient>' +
-    '<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#gl)"/>' +
-    '<rect x="300" y="430" width="1000" height="40" rx="12" fill="#233046"/>' +
-    '<path d="M560 470h480v140q0 60-60 60H620q-60 0-60-60Z" fill="#1B2537"/>' +
-    '<ellipse cx="800" cy="474" rx="238" ry="26" fill="#60A5FA" opacity="0.9"/>' +
-    '<path d="M800 430v-130q0-60 70-60h60" fill="none" stroke="url(#st)" stroke-width="26" stroke-linecap="round"/>' +
-    '<g fill="#7DD3FC"><circle cx="930" cy="330" r="7"/><circle cx="936" cy="380" r="5"/></g>' +
-    '<rect x="340" y="510" width="920" height="330" rx="16" fill="#131B2B"/>' +
-    '<path d="M700 690v60M800 700v80M900 690v50" stroke="#60A5FA" stroke-width="8" stroke-linecap="round" opacity="0.8"/>' +
-    '<ellipse cx="800" cy="850" rx="220" ry="22" fill="#60A5FA" opacity="0.4"/>' +
-    '<rect width="1600" height="900" fill="url(#vig)"/><rect width="1600" height="900" filter="url(#gr)" opacity="0.6"/>',
-  refrigerators:
-    '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171207"/><stop offset="1" stop-color="#080502"/></linearGradient>' +
-    '<radialGradient id="gl" cx="50%" cy="50%" r="62%"><stop offset="0" stop-color="#FBBF24" stop-opacity="0.3"/><stop offset="1" stop-color="#FBBF24" stop-opacity="0"/></radialGradient>' +
-    '<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#gl)"/>' +
-    '<rect x="430" y="150" width="330" height="640" rx="26" fill="#221C10" stroke="#3D331C" stroke-width="6"/>' +
-    '<rect x="840" y="150" width="330" height="640" rx="26" fill="#221C10" stroke="#3D331C" stroke-width="6"/>' +
-    '<path d="M760 170 830 210v560l-70-20Z" fill="#FBBF24" opacity="0.8"/><path d="M840 170l-70 40v560l70-20Z" fill="#FDE68A" opacity="0.35"/>' +
-    '<path d="M1170 170l70 40v560l-70-20Z" fill="#FBBF24" opacity="0.7"/>' +
-    '<rect x="470" y="300" width="250" height="10" fill="#3D331C"/><rect x="880" y="300" width="250" height="10" fill="#3D331C"/>' +
-    '<g fill="#3D331C"><rect x="700" y="360" width="16" height="120" rx="8"/><rect x="1110" y="360" width="16" height="120" rx="8"/></g>' +
-    '<rect x="1290" y="300" width="34" height="240" rx="17" fill="#241D10" stroke="#3D331C" stroke-width="5"/><rect x="1298" y="360" width="18" height="172" rx="9" fill="#EF4444"/><circle cx="1307" cy="550" r="26" fill="#EF4444"/>' +
-    '<ellipse cx="800" cy="830" rx="330" ry="24" fill="#7DD3FC" opacity="0.35"/>' +
-    '<rect width="1600" height="900" fill="url(#vig)"/><rect width="1600" height="900" filter="url(#gr)" opacity="0.6"/>'
-};
-
-const ITEM_ART = {
-  wire: '<circle cx="300" cy="300" r="140" fill="none" stroke="#9CA3AF" stroke-width="34"/><circle cx="300" cy="300" r="96" fill="none" stroke="#6B7280" stroke-width="26"/><circle cx="300" cy="300" r="56" fill="none" stroke="#D1D5DB" stroke-width="18"/><path d="M436 330q40 60 10 110" stroke="#9CA3AF" stroke-width="16" fill="none" stroke-linecap="round"/>',
-  wrench: '<g transform="rotate(-35 300 300)"><rect x="272" y="200" width="56" height="250" rx="26" fill="url(#st)"/><path d="M240 130h120v70h-36v-40h-48v40h-36Z" fill="url(#st)"/><rect x="252" y="196" width="96" height="26" rx="13" fill="#6B7280"/><circle cx="300" cy="209" r="20" fill="#374151"/><path d="M288 209h24M300 197v24" stroke="#9CA3AF" stroke-width="4"/></g>',
-  flashlight: '<g transform="rotate(-30 300 300)"><rect x="180" y="268" width="220" height="64" rx="26" fill="#374151"/><rect x="180" y="268" width="70" height="64" rx="26" fill="#1F2937"/><path d="M400 258l60-16v116l-60-16Z" fill="#4B5563"/><circle cx="452" cy="300" r="34" fill="#FDE047"/><circle cx="452" cy="300" r="60" fill="#FDE047" opacity="0.35" filter="url(#sf)"/><path d="M470 262 580 220v160l-110-42Z" fill="#FDE047" opacity="0.18"/></g>',
-  saw: '<g transform="rotate(-20 300 300)"><path d="M140 300h300l-20 26-24-14-24 14-24-14-24 14-24-14-24 14-24-14-24 14-24-14Z" fill="url(#st)"/><path d="M430 268q70-16 84 34t-56 62q-30 6-34-24t6-72Z" fill="url(#wd)"/></g>',
-  soldering_iron: '<g transform="rotate(-30 300 300)"><rect x="150" y="272" width="170" height="56" rx="28" fill="#2563EB"/><rect x="320" y="284" width="120" height="32" rx="14" fill="url(#st)"/><path d="M440 288l70 12-70 12Z" fill="#F97316"/><circle cx="500" cy="300" r="34" fill="#F59E0B" opacity="0.5" filter="url(#sf)"/><path d="M150 300q-60 0-60 60t-40 60" stroke="#374151" stroke-width="12" fill="none"/></g>',
-  jerry_can: '<rect x="200" y="180" width="200" height="280" rx="26" fill="#334155"/><path d="M240 180v-40h70v40" fill="none" stroke="#475569" stroke-width="22"/><rect x="330" y="120" width="46" height="34" rx="10" fill="#DC2626"/><path d="M230 240h140M230 300h140M230 360h140" stroke="#1E293B" stroke-width="16"/><path d="M262 200 338 440" stroke="#475569" stroke-width="18"/>',
-  screws: '<path d="M210 160h180l20 260q0 30-30 30H220q-30 0-30-30Z" fill="#E5E7EB" opacity="0.35"/><path d="M210 160h180" stroke="#9CA3AF" stroke-width="14"/><g stroke="#9CA3AF" stroke-width="10" stroke-linecap="round"><path d="M260 240v120M300 220v150M340 250v110"/><path d="M250 260h20M250 290h20M250 320h20M290 250h20M290 290h20M290 330h20M330 270h20M330 310h20"/></g><g fill="#6B7280"><path d="M260 220l-14 14h28ZM300 200l-14 14h28ZM340 230l-14 14h28Z"/></g>',
-  cement_bag: '<path d="M190 170h220v280q0 30-30 30H220q-30 0-30-30Z" fill="#D6D3D1"/><path d="M190 170h220v50H190Z" fill="#A8A29E"/><path d="M190 170q110-36 220 0" fill="#78716C"/><text x="300" y="320" font-family="Arial,sans-serif" font-size="42" font-weight="900" fill="#44403C" text-anchor="middle">ЦЕМЕНТ</text><text x="300" y="368" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#57534E" text-anchor="middle">М500</text><path d="M210 420h180" stroke="#A8A29E" stroke-width="8"/>',
-  bucket: '<path d="M200 220h200l-24 240H224Z" fill="url(#st)"/><ellipse cx="300" cy="220" rx="100" ry="26" fill="#6B7280"/><ellipse cx="300" cy="220" rx="78" ry="18" fill="#374151"/><path d="M204 236q96 60 192 0" fill="none" stroke="#4B5563" stroke-width="12"/><path d="M210 210q90-120 180 0" fill="none" stroke="#9CA3AF" stroke-width="14"/>',
-  crowbar: '<g transform="rotate(40 300 300)"><rect x="150" y="286" width="300" height="28" rx="14" fill="url(#rd)"/><path d="M450 300q60 0 60-60" fill="none" stroke="url(#rd)" stroke-width="28" stroke-linecap="round"/><path d="M150 300q-40 0-46-40l30-8q6 24 22 24Z" fill="#7F1D1D"/></g>',
-  blue_tape: '<circle cx="300" cy="290" r="140" fill="#1D4ED8"/><circle cx="300" cy="290" r="140" fill="none" stroke="#3B82F6" stroke-width="10"/><circle cx="300" cy="290" r="56" fill="#0C0C10"/><circle cx="300" cy="290" r="56" fill="none" stroke="#60A5FA" stroke-width="6"/><path d="M436 320q60 40 40 130l-50-14q14-70-24-96Z" fill="#3B82F6"/><path d="M210 210a120 120 0 0 1 90-40" stroke="#93C5FD" stroke-width="12" fill="none" stroke-linecap="round"/>',
-  zip_tie: '<circle cx="290" cy="280" r="120" fill="none" stroke="#E5E7EB" stroke-width="26"/><rect x="380" y="252" width="52" height="56" rx="10" fill="#D1D5DB"/><path d="M430 280h100" stroke="#E5E7EB" stroke-width="22" stroke-linecap="round"/><g stroke="#9CA3AF" stroke-width="4"><path d="M446 272v16M466 272v16M486 272v16M506 272v16"/></g>'
-};
-
-const artCache = new Map();
-function serveArt(kind, file, res) {
-  const slug = String(file || '').replace(/\.(jpg|png)$/i, '');
-  const map = kind === 'events' ? EVENT_ART : ITEM_ART;
-  if (!map[slug]) { res.status(404).end(); return; }
-  const key = kind + '/' + slug;
-  if (!artCache.has(key)) {
-    const w = kind === 'events' ? 1600 : 600, h = kind === 'events' ? 900 : 600;
-    const defs = kind === 'events' ? GRAIN + VIG + STEEL : STEEL + WOOD + REDG + SOFT +
-      '<radialGradient id="ibg" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="#232330"/><stop offset="1" stop-color="#0B0B0F"/></radialGradient>';
-    const body = kind === 'events' ? map[slug]
-      : '<rect width="600" height="600" fill="url(#ibg)"/><ellipse cx="300" cy="478" rx="160" ry="26" fill="#000" opacity="0.55"/><ellipse cx="300" cy="470" rx="150" ry="30" fill="#F59E0B" opacity="0.10" filter="url(#sf)"/>' + map[slug];
-    artCache.set(key, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '">' + defs + body + '</svg>');
-  }
-  res.set('Content-Type', 'image/svg+xml').set('Cache-Control', 'public, max-age=86400').send(artCache.get(key));
-}
-
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' }, maxHttpBufferSize: 1e6 });
@@ -178,8 +48,6 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', extensions: ['html'] }));
-app.get('/events/:file', (req, res) => serveArt('events', req.params.file, res));
-app.get('/items/:file', (req, res) => serveArt('items', req.params.file, res));
 app.get('/tv', (req, res) => res.sendFile(path.join(__dirname, 'public', 'tv.html')));
 app.get('/play', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 const publicUrl = () => process.env.PUBLIC_URL || lastPublicUrl || ('http://localhost:' + PORT);
@@ -206,7 +74,7 @@ if (BOT_TOKEN) {
     bot.start(ctx => {
       const code = (ctx.startPayload || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
       const url = publicUrl() + (code ? '/?room=' + code : '');
-      ctx.replyWithHTML('👑 <b>СУШЬ БЛЕФУЕТ</b>\n\nКоролевская пати-игра про ремонт, блеф и предателей.\n' + (code ? 'Тебя зовут в комнату <b>' + code + '</b>!\n' : '') + '\n5–10 игроков · телефоны + один большой экран',
+      ctx.replyWithHTML('🤴 <b>СУШЬ БЛЕФУЕТ</b>\n\nПати-игра про ремонт, блеф и предателей.\n' + (code ? 'Тебя зовут в комнату <b>' + code + '</b>!\n' : '') + '\n5–10 игроков · телефоны + один большой экран',
         Markup.inlineKeyboard([[Markup.button.webApp('🎮 Играть', url)], [Markup.button.url('📺 ТВ-экран', publicUrl() + '/tv')]]));
     });
     bot.command('tv', ctx => ctx.reply('📺 Экран для телевизора: ' + publicUrl() + '/tv'));
@@ -217,7 +85,7 @@ if (BOT_TOKEN) {
     process.once('SIGTERM', () => bot.stop('SIGTERM'));
     console.log('🤖 Telegram-бот запущен');
   } catch (e) { console.error('Bot init failed:', e.message); }
-} else console.log('ℹ️ BOT_TOKEN не задан — работает веб-режим (демо в браузере).');
+} else console.log('ℹ️ BOT_TOKEN не задан — работает веб-режим.');
 
 const rooms = new Map();
 const rnd = n => Math.floor(Math.random() * n);
@@ -228,7 +96,7 @@ const cleanName = n => String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim().
 function newRoom(code) {
   const room = { code, hostId: null, players: new Map(), phase: 'lobby', round: 0, scores: { civ: 0, sab: 0 },
     event: null, lastEvent: null, recipe: [], duty: [], hands: new Map(), pool: [], intercepts: new Map(),
-    dutyCursor: 0, order: [], spinSeed: 0, phaseEndsAt: 0, timer: null, botTimers: [], reveal: null,
+    dutyCursor: 0, order: [], phaseEndsAt: 0, timer: null, botTimers: [], reveal: null,
     voteResult: null, gameover: null, log: [], tvSockets: new Set(), lastTouch: Date.now(), targetSize: 7 };
   rooms.set(code, room); return room;
 }
@@ -246,7 +114,6 @@ function pub(room) {
     event: ev, duty: room.duty, poolCount: room.pool.length,
     poolItems: room.pool.map(c => c.itemId),
     interceptCount: room.intercepts.size,
-    spin: room.phase === 'spin' ? { seed: room.spinSeed, target: room.event, count: SPIN_COUNT, index: SPIN_TARGET } : null,
     reveal: room.phase === 'reveal' ? room.reveal : null,
     vote: room.phase === 'vote' ? { voted: alivePlayers(room).filter(p => p.vote != null).length, total: alivePlayers(room).length } : null,
     voteResult: room.phase === 'voteResult' ? room.voteResult : null,
@@ -306,7 +173,7 @@ function nextRound(room) {
       room.hands.set(p.id, shuffle(hand).slice(0, 3));
     });
   }
-  room.phase = 'spin'; room.spinSeed = rnd(1e9); room.reveal = null; room.voteResult = null;
+  room.phase = 'spin'; room.reveal = null; room.voteResult = null;
   setPhaseTimer(room, SPIN_MS, () => startDiscussion(room));
   broadcast(room);
 }
@@ -595,4 +462,4 @@ io.on('connection', socket => {
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => console.log('👑 СУШЬ БЛЕФУЕТ запущен на порту ' + PORT));
+server.listen(PORT, '0.0.0.0', () => console.log('🤴 СУШЬ БЛЕФУЕТ запущен на порту ' + PORT));
