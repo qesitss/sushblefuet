@@ -8,6 +8,7 @@ const { Server } = require('socket.io');
 const PORT = process.env.PORT || 3000;
 const BOT_TOKEN = process.env.BOT_TOKEN || '';
 const MAX_ROUNDS = 7, WIN_SCORE = 4;
+const SPIN_MS = 0, DISCUSSION_MS = 0, REVEAL_MS = 0, VOTE_MS = 0, VOTE_RESULT_MS = 0;
 
 const EVENTS = [
   { id: 'upstairs_toilet',   name: 'Туалет наверху', desc: 'Забился и грозит затопить первый этаж',            img: '/events/upstairs_toilet.jpg' },
@@ -102,7 +103,6 @@ function newRoom(code) {
     voteResult: null, gameover: null, log: [], tvSockets: new Set(), lastTouch: Date.now(), targetSize: 7 };
   rooms.set(code, room); return room;
 }
-/* Таймеры убраны — фазы ждут ведущего (advance) или игровых действий */
 function setPhaseTimer(room, ms, fn) {
   clearTimeout(room.timer);
   room.timer = null;
@@ -234,8 +234,7 @@ function resolveRound(room) {
     outcome, eliminated: null
   });
   room.phase = 'reveal';
-  const winner = checkWinner(room);
-  setPhaseTimer(room, 0, () => { if (winner) finishGame(room, winner); else startVote(room); });
+  setPhaseTimer(room, 0, () => { const w = checkWinner(room); if (w) finishGame(room, w); else startVote(room); });
   broadcast(room);
 }
 function startVote(room) {
@@ -267,9 +266,9 @@ function resolveVote(room) {
     room.voteResult = { eliminated };
   } else room.voteResult = { eliminated: null, reason: skip >= topN && skip > 0 ? 'skip' : 'tie' };
   room.phase = 'voteResult';
-  const winner = checkWinner(room);
   setPhaseTimer(room, 0, () => {
-    if (winner) finishGame(room, winner);
+    const w = checkWinner(room);
+    if (w) finishGame(room, w);
     else if (room.round >= MAX_ROUNDS) finishGame(room, room.scores.civ > room.scores.sab ? 'civ' : 'sab', 'Лимит 7 раундов — решает счёт');
     else nextRound(room);
   });
@@ -300,6 +299,22 @@ function restart(room) {
   room.players.forEach(p => { p.role = null; p.alive = true; p.thrown = false; p.thrownItem = null; p.vote = null; p.intercept = null; });
   broadcast(room);
 }
+
+/* ГЛАВНОЕ: advance определён здесь */
+function advance(room) {
+  if (!room) return;
+  if (room.phase === 'spin') { clearTimeout(room.timer); startDiscussion(room); }
+  else if (room.phase === 'discussion') resolveRound(room);
+  else if (room.phase === 'reveal') { clearTimeout(room.timer); const w = checkWinner(room); if (w) finishGame(room, w); else startVote(room); }
+  else if (room.phase === 'vote') { clearTimeout(room.timer); resolveVote(room); }
+  else if (room.phase === 'voteResult') {
+    clearTimeout(room.timer); const w = checkWinner(room);
+    if (w) finishGame(room, w);
+    else if (room.round >= MAX_ROUNDS) finishGame(room, room.scores.civ > room.scores.sab ? 'civ' : 'sab', 'Лимит 7 раундов — решает счёт');
+    else nextRound(room);
+  }
+}
+
 function addBots(room, target) {
   const want = Math.min(10, Math.max(target, room.players.size));
   const names = shuffle(BOT_NAMES);
