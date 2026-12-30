@@ -11,13 +11,13 @@ const MAX_ROUNDS = 7, WIN_SCORE = 4;
 const SPIN_MS = 2600, DISCUSSION_MS = 150000, REVEAL_MS = 6000, VOTE_MS = 30000, VOTE_RESULT_MS = 5000;
 
 const EVENTS = [
-  { id: 'upstairs_toilet',   name: 'Туалет наверху', desc: 'Забился и грозит затопить первый этаж',            img: '/events/upstairs_toilet.jpg' },
-  { id: 'downstairs_toilet', name: 'Туалет внизу',   desc: 'Заклинило дверь и сорвало бачок',                  img: '/events/downstairs_toilet.jpg' },
-  { id: 'septic_tank',       name: 'Септик',         desc: 'Пошел подозрительный запах, уровень на максимуме', img: '/events/septic_tank.jpg' },
-  { id: 'coffee_machine',    name: 'Кофемашина',     desc: 'Шипит, плюется кипятком и отказывается варить',    img: '/events/coffee_machine.jpg' },
-  { id: 'dishwasher',        name: 'Посудомойка',    desc: 'Встала посреди цикла с полной ванной пены',        img: '/events/dishwasher.jpg' },
-  { id: 'kitchen_sink',      name: 'Раковина',       desc: 'Вода стоит по края, снизу капает',                 img: '/events/kitchen_sink.jpg' },
-  { id: 'refrigerators',     name: 'Холодильники',   desc: 'Перестали морозить, еда и напитки под угрозой',    img: '/events/refrigerators.jpg' }
+  { id: 'upstairs_toilet',   name: 'Туалет наверху', desc: 'Забился и грозит затопить первый этаж',            img: '/events/upstairs_toilet.png' },
+  { id: 'downstairs_toilet', name: 'Туалет внизу',   desc: 'Заклинило дверь и сорвало бачок',                  img: '/events/downstairs_toilet.png' },
+  { id: 'septic_tank',       name: 'Септик',         desc: 'Пошел подозрительный запах, уровень на максимуме', img: '/events/septic_tank.png' },
+  { id: 'coffee_machine',    name: 'Кофемашина',     desc: 'Шипит, плюется кипятком и отказывается варить',    img: '/events/coffee_machine.png' },
+  { id: 'dishwasher',        name: 'Посудомойка',    desc: 'Встала посреди цикла с полной ванной пены',        img: '/events/dishwasher.png' },
+  { id: 'kitchen_sink',      name: 'Раковина',       desc: 'Вода стоит по края, снизу капает',                 img: '/events/kitchen_sink.png' },
+  { id: 'refrigerators',     name: 'Холодильники',   desc: 'Перестали морозить, еда и напитки под угрозой',    img: '/events/refrigerators.png' }
 ];
 const ITEMS = [
   { id: 'wire',           name: 'Бухта проволоки',   img: '/items/1.png' },
