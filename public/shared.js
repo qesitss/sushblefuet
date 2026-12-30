@@ -33,7 +33,7 @@ const tgUser = TG && TG.initDataUnsafe && TG.initDataUnsafe.user ? TG.initDataUn
 const tgStart = TG && TG.initDataUnsafe ? TG.initDataUnsafe.start_param : null;
 const haptic = kind => { try { if (!TG || !TG.HapticFeedback) return; if (kind === 'ok' || kind === 'bad') TG.HapticFeedback.notificationOccurred(kind === 'ok' ? 'success' : 'error'); else TG.HapticFeedback.impactOccurred(kind || 'light'); } catch (e) {} };
 
-/* FALLBACK — только если реально 404, и пробуем .jpg */
+/* Только реальный fallback, никаких SVG-подмен на компе */
 const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">' +
   '<rect width="600" height="600" fill="#151513"/>' +
@@ -46,11 +46,6 @@ document.addEventListener('error', e => {
   const t = e.target;
   if (!t || t.tagName !== 'IMG') return;
   if (t.dataset.fb === '1') return;
-  if (t.src.endsWith('.png') && !t.dataset.triedJpg) {
-    t.dataset.triedJpg = '1';
-    t.src = t.src.replace(/\.png$/, '.jpg');
-    return;
-  }
   t.dataset.fb = '1';
   t.src = FALLBACK_IMG;
 }, true);
