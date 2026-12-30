@@ -135,26 +135,23 @@ const EVENT_ART = {
 };
 
 const ITEM_ART = {
-  blue_tape: '<circle cx="300" cy="290" r="140" fill="#1D4ED8"/><circle cx="300" cy="290" r="140" fill="none" stroke="#3B82F6" stroke-width="10"/><circle cx="300" cy="290" r="56" fill="#0C0C10"/><circle cx="300" cy="290" r="56" fill="none" stroke="#60A5FA" stroke-width="6"/><path d="M436 320q60 40 40 130l-50-14q14-70-24-96Z" fill="#3B82F6"/><path d="M210 210a120 120 0 0 1 90-40" stroke="#93C5FD" stroke-width="12" fill="none" stroke-linecap="round"/>',
+  wire: '<circle cx="300" cy="300" r="140" fill="none" stroke="#9CA3AF" stroke-width="34"/><circle cx="300" cy="300" r="96" fill="none" stroke="#6B7280" stroke-width="26"/><circle cx="300" cy="300" r="56" fill="none" stroke="#D1D5DB" stroke-width="18"/><path d="M436 330q40 60 10 110" stroke="#9CA3AF" stroke-width="16" fill="none" stroke-linecap="round"/>',
   wrench: '<g transform="rotate(-35 300 300)"><rect x="272" y="200" width="56" height="250" rx="26" fill="url(#st)"/><path d="M240 130h120v70h-36v-40h-48v40h-36Z" fill="url(#st)"/><rect x="252" y="196" width="96" height="26" rx="13" fill="#6B7280"/><circle cx="300" cy="209" r="20" fill="#374151"/><path d="M288 209h24M300 197v24" stroke="#9CA3AF" stroke-width="4"/></g>',
-  plunger: '<rect x="284" y="110" width="32" height="230" rx="16" fill="url(#wd)"/><path d="M170 400q130-140 260 0v40q-130 44-260 0Z" fill="url(#rd)"/><ellipse cx="300" cy="440" rx="130" ry="24" fill="#7F1D1D"/><path d="M210 380q90-90 180 0" stroke="#FCA5A5" stroke-width="8" fill="none" opacity="0.6"/>',
-  sledgehammer: '<g transform="rotate(40 300 300)"><rect x="282" y="220" width="36" height="290" rx="18" fill="url(#wd)"/><rect x="190" y="110" width="220" height="120" rx="20" fill="url(#st)"/><rect x="190" y="110" width="220" height="34" rx="17" fill="#E5E7EB" opacity="0.7"/><rect x="196" y="200" width="208" height="24" rx="12" fill="#374151"/></g>',
-  wd40: '<rect x="218" y="180" width="164" height="290" rx="26" fill="#1E40AF"/><rect x="218" y="180" width="164" height="70" rx="26" fill="#FBBF24"/><rect x="218" y="400" width="164" height="70" rx="26" fill="#172554"/><rect x="252" y="118" width="96" height="66" rx="12" fill="#DC2626"/><rect x="282" y="96" width="36" height="26" rx="8" fill="#7F1D1D"/><ellipse cx="300" cy="320" rx="66" ry="46" fill="#FBBF24"/><text x="300" y="336" font-family="Arial,sans-serif" font-size="40" font-weight="900" fill="#1E3A8A" text-anchor="middle">WD-40</text>',
-  pliers: '<g transform="rotate(18 300 300)"><path d="M280 140q-30 60 10 110l20 20-30 190q-4 30 24 30t26-30l-16-190" fill="url(#st)"/><path d="M320 140q30 60-10 110l-20 20 30 190q4 30-24 30" fill="#9CA3AF"/><rect x="252" y="330" width="40" height="150" rx="20" fill="#DC2626"/><rect x="308" y="330" width="40" height="150" rx="20" fill="#DC2626"/><circle cx="300" cy="272" r="18" fill="#374151"/></g>',
-  cement_bag: '<path d="M190 170h220v280q0 30-30 30H220q-30 0-30-30Z" fill="#D6D3D1"/><path d="M190 170h220v50H190Z" fill="#A8A29E"/><path d="M190 170q110-36 220 0" fill="#78716C"/><text x="300" y="320" font-family="Arial,sans-serif" font-size="42" font-weight="900" fill="#44403C" text-anchor="middle">ЦЕМЕНТ</text><text x="300" y="368" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#57534E" text-anchor="middle">М500</text><path d="M210 420h180" stroke="#A8A29E" stroke-width="8"/>',
+  flashlight: '<g transform="rotate(-30 300 300)"><rect x="180" y="268" width="220" height="64" rx="26" fill="#374151"/><rect x="180" y="268" width="70" height="64" rx="26" fill="#1F2937"/><path d="M400 258l60-16v116l-60-16Z" fill="#4B5563"/><circle cx="452" cy="300" r="34" fill="#FDE047"/><circle cx="452" cy="300" r="60" fill="#FDE047" opacity="0.35" filter="url(#sf)"/><path d="M470 262 580 220v160l-110-42Z" fill="#FDE047" opacity="0.18"/></g>',
+  saw: '<g transform="rotate(-20 300 300)"><path d="M140 300h300l-20 26-24-14-24 14-24-14-24 14-24-14-24 14-24-14-24 14-24-14Z" fill="url(#st)"/><path d="M430 268q70-16 84 34t-56 62q-30 6-34-24t6-72Z" fill="url(#wd)"/></g>',
   soldering_iron: '<g transform="rotate(-30 300 300)"><rect x="150" y="272" width="170" height="56" rx="28" fill="#2563EB"/><rect x="320" y="284" width="120" height="32" rx="14" fill="url(#st)"/><path d="M440 288l70 12-70 12Z" fill="#F97316"/><circle cx="500" cy="300" r="34" fill="#F59E0B" opacity="0.5" filter="url(#sf)"/><path d="M150 300q-60 0-60 60t-40 60" stroke="#374151" stroke-width="12" fill="none"/></g>',
-  zip_tie: '<circle cx="290" cy="280" r="120" fill="none" stroke="#E5E7EB" stroke-width="26"/><rect x="380" y="252" width="52" height="56" rx="10" fill="#D1D5DB"/><path d="M430 280h100" stroke="#E5E7EB" stroke-width="22" stroke-linecap="round"/><g stroke="#9CA3AF" stroke-width="4"><path d="M446 272v16M466 272v16M486 272v16M506 272v16"/></g>',
-  super_glue: '<path d="M250 210h100v210q0 26-26 26h-48q-26 0-26-26Z" fill="#F5F1E8"/><rect x="250" y="280" width="100" height="70" fill="#DC2626"/><text x="300" y="328" font-family="Arial,sans-serif" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">КЛЕЙ</text><rect x="278" y="160" width="44" height="54" rx="8" fill="#E5E7EB"/><rect x="270" y="120" width="60" height="44" rx="10" fill="#DC2626"/><circle cx="300" cy="480" r="14" fill="#FBBF24"/>',
-  chainsaw: '<rect x="150" y="250" width="190" height="130" rx="26" fill="#EA580C"/><path d="M180 250q40-70 130-60" stroke="#7C2D12" stroke-width="22" fill="none" stroke-linecap="round"/><rect x="330" y="284" width="210" height="52" rx="26" fill="#4B5563"/><g fill="#9CA3AF"><path d="M350 284l14-16 14 16ZM390 284l14-16 14 16ZM430 284l14-16 14 16ZM470 284l14-16 14 16ZM350 336l14 16 14-16ZM390 336l14 16 14-16ZM430 336l14 16 14-16ZM470 336l14 16 14-16Z"/></g><circle cx="200" cy="315" r="24" fill="#7C2D12"/><rect x="250" y="290" width="60" height="40" rx="10" fill="#9A3412"/>',
-  metal_file: '<g transform="rotate(-35 300 300)"><rect x="150" y="276" width="260" height="48" rx="10" fill="url(#st)"/><g stroke="#4B5563" stroke-width="4"><path d="M170 280l20 40M195 280l20 40M220 280l20 40M245 280l20 40M270 280l20 40M295 280l20 40M320 280l20 40M345 280l20 40M370 280l20 40"/></g><rect x="404" y="268" width="110" height="64" rx="28" fill="url(#wd)"/></g>',
-  headlamp: '<path d="M120 300q180-140 360 0" stroke="#374151" stroke-width="26" fill="none"/><rect x="210" y="240" width="180" height="120" rx="30" fill="#1F2937"/><circle cx="300" cy="300" r="52" fill="#FBBF24"/><circle cx="300" cy="300" r="52" fill="none" stroke="#78350F" stroke-width="8"/><circle cx="300" cy="300" r="80" fill="#FBBF24" opacity="0.4" filter="url(#sf)"/><path d="M352 270 560 200v200L352 330Z" fill="#FBBF24" opacity="0.16"/>',
-  staple_gun: '<path d="M160 240h260q40 0 40 40v60H160Z" fill="url(#st)"/><path d="M180 240q60-60 220-40" stroke="#6B7280" stroke-width="20" fill="none"/><rect x="200" y="340" width="70" height="130" rx="24" fill="#DC2626"/><path d="M300 340q30 60 0 110" stroke="#374151" stroke-width="14" fill="none"/><g fill="#9CA3AF"><rect x="420" y="344" width="10" height="26"/><rect x="436" y="344" width="10" height="26"/><rect x="452" y="344" width="10" height="26"/></g>',
-  tape_measure: '<circle cx="260" cy="300" r="130" fill="#F59E0B"/><circle cx="260" cy="300" r="130" fill="none" stroke="#B45309" stroke-width="10"/><circle cx="260" cy="300" r="52" fill="#78350F"/><rect x="260" y="278" width="240" height="46" fill="#FDE68A"/><g stroke="#92400E" stroke-width="4"><path d="M290 278v20M320 278v28M350 278v20M380 278v28M410 278v20M440 278v28M470 278v20"/></g><rect x="496" y="270" width="18" height="62" rx="6" fill="#6B7280"/><rect x="220" y="180" width="80" height="26" rx="13" fill="#78350F"/>'
+  jerry_can: '<rect x="200" y="180" width="200" height="280" rx="26" fill="#334155"/><path d="M240 180v-40h70v40" fill="none" stroke="#475569" stroke-width="22"/><rect x="330" y="120" width="46" height="34" rx="10" fill="#DC2626"/><path d="M230 240h140M230 300h140M230 360h140" stroke="#1E293B" stroke-width="16"/><path d="M262 200 338 440" stroke="#475569" stroke-width="18"/>',
+  screws: '<path d="M210 160h180l20 260q0 30-30 30H220q-30 0-30-30Z" fill="#E5E7EB" opacity="0.35"/><path d="M210 160h180" stroke="#9CA3AF" stroke-width="14"/><g stroke="#9CA3AF" stroke-width="10" stroke-linecap="round"><path d="M260 240v120M300 220v150M340 250v110"/><path d="M250 260h20M250 290h20M250 320h20M290 250h20M290 290h20M290 330h20M330 270h20M330 310h20"/></g><g fill="#6B7280"><path d="M260 220l-14 14h28ZM300 200l-14 14h28ZM340 230l-14 14h28Z"/></g>',
+  cement_bag: '<path d="M190 170h220v280q0 30-30 30H220q-30 0-30-30Z" fill="#D6D3D1"/><path d="M190 170h220v50H190Z" fill="#A8A29E"/><path d="M190 170q110-36 220 0" fill="#78716C"/><text x="300" y="320" font-family="Arial,sans-serif" font-size="42" font-weight="900" fill="#44403C" text-anchor="middle">ЦЕМЕНТ</text><text x="300" y="368" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#57534E" text-anchor="middle">М500</text><path d="M210 420h180" stroke="#A8A29E" stroke-width="8"/>',
+  bucket: '<path d="M200 220h200l-24 240H224Z" fill="url(#st)"/><ellipse cx="300" cy="220" rx="100" ry="26" fill="#6B7280"/><ellipse cx="300" cy="220" rx="78" ry="18" fill="#374151"/><path d="M204 236q96 60 192 0" fill="none" stroke="#4B5563" stroke-width="12"/><path d="M210 210q90-120 180 0" fill="none" stroke="#9CA3AF" stroke-width="14"/>',
+  crowbar: '<g transform="rotate(40 300 300)"><rect x="150" y="286" width="300" height="28" rx="14" fill="url(#rd)"/><path d="M450 300q60 0 60-60" fill="none" stroke="url(#rd)" stroke-width="28" stroke-linecap="round"/><path d="M150 300q-40 0-46-40l30-8q6 24 22 24Z" fill="#7F1D1D"/></g>',
+  blue_tape: '<circle cx="300" cy="290" r="140" fill="#1D4ED8"/><circle cx="300" cy="290" r="140" fill="none" stroke="#3B82F6" stroke-width="10"/><circle cx="300" cy="290" r="56" fill="#0C0C10"/><circle cx="300" cy="290" r="56" fill="none" stroke="#60A5FA" stroke-width="6"/><path d="M436 320q60 40 40 130l-50-14q14-70-24-96Z" fill="#3B82F6"/><path d="M210 210a120 120 0 0 1 90-40" stroke="#93C5FD" stroke-width="12" fill="none" stroke-linecap="round"/>',
+  zip_tie: '<circle cx="290" cy="280" r="120" fill="none" stroke="#E5E7EB" stroke-width="26"/><rect x="380" y="252" width="52" height="56" rx="10" fill="#D1D5DB"/><path d="M430 280h100" stroke="#E5E7EB" stroke-width="22" stroke-linecap="round"/><g stroke="#9CA3AF" stroke-width="4"><path d="M446 272v16M466 272v16M486 272v16M506 272v16"/></g>'
 };
 
 const artCache = new Map();
 function serveArt(kind, file, res) {
-  const slug = String(file || '').replace(/\.jpg$/i, '');
+  const slug = String(file || '').replace(/\.(jpg|png)$/i, '');
   const map = kind === 'events' ? EVENT_ART : ITEM_ART;
   if (!map[slug]) { res.status(404).end(); return; }
   const key = kind + '/' + slug;
@@ -163,7 +160,7 @@ function serveArt(kind, file, res) {
     const defs = kind === 'events' ? GRAIN + VIG + STEEL : STEEL + WOOD + REDG + SOFT +
       '<radialGradient id="ibg" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="#232330"/><stop offset="1" stop-color="#0B0B0F"/></radialGradient>';
     const body = kind === 'events' ? map[slug]
-      : '<rect width="600" height="600" fill="url(#ibg)"/><ellipse cx="300" cy="478" rx="160" ry="26" fill="#000" opacity="0.55"/><ellipse cx="300" cy="470" rx="150" ry="30" fill="#EF4444" opacity="0.10" filter="url(#sf)"/>' + map[slug];
+      : '<rect width="600" height="600" fill="url(#ibg)"/><ellipse cx="300" cy="478" rx="160" ry="26" fill="#000" opacity="0.55"/><ellipse cx="300" cy="470" rx="150" ry="30" fill="#F59E0B" opacity="0.10" filter="url(#sf)"/>' + map[slug];
     artCache.set(key, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '">' + defs + body + '</svg>');
   }
   res.set('Content-Type', 'image/svg+xml').set('Cache-Control', 'public, max-age=86400').send(artCache.get(key));
@@ -209,7 +206,7 @@ if (BOT_TOKEN) {
     bot.start(ctx => {
       const code = (ctx.startPayload || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
       const url = publicUrl() + (code ? '/?room=' + code : '');
-      ctx.replyWithHTML('🍣 <b>СУШЬ БЛЕФУЕТ</b>\n\nПати-игра про ремонт, блеф и предателей.\n' + (code ? 'Тебя зовут в комнату <b>' + code + '</b>!\n' : '') + '\n5–10 игроков · телефоны + один большой экран',
+      ctx.replyWithHTML('👑 <b>СУШЬ БЛЕФУЕТ</b>\n\nКоролевская пати-игра про ремонт, блеф и предателей.\n' + (code ? 'Тебя зовут в комнату <b>' + code + '</b>!\n' : '') + '\n5–10 игроков · телефоны + один большой экран',
         Markup.inlineKeyboard([[Markup.button.webApp('🎮 Играть', url)], [Markup.button.url('📺 ТВ-экран', publicUrl() + '/tv')]]));
     });
     bot.command('tv', ctx => ctx.reply('📺 Экран для телевизора: ' + publicUrl() + '/tv'));
@@ -232,7 +229,7 @@ function newRoom(code) {
   const room = { code, hostId: null, players: new Map(), phase: 'lobby', round: 0, scores: { civ: 0, sab: 0 },
     event: null, lastEvent: null, recipe: [], duty: [], hands: new Map(), pool: [], intercepts: new Map(),
     dutyCursor: 0, order: [], spinSeed: 0, phaseEndsAt: 0, timer: null, botTimers: [], reveal: null,
-    voteResult: null, gameover: null, log: [], tvSockets: new Set(), lastTouch: Date.now() };
+    voteResult: null, gameover: null, log: [], tvSockets: new Set(), lastTouch: Date.now(), targetSize: 7 };
   rooms.set(code, room); return room;
 }
 function setPhaseTimer(room, ms, fn) { clearTimeout(room.timer); room.phaseEndsAt = Date.now() + ms; room.timer = setTimeout(() => { try { fn(); } catch (e) { console.error(e); } }, ms); }
@@ -244,10 +241,10 @@ function pub(room) {
   const ev = room.event ? EVENTS.find(e => e.id === room.event) : null;
   return {
     code: room.code, phase: room.phase, round: room.round, maxRounds: MAX_ROUNDS, scores: room.scores,
-    hostId: room.hostId, botUsername,
+    hostId: room.hostId, botUsername, targetSize: room.targetSize,
     players: [...room.players.values()].map(p => ({ id: p.id, name: p.name, alive: p.alive, connected: p.connected, isBot: p.isBot })),
     event: ev, duty: room.duty, poolCount: room.pool.length,
-    poolFilled: room.pool.map(() => true),
+    poolItems: room.pool.map(c => c.itemId),
     interceptCount: room.intercepts.size,
     spin: room.phase === 'spin' ? { seed: room.spinSeed, target: room.event, count: SPIN_COUNT, index: SPIN_TARGET } : null,
     reveal: room.phase === 'reveal' ? room.reveal : null,
@@ -353,10 +350,7 @@ function resolveRound(room) {
   else if (room.pool.length !== 3 || poolSorted !== recipeSorted) outcome = 'error';
   else outcome = 'fixed';
   if (outcome === 'fixed') room.scores.civ++; else room.scores.sab++;
-  room.reveal = {
-    cards: room.pool.map(c => ({ itemId: c.itemId, sabotage: c.sabotage })),
-    outcome, recipe: room.recipe, interceptHit
-  };
+  room.reveal = { cards: room.pool.map(c => ({ itemId: c.itemId, sabotage: c.sabotage })), outcome, recipe: room.recipe, interceptHit };
   room.log.push({
     round: room.round, eventId: room.event, recipe: room.recipe,
     cards: room.pool.map(c => ({ itemId: c.itemId, name: room.players.get(c.by) ? room.players.get(c.by).name : '?', sabotage: c.sabotage })),
@@ -431,7 +425,7 @@ function restart(room) {
   broadcast(room);
 }
 function addBots(room, target) {
-  const want = Math.min(10, Math.max(target, room.players.size + 1));
+  const want = Math.min(10, Math.max(target, room.players.size));
   const names = shuffle(BOT_NAMES);
   let i = 0;
   while (room.players.size < want && i < names.length) {
@@ -530,7 +524,7 @@ io.on('connection', socket => {
   });
   socket.on('demo', ({ name, initData } = {}) => {
     const room = newRoom(genCode());
-    addBots(room, 5);
+    addBots(room, 6);
     const tg = verifyInitData(initData);
     const id = crypto.randomBytes(8).toString('hex');
     const p = { id, name: cleanName(name) || (tg.user && cleanName(tg.user.first_name)) || 'Хост', role: null, alive: true, connected: true, isBot: false, socketId: null, thrown: false, vote: null, intercept: null, tgId: tg.ok && tg.user ? tg.user.id : null };
@@ -543,14 +537,27 @@ io.on('connection', socket => {
     if (!room || !p || p.isBot) return socket.emit('rejoinFail');
     attachPlayer(socket, room, p);
   });
-  socket.on('start', () => { const { room, p } = actor(socket); if (!room || !p || p.id !== room.hostId) return fail('Только хост начинает'); if (room.phase !== 'lobby') return; const err = startGame(room); if (err) fail(err); });
-  socket.on('bots', () => {
+  socket.on('setTarget', ({ count } = {}) => {
     const { room, p } = actor(socket);
-    const isTv = socket.data.tv && rooms.get(socket.data.tv) === room;
+    if (!room || !p || p.id !== room.hostId || room.phase !== 'lobby') return;
+    room.targetSize = Math.min(10, Math.max(5, count | 0 || 7));
+    broadcast(room);
+  });
+  socket.on('start', () => {
+    const { room, p } = actor(socket);
+    if (!room || !p || p.id !== room.hostId) return fail('Только хост начинает');
+    if (room.phase !== 'lobby') return;
+    if (room.players.size < 5) addBots(room, room.targetSize);
+    const err = startGame(room); if (err) fail(err);
+  });
+  socket.on('bots', ({ count } = {}) => {
+    const { room, p } = actor(socket);
+    const isTv = !!socket.data.tv && rooms.get(socket.data.tv) === room;
     const r = room || rooms.get(socket.data.tv);
     if (!r || r.phase !== 'lobby') return;
     if (!isTv && (!p || p.id !== r.hostId)) return fail('Только хост добавляет ботов');
-    addBots(r, r.players.size < 6 ? 6 : r.players.size + 2); broadcast(r);
+    addBots(r, typeof count === 'number' ? count : r.targetSize);
+    broadcast(r);
   });
   socket.on('kick', ({ id } = {}) => {
     const { room, p } = actor(socket); if (!room || !p || p.id !== room.hostId || room.phase !== 'lobby') return;
@@ -588,4 +595,4 @@ io.on('connection', socket => {
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => console.log('🍣 СУШЬ БЛЕФУЕТ запущен на порту ' + PORT));
+server.listen(PORT, '0.0.0.0', () => console.log('👑 СУШЬ БЛЕФУЕТ запущен на порту ' + PORT));
